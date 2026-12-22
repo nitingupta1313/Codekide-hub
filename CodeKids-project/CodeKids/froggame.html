@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flex Froggy</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    height:100%;
+    overflow:hidden;
+    background:linear-gradient(#87ceeb,#b6e6ff);
+    font-family:'Trebuchet MS', sans-serif;
+    touch-action:none;
+  }
+
+  /* Website navigation */
+  #topNav {
+    position:fixed;
+    top:12px;
+    left:14px;
+    right:14px;
+    z-index:20;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    pointer-events:none;
+  }
+
+  #topNav .gameTitle {
+    pointer-events:auto;
+    background:rgba(255,255,255,0.88);
+    color:#083b1e;
+    border:2px solid rgba(8,59,30,0.12);
+    padding:9px 14px;
+    border-radius:14px;
+    font-weight:900;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  #topNav a {
+    pointer-events:auto;
+    text-decoration:none;
+    color:#fff;
+    background:#2563eb;
+    padding:10px 16px;
+    border-radius:12px;
+    font-weight:900;
+    box-shadow:0 4px 12px rgba(37,99,235,0.25);
+    transition:0.2s;
+  }
+
+  #topNav a:hover {
+    background:#1d4ed8;
+    transform:translateY(-1px);
+  }
+
+  @media (max-width:600px) {
+    #topNav {
+      top:8px;
+      left:8px;
+      right:8px;
+    }
+
+    #topNav .gameTitle {
+      font-size:13px;
+      padding:8px 10px;
+    }
+
+    #topNav a {
+      font-size:13px;
+      padding:9px 11px;
+    }
+  }
+  #game { display:block; margin:0 auto; background:transparent; }
+  #hud {
+    position:fixed; top:82px; left:0; right:0;
+    text-align:center; pointer-events:none; color:#083b1e;
+    font-weight:bold; text-shadow:0 1px 2px rgba(255,255,255,0.6);
+  }
+  #hud .score { font-size:32px; }
+  #hud .sub { font-size:14px; opacity:0.8; margin-top:2px; }
+  #msg {
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+    text-align:center; color:#083b1e; pointer-events:none;
+  }
+  #msg h1 { font-size:34px; text-shadow:0 2px 3px rgba(255,255,255,0.7); }
+  #msg p { font-size:15px; margin-top:8px; opacity:0.85; }
+  #bar {
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    width:220px; height:14px; border:2px solid #083b1e; border-radius:8px;
+    overflow:hidden; background:rgba(255,255,255,0.4);
+  }
+  #barFill { height:100%; width:0%; background:linear-gradient(90deg,#ffd93d,#ff6b6b); }
+</style>
+</head>
+<body>
+
+<!-- ==================================================
+     WEBSITE NAVIGATION
+     Change index.html if your main page has another name.
+================================================== -->
+<nav id="topNav">
+  <div class="gameTitle">🐸 Flex Froggy</div>
+
+  <a href="index.html" aria-label="Back to main website">
+    ← Back to Main
+  </a>
+</nav>
+
+<canvas id="game"></canvas>
+<div id="hud">
+  <div class="score" id="score">0</div>
+  <div class="sub">Hold SPACE (or tap & hold) to charge, aim with ← / →, release to leap!</div>
+</div>
+<div id="bar"><div id="barFill"></div></div>
+<div id="msg" style="display:none">
+  <h1>Ribbit! Game Over</h1>
+  <p id="finalScore"></p>
+  <p>Press SPACE or tap to hop again</p>
+</div>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+
+const GRAVITY = 0.55;
+const scoreEl = document.getElementById('score');
+const barFill = document.getElementById('barFill');
+const msg = document.getElementById('msg');
+const finalScoreEl = document.getElementById('finalScore');
+
+let camX = 0;
+let score = 0;
+let best = 0;
+let gameOver = false;
+let charging = false;
+let chargePower = 0;
+let aim = -1; // -1 left, 1 right(ish) -- actually forward is always +x, aim tilts angle
+let steer = 0; // -1..1 from arrow keys, tilts leap angle
+
+// Frog "flex" state: legs are springy, body squashes on charge/land
+const frog = {
+  x: 100, y: 0, vx: 0, vy: 0,
+  radius: 22,
+  onGround: true,
+  squash: 1, // 1 = normal, <1 squashed
+  legStretch: 0, // 0..1 charging leg extension
+  angle: 0,
+  facing: 1
+};
+
+let groundY = 0;
+function computeGround(){ groundY = canvas.height - 90; }
+computeGround();
+addEventListener('resize', computeGround);
+
+// Lily pads: platforms to land on. Gaps = water (fall = game over)
+let pads = [];
+function resetPads(){
+  pads = [];
+  let x = 0;
+  for (let i=0; i<6; i++){
+    pads.push({x:x, w:160});
+    x += 160 + 40;
+  }
+  frog.x = pads[0].x + 60;
+  frog.y = groundY;
+  frog.vx = 0; frog.vy = 0;
+  frog.onGround = true;
+  camX = 0;
+  score = 0;
+}
+resetPads();
+
+function spawnPadIfNeeded(){
+  const last = pads[pads.length-1];
+  if (last.x + last.w < camX + canvas.width + 400){
+    const gap = 70 + Math.random()*90;
+    const w = 100 + Math.random()*110;
+    pads.push({x: last.x + last.w + gap, w: w});
+  }
+  pads = pads.filter(p => p.x + p.w > camX - 200);
+}
+
+function padUnderneath(px){
+  for (const p of pads){
+    if (px > p.x && px < p.x + p.w) return p;
+  }
+  return null;
+}
+
+// Input
+let keys = {};
+addEventListener('keydown', e=>{
+  if (e.code === 'Space'){
+    e.preventDefault();
+    if (gameOver){ restart(); return; }
+    if (!charging && frog.onGround) startCharge();
+  }
+  if (e.code === 'ArrowLeft') keys.left = true;
+  if (e.code === 'ArrowRight') keys.right = true;
+});
+addEventListener('keyup', e=>{
+  if (e.code === 'Space'){
+    if (charging) releaseCharge();
+  }
+  if (e.code === 'ArrowLeft') keys.left = false;
+  if (e.code === 'ArrowRight') keys.right = false;
+});
+
+// Touch support
+canvas.addEventListener('touchstart', e=>{
+  e.preventDefault();
+  if (gameOver){ restart(); return; }
+  if (!charging && frog.onGround) startCharge();
+});
+canvas.addEventListener('touchend', e=>{
+  e.preventDefault();
+  if (charging) releaseCharge();
+});
+canvas.addEventListener('touchmove', e=>{
+  const t = e.touches[0];
+  steer = (t.clientX - canvas.width/2) / (canvas.width/2);
+});
+
+// Mouse support (for laptops/trackpads)
+canvas.addEventListener('mousedown', e=>{
+  canvas.focus();
+  if (gameOver){ restart(); return; }
+  if (!charging && frog.onGround) startCharge();
+});
+addEventListener('mouseup', e=>{
+  if (charging) releaseCharge();
+});
+canvas.addEventListener('mousemove', e=>{
+  steer = (e.clientX - canvas.width/2) / (canvas.width/2);
+});
+
+// Make sure the canvas can receive focus and grabs it on load/click
+canvas.setAttribute('tabindex', '0');
+canvas.style.outline = 'none';
+window.addEventListener('load', () => canvas.focus());
+canvas.addEventListener('click', () => canvas.focus());
+
+function startCharge(){
+  charging = true;
+  chargePower = 0;
+}
+function releaseCharge(){
+  charging = false;
+  const power = 8 + chargePower * 14;
+  frog.vy = -power * 0.75;
+  frog.vx = power * 0.65 + steer*2;
+  frog.onGround = false;
+  frog.legStretch = 1;
+  chargePower = 0;
+  barFill.style.width = '0%';
+}
+
+function restart(){
+  gameOver = false;
+  msg.style.display = 'none';
+  resetPads();
+}
+
+function update(){
+  if (gameOver) return;
+
+  steer = 0;
+  if (keys.left) steer -= 1;
+  if (keys.right) steer += 1;
+
+  if (charging){
+    chargePower = Math.min(1, chargePower + 0.025);
+    barFill.style.width = (chargePower*100)+'%';
+    frog.legStretch = chargePower;
+    frog.squash = 1 - chargePower*0.35;
+  } else if (frog.onGround){
+    frog.squash += (1 - frog.squash) * 0.2;
+    frog.legStretch += (0 - frog.legStretch) * 0.2;
+  }
+
+  if (!frog.onGround){
+    frog.vy += GRAVITY;
+    frog.x += frog.vx;
+    frog.y += frog.vy;
+    frog.vx *= 0.995;
+    frog.angle = Math.max(-0.5, Math.min(0.5, frog.vy * 0.03));
+
+    if (frog.vy > 0){
+      const pad = padUnderneath(frog.x);
+      if (pad && frog.y >= groundY - 2){
+        // landed
+        frog.y = groundY;
+        frog.vy = 0;
+        frog.vx *= 0.3;
+        frog.onGround = true;
+        frog.squash = 0.6;
+        frog.legStretch = 0;
+        score = Math.max(score, Math.floor((frog.x - pads[0].x)/10));
+      } else if (frog.y > groundY + 40){
+        endGame();
+      }
+    }
+  } else {
+    frog.vx *= 0.85;
+    frog.x += frog.vx;
+    const pad = padUnderneath(frog.x);
+    if (!pad){
+      frog.onGround = false;
+    }
+  }
+
+  camX += (frog.x - camX - canvas.width*0.32) * 0.08;
+  spawnPadIfNeeded();
+  scoreEl.textContent = score;
+}
+
+function endGame(){
+  gameOver = true;
+  best = Math.max(best, score);
+  finalScoreEl.textContent = `Distance: ${score}   Best: ${best}`;
+  msg.style.display = 'block';
+}
+
+function drawWater(){
+  const grad = ctx.createLinearGradient(0, groundY, 0, canvas.height);
+  grad.addColorStop(0, '#2f8fd6');
+  grad.addColorStop(1, '#1a5fa3');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, groundY + frog.radius*0.6, canvas.width, canvas.height - groundY);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 2;
+  const t = performance.now()/500;
+  for (let i=0;i<8;i++){
+    const y = groundY + frog.radius*0.6 + 14 + i*16;
+    ctx.beginPath();
+    for (let x=0;x<canvas.width;x+=20){
+      const wobble = Math.sin((x+camX*0.5)/40 + t + i) * 3;
+      ctx.lineTo(x, y+wobble);
+    }
+    ctx.stroke();
+  }
+}
+
+function drawPad(p){
+  const sx = p.x - camX;
+  if (sx + p.w < -50 || sx > canvas.width + 50) return;
+  const cy = groundY + frog.radius*0.55;
+  ctx.fillStyle = '#3ba55d';
+  ctx.beginPath();
+  ctx.ellipse(sx + p.w/2, cy, p.w/2, 16, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#2f8a49';
+  ctx.beginPath();
+  ctx.ellipse(sx + p.w/2, cy+3, p.w/2 - 8, 10, 0, 0, Math.PI*2);
+  ctx.fill();
+}
+
+function drawFrog(){
+  const sx = frog.x - camX;
+  const sy = frog.y;
+  ctx.save();
+  ctx.translate(sx, sy);
+  ctx.rotate(frog.angle * frog.facing);
+  const sq = frog.squash;
+  const stretch = frog.legStretch;
+
+  // back legs (extend when charging/jumping)
+  ctx.strokeStyle = '#2e7d46';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  const legReach = 14 + stretch*22;
+  ctx.beginPath();
+  ctx.moveTo(-10, 4);
+  ctx.lineTo(-10 - legReach*0.6, 10 + stretch*10);
+  ctx.lineTo(-10 - legReach, 2 + stretch*4);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(10, 4);
+  ctx.lineTo(10 + legReach*0.6, 10 + stretch*10);
+  ctx.lineTo(10 + legReach, 2 + stretch*4);
+  ctx.stroke();
+
+  // body
+  ctx.fillStyle = '#4CAF50';
+  ctx.beginPath();
+  ctx.ellipse(0, 0, frog.radius*1.05/sq*sq, frog.radius*sq, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#dff5df';
+  ctx.beginPath();
+  ctx.ellipse(0, 6*sq, frog.radius*0.6, frog.radius*0.4*sq, 0, 0, Math.PI*2);
+  ctx.fill();
+
+  // eyes
+  ctx.fillStyle = '#2e7d46';
+  ctx.beginPath();
+  ctx.ellipse(-9, -14*sq, 7, 7*sq, 0, 0, Math.PI*2);
+  ctx.ellipse(9, -14*sq, 7, 7*sq, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#111';
+  ctx.beginPath();
+  ctx.arc(-9 + frog.vx*0.15, -14*sq, 3, 0, Math.PI*2);
+  ctx.arc(9 + frog.vx*0.15, -14*sq, 3, 0, Math.PI*2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // sky gradient handled via CSS body bg; draw sun
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  ctx.beginPath();
+  ctx.arc(canvas.width-90, 80, 40, 0, Math.PI*2);
+  ctx.fill();
+
+  for (const p of pads) drawPad(p);
+  drawWater();
+  drawFrog();
+}
+
+function loop(){
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Cat - Fish Hunter Game</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #1e1b4b, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+        /* Window / Modal Container */
+        .game-window {
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 16px;
+            box-shadow: 0px 25px 50px rgba(0,0,0,0.8), 0 0 20px rgba(56, 189, 248, 0.15);
+            width: 480px;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+        /* Window Title Bar */
+        .window-header {
+            background: rgba(15, 23, 42, 0.98);
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            font-size: 14px;
+            font-weight: 600;
+            color: #38bdf8;
+        }
+        .close-btn {
+            background: #ef4444;
+            border: none;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .close-btn:hover {
+            background: #dc2626;
+        }
+        /* Canvas Area */
+        .canvas-container {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        canvas {
+            background: linear-gradient(to bottom, #090d16, #1e1b4b);
+            border: 2px solid rgba(56, 189, 248, 0.3);
+            border-radius: 10px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+        .instructions {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #94a3b8;
+            text-align: center;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-window" id="gameWindow">
+        <!-- Window Top Header Bar -->
+        <div class="window-header">
+            <span>🐱 Super Cat - Fish Hunter</span>
+            <button class="close-btn" id="closeGameBtn">× Close Game</button>
+        </div>
+        
+        <!-- Game Content -->
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="450" height="420"></canvas>
+            <div class="instructions">
+                Use <b>Left / Right Keys</b> to catch Fish! Avoid Bombs!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let cat = { x: 200, y: 345, width: 50, height: 45, speed: 8 };
+        let items = [];
+        let score = 0;
+        let lives = 3;
+        let gameRunning = true;
+        let spawnTimer = 0;
+
+        let keys = { left: false, right: false };
+
+        // Close Game Button: Redirects back to your main website/homepage
+        document.getElementById("closeGameBtn").addEventListener("click", function() {
+            gameRunning = false;
+            // Yahan 'index.html' ki jagah aap apni main website ka link ya page daal sakte hain
+            window.location.href = "index.html"; 
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "ArrowLeft") keys.left = true;
+            if (e.key === "ArrowRight") keys.right = true;
+        });
+
+        document.addEventListener("keyup", function(e) {
+            if (e.key === "ArrowLeft") keys.left = false;
+            if (e.key === "ArrowRight") keys.right = false;
+        });
+
+        canvas.addEventListener("click", function() {
+            if (!gameRunning) {
+                resetGame();
+            }
+        });
+
+        function resetGame() {
+            score = 0;
+            lives = 3;
+            items = [];
+            gameRunning = true;
+            loop();
+        }
+
+        function spawnItem() {
+            let type = Math.random() < 0.75 ? "fish" : "bomb";
+            let x = Math.random() * (canvas.width - 40);
+            items.push({ x: x, y: -40, size: 30, type: type, speed: 3.5 + Math.random() * 3 });
+        }
+
+        function update() {
+            if (!gameRunning) return;
+
+            if (keys.left && cat.x > 0) cat.x -= cat.speed;
+            if (keys.right && cat.x < canvas.width - cat.width) cat.x += cat.speed;
+
+            spawnTimer++;
+            if (spawnTimer > 30) {
+                spawnItem();
+                spawnTimer = 0;
+            }
+
+            for (let i = items.length - 1; i >= 0; i--) {
+                let item = items[i];
+                item.y += item.speed;
+
+                if (
+                    item.x < cat.x + cat.width &&
+                    item.x + item.size > cat.x &&
+                    item.y < cat.y + cat.height &&
+                    item.y + item.size > cat.y
+                ) {
+                    if (item.type === "fish") {
+                        score += 10;
+                    } else {
+                        lives--;
+                        if (lives <= 0) {
+                            gameRunning = false;
+                        }
+                    }
+                    items.splice(i, 1);
+                } 
+                else if (item.y > canvas.height) {
+                    items.splice(i, 1);
+                }
+            }
+        }
+
+        function drawCat(x, y) {
+            ctx.fillStyle = "#fb923c";
+            ctx.beginPath();
+            ctx.roundRect(x, y + 10, 50, 35, 10);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(x + 5, y + 12);
+            ctx.lineTo(x + 12, y - 5);
+            ctx.lineTo(x + 20, y + 12);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(x + 30, y + 12);
+            ctx.lineTo(x + 38, y - 5);
+            ctx.lineTo(x + 45, y + 12);
+            ctx.fill();
+
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(x + 13, y + 20, 5, 5);
+            ctx.fillRect(x + 32, y + 20, 5, 5);
+            ctx.fillStyle = "#f43f5e";
+            ctx.fillRect(x + 23, y + 28, 4, 3);
+        }
+
+        function drawFish(x, y) {
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath();
+            ctx.ellipse(x + 15, y + 15, 16, 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(x + 28, y + 15);
+            ctx.lineTo(x + 38, y + 6);
+            ctx.lineTo(x + 38, y + 24);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function drawBomb(x, y) {
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath();
+            ctx.arc(x + 15, y + 18, 14, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = "#eab308";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(x + 15, y + 4);
+            ctx.lineTo(x + 22, y - 4);
+            ctx.stroke();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+            ctx.fillRect(80, 80, 2, 2);
+            ctx.fillRect(220, 150, 3, 3);
+            ctx.fillRect(350, 70, 2, 2);
+            ctx.fillRect(120, 280, 2, 2);
+
+            drawCat(cat.x, cat.y);
+
+            items.forEach(item => {
+                if (item.type === "fish") {
+                    drawFish(item.x, item.y);
+                } else {
+                    drawBomb(item.x, item.y);
+                }
+            });
+
+            ctx.fillStyle = "#38bdf8";
+            ctx.font = "bold 15px Segoe UI";
+            ctx.fillText("Score: " + score, 15, 28);
+            ctx.fillStyle = "#f43f5e";
+            ctx.fillText("❤️ Lives: " + lives, 345, 28);
+
+            if (!gameRunning) {
+                ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = "#f43f5e";
+                ctx.font = "bold 28px Segoe UI";
+                ctx.textAlign = "center";
+                ctx.fillText("GAME OVER", canvas.width / 2, 150);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "16px Segoe UI";
+                ctx.fillText("Final Score: " + score, canvas.width / 2, 195);
+
+                ctx.fillStyle = "#38bdf8";
+                ctx.fillRect(135, 235, 180, 45);
+                ctx.fillStyle = "#0f172a";
+                ctx.font = "bold 15px Segoe UI";
+                ctx.fillText("Play Again 🔄", canvas.width / 2, 263);
+                ctx.textAlign = "left";
+            }
+        }
+
+        function loop() {
+            if (!gameRunning) return;
+            update();
+            draw();
+            requestAnimationFrame(loop);
+        }
+
+        loop();
+    </script>
+
+</body>
+</html>

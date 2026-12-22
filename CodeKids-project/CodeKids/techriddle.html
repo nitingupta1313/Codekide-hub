@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CodeKids - Tech Riddles</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            pop: "pop 0.3s ease-out",
+            shake: "shake 0.3s ease-in-out"
+          },
+
+          keyframes: {
+            pop: {
+              "0%": {
+                transform: "scale(.9)",
+                opacity: "0"
+              },
+              "100%": {
+                transform: "scale(1)",
+                opacity: "1"
+              }
+            },
+
+            shake: {
+              "0%, 100%": {
+                transform: "translateX(0)"
+              },
+              "25%": {
+                transform: "translateX(-5px)"
+              },
+              "75%": {
+                transform: "translateX(5px)"
+              }
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+    <!-- ================= MAIN WEBSITE NAVIGATION ================= -->
+
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+
+  <div class="max-w-6xl mx-auto px-5 py-3">
+
+    <div class="flex items-center justify-between gap-3">
+
+      <!-- BACK TO MAIN WEBSITE -->
+
+      <a
+        href="index.html"
+        class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl transition active:scale-95">
+
+        <span>🏠</span>
+
+        <span class="hidden sm:inline">
+          Back to Main Website
+        </span>
+
+        <span class="sm:hidden">
+          Home
+        </span>
+
+      </a>
+
+
+      <!-- PAGE NAME -->
+
+      <div class="hidden md:flex items-center gap-2">
+
+        <span class="text-xl">
+          🧩
+        </span>
+
+        <span class="font-black text-slate-800">
+          Tech Riddle
+        </span>
+
+      </div>
+
+
+      <!-- BACK BUTTON -->
+
+      <button
+        onclick="goBack()"
+        class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl transition active:scale-95">
+
+        <span>←</span>
+
+       
+
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<!-- ================= HEADER ================= -->
+
+<header class="bg-slate-900 text-white">
+
+  <div class="max-w-6xl mx-auto px-5 py-6">
+
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+
+      <div>
+        <h1 class="text-3xl md:text-4xl font-black">
+          🧩 Tech Riddle
+        </h1>
+
+        <p class="text-slate-300 mt-1">
+          Think • Solve • Learn • Have Fun 🚀
+        </p>
+      </div>
+
+      <div class="flex gap-3">
+
+        <div class="bg-slate-800 px-5 py-3 rounded-2xl text-center">
+          <p class="text-xs text-slate-400">XP</p>
+          <p id="xp" class="text-xl font-black text-yellow-400">0</p>
+        </div>
+
+        <div class="bg-slate-800 px-5 py-3 rounded-2xl text-center">
+          <p class="text-xs text-slate-400">Solved</p>
+          <p id="solved" class="text-xl font-black text-green-400">0</p>
+        </div>
+
+        <div class="bg-slate-800 px-5 py-3 rounded-2xl text-center">
+          <p class="text-xs text-slate-400">🔥 Streak</p>
+          <p id="streak" class="text-xl font-black text-orange-400">0</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="max-w-6xl mx-auto px-5 py-8">
+
+
+  <!-- SCORE BAR -->
+
+  <section class="bg-white rounded-3xl shadow-sm p-6 mb-6">
+
+    <div class="flex justify-between items-center mb-3">
+
+      <div>
+        <h2 class="font-bold text-lg">
+          🏆 Your Progress
+        </h2>
+
+        <p class="text-sm text-slate-500">
+          Keep solving to earn more XP!
+        </p>
+      </div>
+
+      <div class="font-bold">
+        Score:
+        <span id="score" class="text-blue-600">0</span>
+      </div>
+
+    </div>
+
+    <div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden">
+
+      <div
+        id="xpBar"
+        class="bg-blue-600 h-full rounded-full transition-all duration-500"
+        style="width:0%">
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= TOPICS ================= -->
+
+  <section class="bg-white rounded-3xl shadow-sm p-6 mb-6">
+
+    <h2 class="text-2xl font-black mb-5">
+      🎯 Choose Your Topic
+    </h2>
+
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+
+
+      <!-- COMPUTER -->
+
+      <button
+        class="category-btn bg-blue-600 text-white rounded-2xl p-5 text-left hover:-translate-y-1 transition"
+        data-category="computer">
+
+        <div class="text-3xl mb-2">
+          💻
+        </div>
+
+        <h3 class="font-bold">
+          Computer
+        </h3>
+
+        <p class="text-sm opacity-80">
+          CPU • RAM • Hardware
+        </p>
+
+      </button>
+
+
+      <!-- ROBOTICS -->
+
+      <button
+        class="category-btn bg-slate-100 rounded-2xl p-5 text-left hover:bg-slate-200 hover:-translate-y-1 transition"
+        data-category="robotics">
+
+        <div class="text-3xl mb-2">
+          🤖
+        </div>
+
+        <h3 class="font-bold">
+          Robotics
+        </h3>
+
+        <p class="text-sm text-slate-500">
+          Sensors • Motors
+        </p>
+
+      </button>
+
+
+      <!-- AI -->
+
+      <button
+        class="category-btn bg-slate-100 rounded-2xl p-5 text-left hover:bg-slate-200 hover:-translate-y-1 transition"
+        data-category="ai">
+
+        <div class="text-3xl mb-2">
+          🧠
+        </div>
+
+        <h3 class="font-bold">
+          AI
+        </h3>
+
+        <p class="text-sm text-slate-500">
+          ML • Vision • NLP
+        </p>
+
+      </button>
+
+
+      <!-- NETWORKING -->
+
+      <button
+        class="category-btn bg-slate-100 rounded-2xl p-5 text-left hover:bg-slate-200 hover:-translate-y-1 transition"
+        data-category="networking">
+
+        <div class="text-3xl mb-2">
+          🌐
+        </div>
+
+        <h3 class="font-bold">
+          Networking
+        </h3>
+
+        <p class="text-sm text-slate-500">
+          IP • DNS • Internet
+        </p>
+
+      </button>
+
+
+      <!-- CYBER -->
+
+      <button
+        class="category-btn bg-slate-100 rounded-2xl p-5 text-left hover:bg-slate-200 hover:-translate-y-1 transition"
+        data-category="cybersecurity">
+
+        <div class="text-3xl mb-2">
+          🔐
+        </div>
+
+        <h3 class="font-bold">
+          Cybersecurity
+        </h3>
+
+        <p class="text-sm text-slate-500">
+          Safety • Security
+        </p>
+
+      </button>
+
+
+      <!-- PROGRAMMING -->
+
+      <button
+        class="category-btn bg-slate-100 rounded-2xl p-5 text-left hover:bg-slate-200 hover:-translate-y-1 transition"
+        data-category="programming">
+
+        <div class="text-3xl mb-2">
+          👨‍💻
+        </div>
+
+        <h3 class="font-bold">
+          Programming
+        </h3>
+
+        <p class="text-sm text-slate-500">
+          Code • Logic
+        </p>
+
+      </button>
+
+
+      <!-- HARDWARE -->
+
+      <button
+        class="category-btn bg-slate-100 rounded-2xl p-5 text-left hover:bg-slate-200 hover:-translate-y-1 transition"
+        data-category="hardware">
+
+        <div class="text-3xl mb-2">
+          ⚙️
+        </div>
+
+        <h3 class="font-bold">
+          Hardware
+        </h3>
+
+        <p class="text-sm text-slate-500">
+          GPU • USB • PSU
+        </p>
+
+      </button>
+
+
+      <!-- WEB -->
+
+      <button
+        class="category-btn bg-slate-100 rounded-2xl p-5 text-left hover:bg-slate-200 hover:-translate-y-1 transition"
+        data-category="web">
+
+        <div class="text-3xl mb-2">
+          🌍
+        </div>
+
+        <h3 class="font-bold">
+          Web
+        </h3>
+
+        <p class="text-sm text-slate-500">
+          HTML • CSS • JS
+        </p>
+
+      </button>
+
+
+      <!-- IOT -->
+
+      <button
+        class="category-btn bg-slate-100 rounded-2xl p-5 text-left hover:bg-slate-200 hover:-translate-y-1 transition"
+        data-category="iot">
+
+        <div class="text-3xl mb-2">
+          📡
+        </div>
+
+        <h3 class="font-bold">
+          IoT
+        </h3>
+
+        <p class="text-sm text-slate-500">
+          Smart Devices
+        </p>
+
+      </button>
+
+
+      <!-- GAMING -->
+
+      <button
+        class="category-btn bg-slate-100 rounded-2xl p-5 text-left hover:bg-slate-200 hover:-translate-y-1 transition"
+        data-category="gaming">
+
+        <div class="text-3xl mb-2">
+          🎮
+        </div>
+
+        <h3 class="font-bold">
+          Gaming
+        </h3>
+
+        <p class="text-sm text-slate-500">
+          Games • Graphics
+        </p>
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= RIDDLE CARD ================= -->
+
+  <section class="bg-white rounded-3xl shadow-lg overflow-hidden">
+
+
+    <!-- CARD TOP -->
+
+    <div class="px-6 md:px-10 pt-7">
+
+      <div class="flex justify-between items-center">
+
+        <span
+          id="difficulty"
+          class="bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold text-sm">
+          ⭐ Easy
+        </span>
+
+        <span
+          id="counter"
+          class="font-semibold text-slate-500">
+          Riddle 1 / 5
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIDDLE -->
+
+    <div class="px-6 md:px-10 py-10 text-center">
+
+
+      <p
+        id="categoryName"
+        class="text-blue-700 font-bold text-lg mb-5">
+        💻 Computer Riddles
+      </p>
+
+
+      <div
+        id="icon"
+        class="text-7xl mb-5">
+        🧠
+      </div>
+
+
+      <h2
+        id="title"
+        class="text-3xl md:text-5xl font-black mb-8">
+        The Computer Brain
+      </h2>
+
+
+      <div
+        class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 max-w-4xl mx-auto">
+
+        <p
+          id="question"
+          class="text-lg md:text-2xl leading-relaxed font-medium">
+          I am called the brain of the computer.
+          I process instructions and perform calculations.
+          What am I?
+        </p>
+
+      </div>
+
+
+      <!-- ANSWER -->
+
+      <div class="max-w-3xl mx-auto mt-7">
+
+        <input
+          id="answer"
+          type="text"
+          autocomplete="off"
+          placeholder="Type your answer here..."
+          class="w-full border-2 border-slate-200 rounded-2xl px-5 py-4 text-lg outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition"
+        />
+
+
+        <!-- BUTTONS -->
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+
+
+          <button
+            id="checkBtn"
+            class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-5 rounded-2xl transition active:scale-95">
+
+            ✅ Check Answer
+
+          </button>
+
+
+          <button
+            id="hintBtn"
+            class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-5 rounded-2xl transition active:scale-95">
+
+            💡 Hint
+
+          </button>
+
+
+          <button
+            id="nextBtn"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-5 rounded-2xl transition active:scale-95">
+
+            ➡️ Next Riddle
+
+          </button>
+
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+          id="result"
+          class="hidden mt-5 p-4 rounded-2xl font-bold text-center">
+        </div>
+
+
+        <!-- HINT -->
+
+        <div
+          id="hint"
+          class="hidden mt-4 p-5 bg-orange-50 border border-orange-200 text-orange-800 rounded-2xl text-left">
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= TECH FACT ================= -->
+
+    <div
+      class="border-t bg-blue-50 px-6 md:px-10 py-6">
+
+      <div class="max-w-4xl mx-auto">
+
+        <h3 class="font-black text-blue-800 text-lg mb-2">
+          💡 Tech Fact
+        </h3>
+
+        <p
+          id="fact"
+          class="text-blue-900">
+          CPU means Central Processing Unit.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <div class="text-center py-8 text-slate-500">
+
+    <p>
+      🚀 Keep learning. Keep building. Keep solving!
+    </p>
+
+    <p class="text-sm mt-2">
+      Made for young technology explorers 💙
+    </p>
+
+  </div>
+
+</main>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+const riddles = {
+
+  computer: [
+
+    {
+      title: "The Computer Brain",
+      icon: "🧠",
+      difficulty: "Easy",
+      question:
+        "I am called the brain of the computer. I process instructions and perform calculations. What am I?",
+      answers: [
+        "cpu",
+        "processor",
+        "central processing unit",
+        "computer brain"
+      ],
+      hint:
+        "I am the main processor of a computer.",
+      fact:
+        "CPU means Central Processing Unit."
+    },
+
+    {
+      title: "Temporary Memory",
+      icon: "⚡",
+      difficulty: "Easy",
+      question:
+        "I temporarily store information that the computer is currently using. What am I?",
+      answers: [
+        "ram",
+        "random access memory"
+      ],
+      hint:
+        "My name starts with Random Access.",
+      fact:
+        "RAM temporarily stores data while programs are running."
+    },
+
+    {
+      title: "Many Keys",
+      icon: "⌨️",
+      difficulty: "Easy",
+      question:
+        "I have many keys but cannot open a door. What am I?",
+      answers: [
+        "keyboard"
+      ],
+      hint:
+        "You use me to type.",
+      fact:
+        "A keyboard is an input device."
+    },
+
+    {
+      title: "Point and Click",
+      icon: "🖱️",
+      difficulty: "Easy",
+      question:
+        "I have buttons and help you point, click and select things on a computer. What am I?",
+      answers: [
+        "mouse",
+        "computer mouse"
+      ],
+      hint:
+        "You move me with your hand.",
+      fact:
+        "A mouse is a pointing input device."
+    },
+
+    {
+      title: "File Keeper",
+      icon: "💾",
+      difficulty: "Medium",
+      question:
+        "I store your photos, videos, games and documents even when the computer is turned off. What am I?",
+      answers: [
+        "storage",
+        "hard drive",
+        "hdd",
+        "ssd"
+      ],
+      hint:
+        "Your files stay here after shutdown.",
+      fact:
+        "SSD and HDD are storage devices."
+    }
+
+  ],
+
+
+  robotics: [
+
+    {
+      title: "The Robot",
+      icon: "🤖",
+      difficulty: "Easy",
+      question:
+        "I am a programmable machine that can perform tasks. What am I?",
+      answers: [
+        "robot"
+      ],
+      hint:
+        "I am the main character of robotics.",
+      fact:
+        "Robots are programmable machines."
+    },
+
+    {
+      title: "Robot Sense",
+      icon: "👁️",
+      difficulty: "Easy",
+      question:
+        "I help a robot detect objects, light, distance or temperature. What am I?",
+      answers: [
+        "sensor"
+      ],
+      hint:
+        "I help a robot sense its environment.",
+      fact:
+        "Sensors collect information from the environment."
+    },
+
+    {
+      title: "Robot Muscle",
+      icon: "⚙️",
+      difficulty: "Easy",
+      question:
+        "I make robot wheels, arms and other parts move. What am I?",
+      answers: [
+        "motor"
+      ],
+      hint:
+        "I create movement.",
+      fact:
+        "Motors help robots create movement."
+    },
+
+    {
+      title: "Distance Detector",
+      icon: "📏",
+      difficulty: "Medium",
+      question:
+        "I use sound waves to measure the distance between a robot and an object. What am I?",
+      answers: [
+        "ultrasonic sensor",
+        "ultrasonic"
+      ],
+      hint:
+        "I use high-frequency sound.",
+      fact:
+        "Ultrasonic sensors can measure distance."
+    },
+
+    {
+      title: "Robot Movement",
+      icon: "💪",
+      difficulty: "Medium",
+      question:
+        "I turn a control signal into physical movement. What am I?",
+      answers: [
+        "actuator"
+      ],
+      hint:
+        "Motors are one type of me.",
+      fact:
+        "Actuators create physical movement."
+    }
+
+  ],
+
+
+  ai: [
+
+    {
+      title: "Machine Learning",
+      icon: "🧠",
+      difficulty: "Medium",
+      question:
+        "I allow computers to learn patterns from data. What am I?",
+      answers: [
+        "machine learning",
+        "ml"
+      ],
+      hint:
+        "I am an important part of AI.",
+      fact:
+        "Machine Learning allows systems to learn patterns from data."
+    },
+
+    {
+      title: "Machine Eyes",
+      icon: "👀",
+      difficulty: "Medium",
+      question:
+        "I help computers understand images and videos. What am I?",
+      answers: [
+        "computer vision",
+        "vision"
+      ],
+      hint:
+        "I help machines 'see'.",
+      fact:
+        "Computer Vision deals with visual information."
+    },
+
+    {
+      title: "Language AI",
+      icon: "💬",
+      difficulty: "Medium",
+      question:
+        "I help computers understand human language. My short name is NLP. What am I?",
+      answers: [
+        "nlp",
+        "natural language processing"
+      ],
+      hint:
+        "My short name has three letters.",
+      fact:
+        "NLP means Natural Language Processing."
+    },
+
+    {
+      title: "Artificial Brain",
+      icon: "🕸️",
+      difficulty: "Hard",
+      question:
+        "I contain connected nodes inspired by biological neurons and help AI learn patterns. What am I?",
+      answers: [
+        "neural network",
+        "neural networks"
+      ],
+      hint:
+        "My name contains the word neural.",
+      fact:
+        "Neural networks are used in many AI systems."
+    },
+
+    {
+      title: "AI Teacher",
+      icon: "📚",
+      difficulty: "Easy",
+      question:
+        "I contain examples that an AI can learn from. What am I?",
+      answers: [
+        "training data",
+        "dataset",
+        "data"
+      ],
+      hint:
+        "AI learns from me.",
+      fact:
+        "Training data is used to train many AI models."
+    }
+
+  ],
+
+
+  networking: [
+
+    {
+      title: "Global Network",
+      icon: "🌐",
+      difficulty: "Easy",
+      question:
+        "I connect computers and networks around the world. What am I?",
+      answers: [
+        "internet",
+        "the internet"
+      ],
+      hint:
+        "You use me to visit websites.",
+      fact:
+        "The Internet connects networks around the world."
+    },
+
+    {
+      title: "Device Address",
+      icon: "📍",
+      difficulty: "Easy",
+      question:
+        "I identify a device on a network. What am I?",
+      answers: [
+        "ip",
+        "ip address"
+      ],
+      hint:
+        "My short name has two letters.",
+      fact:
+        "An IP address identifies a device or network interface."
+    },
+
+    {
+      title: "Wireless Connection",
+      icon: "📶",
+      difficulty: "Easy",
+      question:
+        "I let devices connect to a network without using a cable. What am I?",
+      answers: [
+        "wifi",
+        "wi-fi"
+      ],
+      hint:
+        "You probably use me every day.",
+      fact:
+        "Wi-Fi provides wireless network connectivity."
+    },
+
+    {
+      title: "Internet Name Helper",
+      icon: "📖",
+      difficulty: "Hard",
+      question:
+        "I translate website names into IP addresses. What am I?",
+      answers: [
+        "dns",
+        "domain name system"
+      ],
+      hint:
+        "My short name is DNS.",
+      fact:
+        "DNS translates domain names into IP addresses."
+    },
+
+    {
+      title: "Data Traveller",
+      icon: "📦",
+      difficulty: "Medium",
+      question:
+        "I am a small unit of data sent across a network. What am I?",
+      answers: [
+        "packet",
+        "data packet"
+      ],
+      hint:
+        "Network data is broken into me.",
+      fact:
+        "Network data is commonly transmitted in packets."
+    }
+
+  ],
+
+
+  cybersecurity: [
+
+    {
+      title: "Secret Password",
+      icon: "🔐",
+      difficulty: "Easy",
+      question:
+        "I protect an account and should be difficult for others to guess. What am I?",
+      answers: [
+        "password"
+      ],
+      hint:
+        "You enter me when logging in.",
+      fact:
+        "Strong passwords help protect accounts."
+    },
+
+    {
+      title: "Digital Guard",
+      icon: "🛡️",
+      difficulty: "Easy",
+      question:
+        "I help block unwanted network traffic and protect a computer. What am I?",
+      answers: [
+        "firewall"
+      ],
+      hint:
+        "Think of a wall that blocks unwanted visitors.",
+      fact:
+        "A firewall controls network traffic using rules."
+    },
+
+    {
+      title: "Fake Message Trap",
+      icon: "🎣",
+      difficulty: "Medium",
+      question:
+        "I am a scam that uses fake messages or websites to trick people into giving information. What am I?",
+      answers: [
+        "phishing"
+      ],
+      hint:
+        "My name sounds like catching fish.",
+      fact:
+        "Phishing attempts to trick people into revealing information."
+    },
+
+    {
+      title: "Harmful Software",
+      icon: "🦠",
+      difficulty: "Easy",
+      question:
+        "I am software designed to cause harm or unwanted activity. What am I?",
+      answers: [
+        "malware",
+        "virus",
+        "computer virus"
+      ],
+      hint:
+        "I am software, but I am harmful.",
+      fact:
+        "Malware is malicious software."
+    },
+
+    {
+      title: "Protected Data",
+      icon: "🔒",
+      difficulty: "Hard",
+      question:
+        "I transform readable information into a protected form. What am I?",
+      answers: [
+        "encryption"
+      ],
+      hint:
+        "I help protect information from unauthorized reading.",
+      fact:
+        "Encryption transforms information into a protected form."
+    }
+
+  ],
+
+
+  programming: [
+
+    {
+      title: "Programming Snake",
+      icon: "🐍",
+      difficulty: "Easy",
+      question:
+        "I am a programming language whose name is also an animal. What am I?",
+      answers: [
+        "python"
+      ],
+      hint:
+        "I am a snake.",
+      fact:
+        "Python is widely used in AI and software development."
+    },
+
+    {
+      title: "Repeat Me",
+      icon: "🔁",
+      difficulty: "Easy",
+      question:
+        "I repeat a block of code multiple times. What am I?",
+      answers: [
+        "loop"
+      ],
+      hint:
+        "I repeat instructions.",
+      fact:
+        "Loops help programmers repeat instructions."
+    },
+
+    {
+      title: "Data Box",
+      icon: "📦",
+      difficulty: "Easy",
+      question:
+        "I store a value in a program and have a name. What am I?",
+      answers: [
+        "variable"
+      ],
+      hint:
+        "My value can change.",
+      fact:
+        "Variables store values used by programs."
+    },
+
+    {
+      title: "Decision Maker",
+      icon: "❓",
+      difficulty: "Easy",
+      question:
+        "I allow a program to make a decision based on a condition. What am I?",
+      answers: [
+        "if",
+        "if statement",
+        "conditional"
+      ],
+      hint:
+        "If something is true, do something.",
+      fact:
+        "Conditional statements help programs make decisions."
+    },
+
+    {
+      title: "Reusable Code",
+      icon: "🧩",
+      difficulty: "Medium",
+      question:
+        "I am a reusable block of code that performs a task. What am I?",
+      answers: [
+        "function"
+      ],
+      hint:
+        "You can call me whenever you need me.",
+      fact:
+        "Functions make code reusable and organized."
+    }
+
+  ],
+
+
+  hardware: [
+
+    {
+      title: "Graphics Expert",
+      icon: "🎮",
+      difficulty: "Medium",
+      question:
+        "I process graphics and help create images for games and applications. What am I?",
+      answers: [
+        "gpu",
+        "graphics processing unit"
+      ],
+      hint:
+        "My short name is GPU.",
+      fact:
+        "GPU means Graphics Processing Unit."
+    },
+
+    {
+      title: "Universal Port",
+      icon: "🔌",
+      difficulty: "Easy",
+      question:
+        "I am a common port used to connect devices and transfer data or power. What am I?",
+      answers: [
+        "usb"
+      ],
+      hint:
+        "My name has three letters.",
+      fact:
+        "USB means Universal Serial Bus."
+    },
+
+    {
+      title: "Power Provider",
+      icon: "🔋",
+      difficulty: "Easy",
+      question:
+        "I provide electrical power to computer components. What am I?",
+      answers: [
+        "power supply",
+        "psu"
+      ],
+      hint:
+        "My short name is PSU.",
+      fact:
+        "PSU means Power Supply Unit."
+    },
+
+    {
+      title: "Keep It Cool",
+      icon: "🧊",
+      difficulty: "Easy",
+      question:
+        "I help remove heat from computer components. What am I?",
+      answers: [
+        "cooler",
+        "cooling system",
+        "fan"
+      ],
+      hint:
+        "I help prevent overheating.",
+      fact:
+        "Cooling systems help control component temperatures."
+    },
+
+    {
+      title: "Main Board",
+      icon: "🧠",
+      difficulty: "Medium",
+      question:
+        "I connect many major computer components together. What am I?",
+      answers: [
+        "motherboard"
+      ],
+      hint:
+        "I am the main circuit board.",
+      fact:
+        "The motherboard connects many computer components."
+    }
+
+  ],
+
+
+  web: [
+
+    {
+      title: "Web Structure",
+      icon: "🏗️",
+      difficulty: "Easy",
+      question:
+        "I am used to create the structure of web pages. What am I?",
+      answers: [
+        "html"
+      ],
+      hint:
+        "My full name starts with HyperText.",
+      fact:
+        "HTML defines the structure of web pages."
+    },
+
+    {
+      title: "Web Design",
+      icon: "🎨",
+      difficulty: "Easy",
+      question:
+        "I control colors, fonts, spacing and visual style on a webpage. What am I?",
+      answers: [
+        "css"
+      ],
+      hint:
+        "My name has three letters.",
+      fact:
+        "CSS controls the styling of web pages."
+    },
+
+    {
+      title: "Web Interactivity",
+      icon: "⚡",
+      difficulty: "Easy",
+      question:
+        "I make websites interactive and respond to button clicks. What am I?",
+      answers: [
+        "javascript",
+        "js"
+      ],
+      hint:
+        "My short name is JS.",
+      fact:
+        "JavaScript adds behavior and interactivity to websites."
+    },
+
+    {
+      title: "Web Viewer",
+      icon: "🔎",
+      difficulty: "Easy",
+      question:
+        "I am software used to open and view websites. What am I?",
+      answers: [
+        "browser",
+        "web browser"
+      ],
+      hint:
+        "Chrome is an example of me.",
+      fact:
+        "A browser displays web pages."
+    },
+
+    {
+      title: "Website Address",
+      icon: "🏠",
+      difficulty: "Medium",
+      question:
+        "I am the address used to locate a resource on the web. What am I?",
+      answers: [
+        "url"
+      ],
+      hint:
+        "My short name has three letters.",
+      fact:
+        "URL means Uniform Resource Locator."
+    }
+
+  ],
+
+
+  iot: [
+
+    {
+      title: "Smart Devices",
+      icon: "📡",
+      difficulty: "Easy",
+      question:
+        "I connect physical devices to networks so they can exchange data. What am I?",
+      answers: [
+        "iot",
+        "internet of things"
+      ],
+      hint:
+        "My short name is IoT.",
+      fact:
+        "IoT means Internet of Things."
+    },
+
+    {
+      title: "Smart Home",
+      icon: "🏠",
+      difficulty: "Easy",
+      question:
+        "I can automatically control lights, temperature or appliances in a connected house. What am I?",
+      answers: [
+        "smart home"
+      ],
+      hint:
+        "Think about a connected house.",
+      fact:
+        "Smart-home systems can automate connected devices."
+    },
+
+    {
+      title: "Temperature Reader",
+      icon: "🌡️",
+      difficulty: "Easy",
+      question:
+        "I detect temperature and send the measurement to a system. What am I?",
+      answers: [
+        "temperature sensor",
+        "sensor"
+      ],
+      hint:
+        "I measure how hot or cold something is.",
+      fact:
+        "Temperature sensors measure thermal conditions."
+    },
+
+    {
+      title: "Connected Watch",
+      icon: "⌚",
+      difficulty: "Medium",
+      question:
+        "I can connect to a network, collect information and provide features while worn on your wrist. What am I?",
+      answers: [
+        "smartwatch",
+        "smart watch"
+      ],
+      hint:
+        "You wear me on your wrist.",
+      fact:
+        "Smartwatches can contain sensors and network connectivity."
+    },
+
+    {
+      title: "IoT Data",
+      icon: "📊",
+      difficulty: "Medium",
+      question:
+        "Smart devices collect me from sensors so systems can analyze what is happening. What am I?",
+      answers: [
+        "data",
+        "sensor data"
+      ],
+      hint:
+        "Computers analyze me.",
+      fact:
+        "IoT systems commonly collect sensor data."
+    }
+
+  ],
+
+
+  gaming: [
+
+    {
+      title: "Game Controller",
+      icon: "🎮",
+      difficulty: "Easy",
+      question:
+        "I have buttons and controls that players use to interact with a game. What am I?",
+      answers: [
+        "controller",
+        "game controller"
+      ],
+      hint:
+        "You hold me while playing many console games.",
+      fact:
+        "Game controllers send player input to games."
+    },
+
+    {
+      title: "Game Graphics",
+      icon: "🖼️",
+      difficulty: "Medium",
+      question:
+        "I help create and display visual scenes in games. What am I?",
+      answers: [
+        "graphics",
+        "computer graphics"
+      ],
+      hint:
+        "I make games look visual.",
+      fact:
+        "Computer graphics are used to create game visuals."
+    },
+
+    {
+      title: "Game Rules",
+      icon: "🕹️",
+      difficulty: "Easy",
+      question:
+        "I contain instructions that tell a computer how a game should behave. What am I?",
+      answers: [
+        "code",
+        "program",
+        "programming"
+      ],
+      hint:
+        "Game developers write me.",
+      fact:
+        "Game code controls game behavior."
+    },
+
+    {
+      title: "Game Speed",
+      icon: "🚀",
+      difficulty: "Medium",
+      question:
+        "I measure how many frames are displayed every second in a game. What am I?",
+      answers: [
+        "fps",
+        "frames per second"
+      ],
+      hint:
+        "My short name is FPS.",
+      fact:
+        "FPS means Frames Per Second."
+    },
+
+    {
+      title: "Game Developer",
+      icon: "👨‍💻",
+      difficulty: "Easy",
+      question:
+        "I create games using programming, design and technology. Who am I?",
+      answers: [
+        "game developer",
+        "developer"
+      ],
+      hint:
+        "I build games.",
+      fact:
+        "Game development combines programming, design, art and technology."
+    }
+
+  ]
+
+};
+
+
+/* ============================
+   GAME VARIABLES
+============================ */
+
+let currentCategory = "computer";
+let currentIndex = 0;
+
+let xp = 0;
+let score = 0;
+let solved = 0;
+let streak = 0;
+
+let answered = false;
+
+
+/* ============================
+   GET ELEMENTS
+============================ */
+
+const xpElement =
+  document.getElementById("xp");
+
+const scoreElement =
+  document.getElementById("score");
+
+const solvedElement =
+  document.getElementById("solved");
+
+const streakElement =
+  document.getElementById("streak");
+
+const xpBar =
+  document.getElementById("xpBar");
+
+const titleElement =
+  document.getElementById("title");
+
+const iconElement =
+  document.getElementById("icon");
+
+const questionElement =
+  document.getElementById("question");
+
+const difficultyElement =
+  document.getElementById("difficulty");
+
+const counterElement =
+  document.getElementById("counter");
+
+const categoryNameElement =
+  document.getElementById("categoryName");
+
+const factElement =
+  document.getElementById("fact");
+
+const answerInput =
+  document.getElementById("answer");
+
+const resultBox =
+  document.getElementById("result");
+
+const hintBox =
+  document.getElementById("hint");
+
+
+/* ============================
+   CATEGORY NAMES
+============================ */
+
+const categoryNames = {
+
+  computer:
+    "💻 Computer Riddles",
+
+  robotics:
+    "🤖 Robotics Riddles",
+
+  ai:
+    "🧠 Artificial Intelligence Riddles",
+
+  networking:
+    "🌐 Networking Riddles",
+
+  cybersecurity:
+    "🔐 Cybersecurity Riddles",
+
+  programming:
+    "👨‍💻 Programming Riddles",
+
+  hardware:
+    "⚙️ Hardware Riddles",
+
+  web:
+    "🌍 Web & Internet Riddles",
+
+  iot:
+    "📡 IoT Riddles",
+
+  gaming:
+    "🎮 Gaming Technology Riddles"
+
+};
+
+
+/* ============================
+   LOAD RIDDLE
+============================ */
+
+function loadRiddle() {
+
+  const list =
+    riddles[currentCategory];
+
+  const riddle =
+    list[currentIndex];
+
+
+  categoryNameElement.textContent =
+    categoryNames[currentCategory];
+
+
+  titleElement.textContent =
+    riddle.title;
+
+
+  iconElement.textContent =
+    riddle.icon;
+
+
+  questionElement.textContent =
+    riddle.question;
+
+
+  difficultyElement.textContent =
+    "⭐ " + riddle.difficulty;
+
+
+  counterElement.textContent =
+    "Riddle " +
+    (currentIndex + 1) +
+    " / " +
+    list.length;
+
+
+  factElement.textContent =
+    riddle.fact;
+
+
+  answerInput.value = "";
+
+  answered = false;
+
+
+  resultBox.className =
+    "hidden mt-5 p-4 rounded-2xl font-bold text-center";
+
+
+  hintBox.className =
+    "hidden mt-4 p-5 bg-orange-50 border border-orange-200 text-orange-800 rounded-2xl text-left";
+
+
+  answerInput.focus();
+
+}
+
+
+/* ============================
+   CLEAN ANSWER
+============================ */
+
+function cleanText(text) {
+
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[.,!?]/g, "")
+    .replace(/\s+/g, " ");
+
+}
+
+
+/* ============================
+   SHOW RESULT
+============================ */
+
+function showResult(message, type) {
+
+  resultBox.classList.remove("hidden");
+
+
+  if (type === "correct") {
+
+    resultBox.className =
+      "mt-5 p-4 rounded-2xl font-bold text-center bg-green-100 text-green-700 animate-pop";
+
+  }
+
+  else if (type === "wrong") {
+
+    resultBox.className =
+      "mt-5 p-4 rounded-2xl font-bold text-center bg-red-100 text-red-700 animate-shake";
+
+  }
+
+  else {
+
+    resultBox.className =
+      "mt-5 p-4 rounded-2xl font-bold text-center bg-yellow-100 text-yellow-700";
+
+  }
+
+
+  resultBox.textContent = message;
+
+}
+
+
+/* ============================
+   CHECK ANSWER
+============================ */
+
+function checkAnswer() {
+
+  const riddle =
+    riddles[currentCategory][currentIndex];
+
+
+  const userAnswer =
+    cleanText(answerInput.value);
+
+
+  if (!userAnswer) {
+
+    showResult(
+      "✏️ Type your answer first!",
+      "warning"
+    );
+
+    answerInput.focus();
+
+    return;
+
+  }
+
+
+  const isCorrect =
+    riddle.answers.some(function(answer) {
+
+      return cleanText(answer) === userAnswer;
+
+    });
+
+
+  if (isCorrect) {
+
+    if (!answered) {
+
+      xp += 10;
+
+      score += 10;
+
+      solved += 1;
+
+      streak += 1;
+
+      answered = true;
+
+      updateScore();
+
+    }
+
+
+    showResult(
+      "🎉 Correct! +10 XP 🔥",
+      "correct"
+    );
+
+
+  } else {
+
+    streak = 0;
+
+    updateScore();
+
+    showResult(
+      "❌ Not quite! Try again.",
+      "wrong"
+    );
+
+  }
+
+}
+
+
+/* ============================
+   SHOW HINT
+============================ */
+
+function showHint() {
+
+  const riddle =
+    riddles[currentCategory][currentIndex];
+
+
+  hintBox.classList.remove("hidden");
+
+
+  hintBox.textContent =
+    "💡 Hint: " + riddle.hint;
+
+}
+
+
+/* ============================
+   NEXT RIDDLE
+============================ */
+
+function nextRiddle() {
+
+  const list =
+    riddles[currentCategory];
+
+
+  currentIndex++;
+
+
+  if (currentIndex >= list.length) {
+
+    currentIndex = 0;
+
+
+    showResult(
+      "🏆 You completed this topic! Starting again.",
+      "correct"
+    );
+
+  }
+
+
+  loadRiddle();
+
+}
+
+
+/* ============================
+   CHANGE CATEGORY
+============================ */
+
+function changeCategory(category) {
+
+  if (!riddles[category]) {
+    return;
+  }
+
+
+  currentCategory = category;
+
+  currentIndex = 0;
+
+
+  document
+    .querySelectorAll(".category-btn")
+    .forEach(function(button) {
+
+      button.classList.remove(
+        "bg-blue-600",
+        "text-white"
+      );
+
+      button.classList.add(
+        "bg-slate-100"
+      );
+
+    });
+
+
+  const selected =
+    document.querySelector(
+      '[data-category="' +
+      category +
+      '"]'
+    );
+
+
+  if (selected) {
+
+    selected.classList.remove(
+      "bg-slate-100"
+    );
+
+    selected.classList.add(
+      "bg-blue-600",
+      "text-white"
+    );
+
+  }
+
+
+  loadRiddle();
+
+}
+
+
+/* ============================
+   UPDATE SCORE
+============================ */
+
+function updateScore() {
+
+  xpElement.textContent =
+    xp;
+
+  scoreElement.textContent =
+    score;
+
+  solvedElement.textContent =
+    solved;
+
+  streakElement.textContent =
+    streak;
+
+
+  const progress =
+    Math.min((xp % 100), 100);
+
+
+  xpBar.style.width =
+    progress + "%";
+
+}
+
+
+/* ============================
+   CATEGORY BUTTONS
+============================ */
+
+document
+  .querySelectorAll(".category-btn")
+  .forEach(function(button) {
+
+    button.addEventListener(
+      "click",
+      function() {
+
+        const category =
+          button.dataset.category;
+
+        changeCategory(category);
+
+      }
+    );
+
+  });
+
+
+/* ============================
+   CHECK BUTTON
+============================ */
+
+document
+  .getElementById("checkBtn")
+  .addEventListener(
+    "click",
+    checkAnswer
+  );
+
+
+/* ============================
+   HINT BUTTON
+============================ */
+
+document
+  .getElementById("hintBtn")
+  .addEventListener(
+    "click",
+    showHint
+  );
+
+
+/* ============================
+   NEXT BUTTON
+============================ */
+
+document
+  .getElementById("nextBtn")
+  .addEventListener(
+    "click",
+    nextRiddle
+  );
+
+
+/* ============================
+   ENTER KEY
+============================ */
+
+answerInput.addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Enter") {
+
+      event.preventDefault();
+
+      checkAnswer();
+
+    }
+
+  }
+);
+
+
+/* ============================
+   START GAME
+============================ */
+
+loadRiddle();
+
+</script>
+
+</body>
+</html>

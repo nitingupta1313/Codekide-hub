@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code & Chill Zone</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+  <!-- ================= MAIN SECTION HEADER ================= -->
+  <section class="max-w-6xl mx-auto px-4 my-12">
+    <div class="text-center mb-8">
+      <span class="bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+        🎮 Code & Chill Zone
+      </span>
+      <h3 class="text-2xl font-bold text-slate-900 mt-2">Explore Games, Fun Facts & Gear</h3>
+      <p class="text-xs text-slate-500 mt-1">Click on any card to dive deeper!</p>
+    </div>
+  </section>
+
+  <!-- ================= ROW 1: POPULAR CODING GAMES ================= -->
+  <section id="games" class="max-w-7xl mx-auto px-6 mb-12">
+    <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+      <span>🕹️</span> Popular Coding Games
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      
+      <!-- Card 1: Scratch (Blue Theme) -->
+      <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🐱</span>
+            <span class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full uppercase">Visual</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-blue-600 transition">
+            Scratch ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Create games and animations visually.</p>
+        </div>
+        <a href="scratch.html" target="_blank" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+          Play Scratch
+        </a>
+      </div>
+
+      <!-- Card 2: CodeMonkey (Orange/Amber Theme) -->
+      <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-amber-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🐵</span>
+            <span class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-1 rounded-full uppercase">Interactive</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-amber-600 transition">
+            CodeMonkey ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Solve puzzles and catch bananas with code!</p>
+        </div>
+        <a href="https://www.playcodemonkey.com/" target="_blank" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-amber-500/20 block">
+          Play CodeMonkey
+        </a>
+      </div>
+
+      <!-- Card 3: Flexbox Froggy (Emerald Theme) -->
+      <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🐸</span>
+            <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full uppercase">CSS Game</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-emerald-600 transition">
+            Flexbox Froggy ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Help frogs by writing real CSS code.</p>
+        </div>
+        <a href="froggame.html" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-emerald-600/20 block">
+          Play Froggy
+        </a>
+      </div>
+
+      <!-- Card 4: Blockly Games (Purple Theme) -->
+      <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-purple-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🧩</span>
+            <span class="text-[10px] bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full uppercase">Puzzles</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-purple-600 transition">
+            Blockly Games ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Master programming logic with fun puzzles.</p>
+        </div>
+        <a href="https://blockly.games/" target="_blank" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-purple-600/20 block">
+          Play Blockly
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ROW 2: FUN CODING EXPLORERS ================= -->
+  <section class="max-w-7xl mx-auto px-6 mb-12">
+    <h4 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+      <span>🔍</span> Fun Coding Explorers
+    </h4>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- Card 1: The Bug Hunter -->
+      <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-purple-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🐱‍💻</span>
+            <span class="text-[10px] bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full uppercase">Tips</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-purple-600 transition">
+            The Bug Hunter ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">"Fix one bug, get three new ones for free!"</p>
+        </div>
+        <a href="https://www.google.com/search?q=Coding+bugs+and+debugging+fun+for+kids" target="_blank" 
+          class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-purple-600/20 block">
+          Explore Bugs
+        </a>
+      </div>
+
+      <!-- Card 2: Coffee to Code -->
+      <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">☕</span>
+            <span class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full uppercase">Code</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-blue-600 transition">
+            Coffee to Code ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">"Converting caffeine into logic since day one."</p>
+        </div>
+        <a href="https://devo.to/" target="_blank" 
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+          Read Dev.to
+        </a>
+      </div>
+
+      <!-- Card 3: First Try Magic -->
+      <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🚀</span>
+            <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full uppercase">Logic</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-emerald-600 transition">
+            First Try Magic ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">"When code runs with zero errors on first try!"</p>
+        </div>
+        <a href="https://www.lightbot.lu/" target="_blank" 
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-emerald-600/20 block">
+          Play Lightbot
+        </a>
+      </div>
+
+      <!-- Card 4: AI Future Boss -->
+      <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-amber-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🤖</span>
+            <span class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-1 rounded-full uppercase">AI</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-amber-600 transition">
+            AI Future Boss ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">"Commanding robots is just child's play now."</p>
+        </div>
+        <a href="https://huggingface.co/spaces" target="_blank" 
+          class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-amber-500/20 block">
+          Explore AI
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= THE BUG HUNTER INTERACTIVE MISSION ================= -->
+  <section class="max-w-7xl mx-auto px-6 mb-12">
+    <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 p-8 md:p-12 rounded-3xl shadow-2xl border border-purple-500/30 text-white relative overflow-hidden">
+      
+      <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center relative z-10">
+        
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-purple-500/20 border border-purple-400/30 rounded-full text-purple-300 text-xs font-bold uppercase mb-4">
+            <span>🐱‍💻</span> Interactive Challenge
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">The Bug Hunter Mission</h2>
+          <p class="text-purple-200 text-sm mb-6 leading-relaxed">
+            "Fix one bug, get three new ones for free!" Think you have sharp eyes? Spot the hidden error in the code snippet and squash the bug before it crashes the system.
+          </p>
+          
+          <div class="bg-white/5 border border-white/10 p-4 rounded-2xl text-xs text-purple-100 flex items-start gap-3 backdrop-blur-md">
+            <span class="text-xl">💡</span>
+            <div>
+              <strong class="text-white block mb-0.5">Did you know?</strong>
+              The very first computer "bug" was an actual real moth found trapped inside a Harvard Mark II computer back in 1947!
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-700 p-6 rounded-2xl shadow-inner">
+          <div class="flex justify-between items-center mb-3">
+            <span class="text-xs font-mono text-red-400 bg-red-500/10 px-2 py-1 rounded border border-red-500/20">level_1.py</span>
+            <span class="text-xs text-slate-400">Find the Syntax Error 🐛</span>
+          </div>
+
+          <div class="bg-slate-950 p-4 rounded-xl font-mono text-xs text-emerald-400 mb-4 overflow-x-auto border border-slate-800 leading-relaxed">
+            <span class="text-slate-500">1</span> print(<span class="text-amber-300">"Hello Coder!"</span>)<br>
+            <span class="text-slate-500">2</span> <span class="text-red-400 bg-red-950 px-1">prnt</span>(<span class="text-amber-300">"Welcome to Level 2"</span>) <span class="text-red-400 font-bold">❌ Bug!</span><br>
+            <span class="text-slate-500">3</span> print(<span class="text-amber-300">"Keep going!"</span>)
+          </div>
+
+          <p class="text-xs text-slate-300 mb-3 font-medium">What should line 2 actually be?</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <button onclick="alert('Yay! Correct! You squashed the bug! 🎉')" class="p-2.5 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl transition text-center shadow-md cursor-pointer">
+              A) print("Welcome...")
+            </button>
+            <button onclick="alert('Oops! That will throw an error. Try again! ❌')" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl transition text-center border border-slate-700 cursor-pointer">
+              B) echo("Welcome...")
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HANDS-ON LEARNING GEAR ================= -->
+  <section class="max-w-7xl mx-auto px-6 mb-12">
+    <div class="text-center mb-8">
+      <h3 class="text-2xl font-bold text-slate-900">Hands-on Learning Gear</h3>
+      <p class="text-xs text-slate-500 mt-2">We bring coding to life with world-class educational tools.</p>
+    </div>
+
+    <div>
+      <h4 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+        <span>🤖</span> Pro-Level Physical Learning Gear
+      </h4>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Gear 1: mBot -->
+        <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">🤖</span>
+              <span class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full uppercase">Robotics</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-blue-600 transition">
+              Makeblock mBot Kit ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">Entry-level STEAM robot to learn robotics and programming hands-on.</p>
+          </div>
+          <a href="https://ide.mblock.cc/" target="_blank" 
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+            Explore mBot
+          </a>
+        </div>
+
+        <!-- Gear 2: Micro:Bit -->
+        <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">📟</span>
+              <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full uppercase">Electronics</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-emerald-600 transition">
+              Micro:Bit Starter Kit ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">Pocket-sized computer designed to build fun electronic games easily.</p>
+          </div>
+          <a href="https://stemsmartlabs.com/products/micro-bit-starter-kit" target="_blank" 
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-emerald-600/20 block">
+            Explore Micro:Bit
+          </a>
+        </div>
+
+        <!-- Gear 3: Coding Camp -->
+        <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-amber-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">🎲</span>
+              <span class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-1 rounded-full uppercase">Board Game</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-amber-600 transition">
+              Coding Camp Board Game ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">Screen-free board game teaching algorithms and logic through play.</p>
+          </div>
+          <a href="https://www.amazon.in/s?k=creative%27s+coding+camp+computer-free+coding+board+game&crid=198NPKJ0QF6H7&sprefix=coding+camp%2Caps%2C288&ref=nb_sb_ss_mvt-t11-ranker_2_11" target="_blank" 
+            class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-amber-500/20 block">
+            Explore Coding Camp
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AI & ROBOTICS LAB ================= -->
+  <section class="max-w-7xl mx-auto px-6 mb-12">
+    <div class="mb-6 flex items-center gap-2">
+        <span class="text-xl">🤖</span>
+        <h2 class="text-xl font-bold text-slate-900">AI & Robotics Lab</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 flex flex-col justify-between cursor-pointer group">
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-3xl">💬</span>
+                    <span class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full uppercase">AI Magic</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-blue-600 transition">
+                    AI Storyteller ➔
+                </h3>
+                <p class="text-xs text-slate-500 mb-6">Create interactive stories and magical adventures using AI.</p>
+            </div>
+            <a href="https://play.aidungeon.com/" target="_blank" 
+               class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+                Explore AI
+            </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-purple-500 flex flex-col justify-between cursor-pointer group">
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-3xl">🐍</span>
+                    <span class="text-[10px] bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full uppercase">Coding</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-purple-600 transition">
+                    Py

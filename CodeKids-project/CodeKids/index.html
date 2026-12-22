@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeKids - Coding Awareness Program</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .modal {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      opacity: 0;
+      visibility: hidden;
+      display: none;
+      /* Isko flex se hata kar none kar de */
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+      display: flex;
+      /* Jab active ho tab flex ho */
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+
+
+  <!-- NAVBAR -->
+  <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+      <!-- Logo -->
+      <div class="font-bold text-2xl text-blue-600 flex items-center gap-2">
+        <i class="fa-solid fa-rocket text-blue-600"></i> CodeKids
+      </div>
+
+      <!-- Nav Links & Buttons (Pushed to Right) -->
+      <div class="flex items-center space-x-6">
+        <div class="hidden md:flex items-center space-x-6 text-sm font-semibold">
+          <a href="#home" class="hover:text-blue-600 transition">Home</a>
+          <a href="#about" class="hover:text-blue-600 transition">Why Coding?</a>
+          <a href="#modules" class="hover:text-blue-600 transition">Curriculum</a>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <!-- Login Button Trigger -->
+          <button onclick="openLoginModal()"
+            class="text-slate-700 hover:text-blue-600 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 hover:border-blue-600 transition">
+            Login
+          </button>
+
+          <!-- Register Button Trigger -->
+          <button onclick="openRegisterModal()"
+            class="bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-blue-700 transition shadow-md shadow-blue-200">
+            Register Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </nav>
+
+  <section id="home" class="bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 text-white py-16 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+      <div class="md:w-1/2 space-y-5">
+        <span class="bg-blue-500/30 text-blue-100 text-xs font-bold px-3 py-1 rounded-full border border-blue-300/30">
+          ✨ Coding Awareness Program For School children
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
+          Empowering Young Minds Through Code!
+        </h1>
+        <p class="text-blue-100 text-base md:text-lg leading-relaxed">
+          Join our fun and interactive coding awareness program designed specially for school children to spark
+          problem-solving and creativity.
+        </p>
+        <div class="pt-2">
+          <a href="#about"
+            class="inline-flex items-center gap-2 bg-yellow-400 text-slate-900 font-bold px-6 py-3.5 rounded-xl shadow-lg hover:bg-yellow-300 transition transform hover:-translate-y-0.5">
+            <span>Explore Modules & Features</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="md:w-1/2">
+        <div class="relative">
+          <div class="absolute -inset-1 bg-gradient-to-r from-yellow-400 to-pink-500 rounded-3xl blur opacity-30">
+          </div>
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700" alt="Kids Coding"
+            class="relative rounded-2xl shadow-2xl w-full object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script async src="https://cse.google.com/cse.js?cx=936d28e3fba0f4669">
+</script>
+<div class="gcse-search"></div>
+
+  <section id="about" class="py-16 max-w-6xl mx-auto px-4">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-3xl font-extrabold text-slate-900">Why Coding for Kids?</h2>
+      <p class="text-sm text-blue-600 font-semibold mt-2 flex items-center justify-center gap-1">
+        <i class="fa-solid fa-hand-pointer animate-bounce"></i> Click any card or "Tap to see" button to open detailed
+        breakdown & examples!
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div onclick="openModal('modal-logic')"
+        class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 hover:border-blue-500 cursor-pointer transition-all duration-300 transform hover:-translate-y-1.5 group flex flex-col justify-between">
+        <div>
+          <div
+            class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition">
+            🧩
+          </div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-lg text-slate-800 group-hover:text-blue-600 transition">Logic & Problem Solving
+            </h3>
+            <button
+              class="bg-blue-50 group-hover:bg-blue-600 text-blue-600 group-hover:text-white text-xs font-bold px-3 py-1.5 rounded-full transition-colors flex items-center gap-1">
+              <span>Tap to see</span>
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Helps kids analyze problems logically and break complex challenges into step-by-step solutions.
+          </p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Module Details</span>
+          <span class="text-blue-600 font-bold">3 Interactive Topics ➔</span>
+        </div>
+      </div>
+
+      <div onclick="openModal('modal-creativity')"
+        class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 hover:border-purple-500 cursor-pointer transition-all duration-300 transform hover:-translate-y-1.5 group flex flex-col justify-between">
+        <div>
+          <div
+            class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition">
+            🎨
+          </div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-lg text-slate-800 group-hover:text-purple-600 transition">Creative Thinking</h3>
+            <button
+              class="bg-purple-50 group-hover:bg-purple-600 text-purple-600 group-hover:text-white text-xs font-bold px-3 py-1.5 rounded-full transition-colors flex items-center gap-1">
+              <span>Tap to see</span>
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Turn imagination into reality by creating simple games, animations, digital art, and interactive stories.
+          </p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Module Details</span>
+          <span class="text-purple-600 font-bold">Projects & Design ➔</span>
+        </div>
+      </div>
+
+      <div onclick="openModal('modal-future')"
+        class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 hover:border-emerald-500 cursor-pointer transition-all duration-300 transform hover:-translate-y-1.5 group flex flex-col justify-between">
+        <div>
+          <div
+            class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition">
+            🚀
+          </div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-lg text-slate-800 group-hover:text-emerald-600 transition">Future-Ready Skills
+            </h3>
+            <button
+              class="bg-emerald-50 group-hover:bg-emerald-600 text-emerald-600 group-hover:text-white text-xs font-bold px-3 py-1.5 rounded-full transition-colors flex items-center gap-1">
+              <span>Tap to see</span>
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Prepares students for the digital future early through AI awareness, technology, and career building.
+          </p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Module Details</span>
+          <span class="text-emerald-600 font-bold">AI & Careers ➔</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+  <!-- ============================ -->
+  <!-- CURRICULUM + REGISTRATION SECTION START -->
+  <!-- ============================ -->
+  <section id="modules" class="py-16 bg-slate-100/70 border-y border-slate-200/60 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT SIDE: Program Curriculum (7 Columns) -->
+      <div class="md:col-span-7 space-y-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Our Program Curriculum</h2>
+          <p class="text-xs text-blue-600 font-semibold mt-1">✨ Click any level card below to view syllabus map and
+            projects!</p>
+        </div>
+
+        <!-- Level 1 -->
+        <div onclick="openModal('modal-scratch')"
+          class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 cursor-pointer transition hover:shadow-md flex items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition">
+              🐱</div>
+            <div>
+              <h4 class="font-bold text-slate-800 text-base group-hover:text-blue-600 transition">Level 1: Scratch
+                Adventures</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Age 8-11 • Visual Block Programming</p>
+            </div>
+          </div>
+          <button
+            class="bg-blue-50 text-blue-600 text-xs font-bold px-3.5 py-2 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition flex items-center gap-1">
+            <span>View Topics</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+
+        <!-- Level 2 -->
+        <div onclick="openModal('modal-web')"
+          class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:border-purple-500 cursor-pointer transition hover:shadow-md flex items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition">
+              🌐</div>
+            <div>
+              <h4 class="font-bold text-slate-800 text-base group-hover:text-purple-600 transition">Level 2: Web Wizards
+              </h4>
+              <p class="text-xs text-slate-500 mt-0.5">Age 13-15 • HTML, CSS & Websites</p>
+            </div>
+          </div>
+          <button
+            class="bg-purple-50 text-purple-600 text-xs font-bold px-3.5 py-2 rounded-xl group-hover:bg-purple-600 group-hover:text-white transition flex items-center gap-1 pointer-events-none">
+            <span>View Topics</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+
+        <!-- Level 3 -->
+        <div onclick="openModal('modal-python')"
+          class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:border-emerald-500 cursor-pointer transition hover:shadow-md flex items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition">
+              🐍</div>
+            <div>
+              <h4 class="font-bold text-slate-800 text-base group-hover:text-emerald-600 transition">Level 3: Python
+                Explorers</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Age 16-17 • Real Syntax & Game Logic</p>
+            </div>
+          </div>
+          <button
+            class="bg-emerald-50 text-emerald-600 text-xs font-bold px-3.5 py-2 rounded-xl group-hover:bg-emerald-600 group-hover:text-white transition flex items-center gap-1">
+            <span>View Topics</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+
+        <!-- Level 4 -->
+        <div onclick="openModal('modal-ai')"
+          class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:border-red-500 cursor-pointer transition hover:shadow-md flex items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition">
+              🤖</div>
+            <div>
+              <h4 class="font-bold text-slate-800 text-base group-hover:text-red-600 transition">Level 4: AI & App
+                Creators</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Age 18-20 • Machine Learning & Apps</p>
+            </div>
+          </div>
+          <button
+            class="bg-red-50 text-red-600 text-xs font-bold px-3.5 py-2 rounded-xl group-hover:bg-red-600 group-hover:text-white transition flex items-center gap-1 pointer-events-none">
+            <span>View Topics</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+
+
+      <!-- RIGHT SIDE: Registration Form (5 Columns) -->
+      <div class="md:col-span-5 bg-white p-6 rounded-3xl shadow-xl border border-gray-100" id="register">
+
+        <div style="text-align: center; margin-bottom: 20px;">
+          <h2 style="font-size: 22px; font-weight: bold; color: #111827; margin-bottom: 5px;">Register for Awareness
+            Session</h2>
+          <p style="font-size: 13px; color: #4b5563;">Book a free seat for upcoming interactive session.</p>
+        </div>
+
+        <form action="mailto:nitingupta97768@gmail.com" method="POST" enctype="text/plain">
+
+          <div style="margin-bottom: 15px;">
+            <label
+              style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 4px;">Student
+              Name</label>
+            <input type="text" name="Student Name" required placeholder="Enter full name"
+              style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+          </div>
+
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 4px;">School
+              & Class</label>
+            <input type="text" name="School and Class" required placeholder="e.g. ABC School, Class"
+              style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+          </div>
+
+          <div style="margin-bottom: 15px;">
+            <label
+              style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 4px;">Contact
+              Number</label>
+            <input type="tel" name="Contact Number" required placeholder="Enter 10-digit mobile number"
+              style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <label
+              style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 4px;">Parent's
+              Email</label>
+            <input type="email" name="Parents Email" required placeholder="email@example.com"
+              style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+          </div>
+
+          <button type="submit"
+            style="width: 100%; background-color: #2563eb; color: white; padding: 12px; font-size: 14px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">
+            SUBMIT REGISTRATION
+          </button>
+
+        </form>
+
+
+        <div class="text-4xl">😎
+
+          <div>
+            <h4 class="font-bold text-amber-900">Meme of the Day</h4>
+            <p class="text-xs text-amber-800">"When your code runs on the first try... impossible!"</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+  <!-- ============================ -->
+  <!-- CURRICULUM + REGISTRATION SECTION END -->
+  <!-- ============================ -->
+
+
+
+
+
+  <!-- Main Section  game-->
+  <section class="max-w-6xl mx-auto px-4 my-12">
+
+    <!-- Main Section Heading -->
+    <div class="text-center mb-8">
+      <span class="bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">🎮
+        Code & Chill Zone</span>
+      <h3 class="text-2xl font-bold text-slate-900 mt-2">Explore Games, Fun Facts & Gear</h3>
+      <p class="text-xs text-slate-500 mt-1">Click on any card to dive deeper!</p>
+    </div>
+
+    <!-- GAMES & CARDS SECTION (Color-Coded Theme for Each Game) -->
+    <section id="games" class="max-w-7xl mx-auto px-6 pb-20">
+      <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+        <span>🕹️</span> Popular Coding Games
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Card 1: Scratch (Blue Theme) -->
+        <div
+          class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">🐱</span>
+              <span
+                class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full uppercase">Visual</span>
+            </div>
+            <h3
+              class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-blue-600 transition">
+              Scratch ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">Create games and animations visually.</p>
+          </div>
+          <a href="scratch.html" target="_blank"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+            Play Scratch
+          </a>
+        </div>
+
+        <!-- Card 2: CodeMonkey (Orange Theme) -->
+        <div
+          class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-amber-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">🐵</span>
+              <span
+                class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-1 rounded-full uppercase">Interactive</span>
+            </div>
+            <h3
+              class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-amber-600 transition">
+              CodeMonkey ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">Solve puzzles and catch bananas with code!</p>
+          </div>
+
+          <button onclick="openGameModal('https://www.playcodemonkey.com/', 'Scratch - Visual Coding')"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+            Explore AI
+          </button>
+        </div>
+
+        <!-- Card 3: Flexbox Froggy (Green Theme) -->
+        <div
+          class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">🐸</span>
+              <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full uppercase">CSS
+                Game</span>
+            </div>
+            <h3
+              class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-emerald-600 transition">
+              Flexbox Froggy ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">Help frogs by writing real CSS code.</p>
+          </div>
+          <a href="froggame.html" target="_blank"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-emerald-600/20 block">
+            Play Froggy
+          </a>
+        </div>
+
+        <!-- Card 4: Blockly Games (Purple Theme) -->
+        <div
+          class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-purple-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">🧩</span>
+              <span
+                class="text-[10px] bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full uppercase">Puzzles</span>
+            </div>
+            <h3
+              class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-purple-600 transition">
+              Blockly Games ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">Master programming logic with fun puzzles.</p>
+          </div>
+
+          <button onclick="openGameModal('https://blockly.games/', 'Scratch - Visual Coding')"
+            class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+            Play Scratch Inside
+          </button>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- ================= ROW 2: FUN CODING EXPLORERS ================= -->
+    <div class="mb-10 max-w-7xl mx-auto px-6">
+      <h4 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+        <span>🔍</span> Fun Coding Explorers
+      </h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Card 1: The Bug Hunter (Purple Theme) -->
+        <div
+          class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-purple-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">🐱‍💻</span>
+              <span
+                class="text-[10px] bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full uppercase">Tips</span>
+            </div>
+            <h3
+              class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-purple-600 transition">
+              The Bug Hunter ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">"Fix one bug, get three new ones for free!"</p>
+          </div>
+          <a href="BUghung.html" target="_blank"
+            class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-purple-600/20 block">
+            Explore Bugs
+          </a>
+        </div>
+
+        <!-- Card 2: Coffee to Code (Blue Theme) -->
+        <div
+          class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">☕</span>
+              <span
+                class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full uppercase">Code</span>
+            </div>
+            <h3
+              class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-blue-600 transition">
+              Coffee to Code ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">"Converting caffeine into logic since day one."</p>
+          </div>
+          <a href="coffeCode.html" target="_blank"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+            Read Dev.to
+          </a>
+        </div>
+
+        <!-- Card 3: First Try Magic (Emerald Theme) -->
+        <div
+          class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">🚀</span>
+              <span
+                class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full uppercase">Logic</span>
+            </div>
+            <h3
+              class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-emerald-600 transition">
+              First Try Magic ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">"When code runs with zero errors on first try!"</p>
+          </div>
+          <a href="firsttrymagic.html" target="_blank"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-emerald-600/20 block">
+            Play Lightbot
+          </a>
+        </div>
+
+        <!-- Card 4: AI Future Boss (Amber Theme) -->
+        <div
+          class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-amber-500 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-3xl">🤖</span>
+              <span
+                class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-1 rounded-full uppercase">AI</span>
+            </div>
+            <h3
+              class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-amber-600 transition">
+              AI Future Boss ➔
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">"Commanding robots is just child's play now."</p>
+          </div>
+          <a href="aiFutureboss.html" target="_blank"
+            class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-amber-500/20 block">
+            Explore AI
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= ROW 3: PHYSICAL KITS ================= -->
+    <!-- ================= ROW 3: PHYSICAL KITS (FULLY CLICKABLE) ================= -->
+    <!-- Hands-on Learning Gear Section -->
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+      <div class="text-center mb-8">
+        <h3 class="text-2xl font-bold text-slate-900">Hands-on Learning Gear</h3>
+        <p class="text-xs text-slate-500 mt-2">We bring coding to life with world-class educational tools.</p>
+      </div>
+
+      <div>
+        <h4 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+          <span>🤖</span> Pro-Level Physical Learning Gear
+        </h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+          <!-- Gear 1: mBot (Blue Theme) -->
+          <div
+            class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-3xl">🤖</span>
+                <span
+                  class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full uppercase">Robotics</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-blue-600 transition">
+                Makeblock mBot Kit ➔
+              </h3>
+              <p class="text-xs text-slate-500 mb-6">Entry-level STEAM robot to learn robotics and programming hands-on.
+              </p>
+            </div>
+
+            <button onclick="openGameModal('https://ide.mblock.cc/', 'Scratch - Visual Coding')"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+              Explore mBot
+            </button>
+          </div>
+
+          <!-- Gear 2: Micro:Bit (Emerald Theme) -->
+          <div
+            class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-3xl">📟</span>
+                <span
+                  class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full uppercase">Electronics</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-emerald-600 transition">
+                Micro:Bit Starter Kit ➔
+              </h3>
+              <p class="text-xs text-slate-500 mb-6">Pocket-sized computer designed to build fun electronic games
+                easily.</p>
+            </div>
+
+            <button onclick="openGameModal('https://shop.stemsmartlabs.com/', 'Scratch - Visual Coding')"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+              Explore Micro:Bit
+            </button>
+
+          </div>
+
+          <!-- Gear 3: Coding Camp (Amber Theme) -->
+          <div
+            class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-amber-500 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-3xl">🎲</span>
+                <span class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-1 rounded-full uppercase">Board
+                  Game</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-amber-600 transition">
+                Coding Camp Board Game ➔
+              </h3>
+              <p class="text-xs text-slate-500 mb-6">Screen-free board game teaching algorithms and logic through play.
+              </p>
+            </div>
+            <a href="campboad.html" target="_blank"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-amber-500/20 block">
+              Explore Coding Camp
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ================= AI & ROBOTICS LAB ================= -->
+  <section class="max-w-7xl mx-auto px-6 mb-12">
+    <!-- Section Heading -->
+    <div class="mb-6 flex items-center gap-2">
+      <span class="text-xl">🤖</span>
+      <h2 class="text-xl font-bold text-slate-900">AI & Robotics Lab</h2>
+    </div>
+
+    <!-- AI & Robotics Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- Card 1: AI Storyteller (Blue Theme) -->
+      <div
+        class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">💬</span>
+            <span class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full uppercase">AI
+              Magic</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-blue-600 transition">
+            AI Storyteller ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Create interactive stories and magical adventures using AI.</p>
+        </div>
+
+        <button onclick="openGameModal('https://www.easemate.ai/', 'Scratch - Visual Coding')"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+          Explore AI
+        </button>
+      </div>
+
+      <!-- Card 2: Python Playground (Purple Theme) -->
+      <div
+        class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-purple-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🐍</span>
+            <span
+              class="text-[10px] bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full uppercase">Coding</span>
+          </div>
+          <h3
+            class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-purple-600 transition">
+            Python Playground ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Write your very first lines of Python code easily.</p>
+        </div>
+
+        <button onclick="openGameModal('https://www.onlinegdb.com/', 'Scratch - Visual Coding')"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+          Start Coding
+        </button>
+      </div>
+
+      <!-- Card 3: Robo Simulator (Emerald Theme) -->
+      <div
+        class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🦾</span>
+            <span
+              class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full uppercase">Robotics</span>
+          </div>
+          <h3
+            class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-emerald-600 transition">
+            Robo Simulator ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Control virtual robots and solve complex maze challenges.</p>
+        </div>
+
+
+        <button onclick="openGameModal('https://browserbotics.com/', 'Scratch - Visual Coding')"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+          Play & Learn
+        </button>
+
+      </div>
+
+      <!-- Card 4: Junior App Lab (Amber Theme) -->
+      <div
+        class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-amber-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🚀</span>
+            <span
+              class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-1 rounded-full uppercase">Apps</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-amber-600 transition">
+            Junior App Lab ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Design and build your own fun mobile games and apps.</p>
+        </div>
+
+        <button onclick="openGameModal('https://code.org/en-US', 'Scratch - Visual Coding')"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+          Build Apps
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ADVANCED AI & FUTURE TECH ================= -->
+  <section class="max-w-7xl mx-auto px-6 mb-12">
+    <!-- Advanced AI Section Heading -->
+    <div class="mb-6 flex items-center gap-2">
+      <span class="text-xl">⚡</span>
+      <h2 class="text-xl font-bold text-slate-900">Advanced AI & Future Tech</h2>
+    </div>
+
+    <!-- Advanced AI Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- Card 1: Neural Networks (Blue Theme) -->
+      <div
+        class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-blue-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🧠</span>
+            <span
+              class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full uppercase">Neural</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-blue-600 transition">
+            Neural Networks ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Explore how computers think and learn like human brains.</p>
+        </div>
+        <a href="neuralNetwork.html" target="_blank"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+          Explore AI
+        </a>
+
+      </div>
+
+      <!-- Card 2: Computer Vision (Purple Theme) -->
+      <div
+        class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-purple-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">👁️</span>
+            <span
+              class="text-[10px] bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full uppercase">Vision</span>
+          </div>
+          <h3
+            class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-purple-600 transition">
+            Computer Vision ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Teach machines how to see, recognize faces, and track objects.</p>
+        </div>
+        <a href="computervision.html" target="_blank"
+          class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-purple-600/20 block">
+          Try Demos
+
+        </a>
+
+
+      </div>
+
+      <!-- Card 3: Speech & Voice AI (Emerald Theme) -->
+      <div
+        class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🗣️</span>
+            <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full uppercase">Voice
+              AI</span>
+          </div>
+          <h3
+            class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-emerald-600 transition">
+            Speech & Voice AI ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Build smart voice assistants and speech translation tools.</p>
+        </div>
+
+        <button onclick="openGameModal('https://quickwerx.com/', 'Scratch - Visual Coding')"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+          Test Voice AI
+        </button>
+      </div>
+
+      <!-- Card 4: Generative Models (Amber Theme) -->
+      <div
+        class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-amber-500 flex flex-col justify-between cursor-pointer group">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-3xl">🔮</span>
+            <span
+              class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-1 rounded-full uppercase">GenAI</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-amber-600 transition">
+            Generative Models ➔
+          </h3>
+          <p class="text-xs text-slate-500 mb-6">Generate stunning artworks and text using advanced neural models.</p>
+        </div>
+
+        <button onclick="openGameModal('https://www.prompt-plus.io/', 'Scratch - Visual Coding')"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+          Create Now
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================ -->
+  <!-- FUN ZONE SECTION START -->
+  <!-- ============================ -->
+  <section class="py-16 bg-sky-50" id="fun-zone">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide bg-sky-100 text-sky-700 uppercase">Fun
+          Zone</span>
+        <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
+          Learn, Play, and Grow!
+        </h2>
+        <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-600">
+          Coding is not just serious, it's fun too! Meet our mascot and step into an exciting new world.
+        </p>
+      </div>
+
+      <!-- Grid Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+
+        <!-- Left: Cartoon / Mascot Card -->
+        <div
+          class="lg:col-span-1 bg-white p-8 rounded-3xl shadow-xl border border-gray-100 text-center flex flex-col items-center hover:border-sky-400 transition duration-300">
+          <div
+            class="w-48 h-48 bg-sky-100 rounded-2xl flex items-center justify-center mb-6 overflow-hidden shadow-inner">
+            <img src="Little power robot.svg" alt="Cartoon Mascot" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-2xl font-bold text-sky-900">Hi, I am Mascot!</h3>
+          <p class="mt-3 text-gray-600 text-base">
+            I am your coding buddy! Let's build logic and play games together.
+          </p>
+        </div>
+
+        <!-- Right: Feature Cards Grid (Color Mixed) -->
+        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+          <!-- Card 1: Coding Puzzles (Yellow/Amber Theme) -->
+          <div
+            class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-amber-500 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-3xl">🧩</span>
+                <span
+                  class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-1 rounded-full uppercase">Logic</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-amber-600 transition">
+                Coding Puzzles ➔
+              </h3>
+              <p class="text-xs text-slate-500 mb-6">Connect blocks to build mini programs and learn core logic easily.
+              </p>
+            </div>
+            <a href="codepuzzle.html" target="_blank"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-amber-500/20 block">
+              Play Puzzles
+            </a>
+
+          </div>
+
+          <!-- Card 2: Game Zone (Emerald Theme) -->
+          <div
+            class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-emerald-500 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-3xl">🎮</span>
+                <span
+                  class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full uppercase">Games</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-emerald-600 transition">
+                Game Zone ➔
+              </h3>
+              <p class="text-xs text-slate-500 mb-6">Play fun interactive mini-games and take a refreshing break from
+                learning!</p>
+            </div>
+
+            <button onclick="openGameModal('https://gamedistribution.com/games/', 'Scratch - Visual Coding')"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+              Game Zone ➔
+            </button>
+          </div>
+
+          <!-- Card 3: Tech Riddles (Purple Theme) -->
+          <div
+            class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-purple-500 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-3xl">💡</span>
+                <span
+                  class="text-[10px] bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full uppercase">Riddles</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-purple-600 transition">
+                Tech Riddles ➔
+              </h3>
+              <p class="text-xs text-slate-500 mb-6">Solve interesting computer and robotics riddles to test your
+                knowledge.</p>
+            </div>
+            <a href="techriddle.html" target="_blank"
+              class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-purple-600/20 block">
+              Solve Riddles
+            </a>
+          </div>
+
+          <!-- Card 4: Creative Hub (Rose/Pink Theme) -->
+          <div
+            class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-rose-500 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-3xl">🎨</span>
+                <span class="text-[10px] bg-rose-100 text-rose-700 font-bold px-2.5 py-1 rounded-full uppercase">Art &
+                  Design</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-slate-800 mb-1 group-hover:underline group-hover:text-rose-600 transition">
+                Creative Hub ➔
+              </h3>
+              <p class="text-xs text-slate-500 mb-6">Create digital art and animations to showcase your imagination to
+                the world.</p>
+            </div>
+
+            <button onclick="openGameModal('https://www.autodraw.com', 'Scratch - Visual Coding')"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs text-center transition shadow-md shadow-blue-600/20 block">
+              Start Drawing
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- ============================ -->
+  <!-- FUN ZONE SECTION END -->
+  <!-- ============================ -->
+
+
+  <div id="modal-logic"
+    class="modal fixed inset-0 z-50 items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+      onclick="event.stopPropagation()">
+      <button onclick="closeModal('modal-logic')"
+        class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div
+          class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+          🧩
+        </div>
+        <div>
+          <h3 class="text-2xl font-extrabold text-blue-600">Logic & Problem Solving</h3>
+          <p class="text-xs text-slate-500">How coding trains the brain to think systematically</p>
+        </div>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700" alt="Logic"
+        class="rounded-2xl w-full h-44 object-cover mb-5 border border-slate-100">
+
+      <div class="space-y-4 text-xs text-slate-700">
+
+
+        <div class="bg-blue-50/80 p-4 rounded-2xl border border-blue-100">
+          <h4 class="font-bold text-blue-900 text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-lightbulb text-blue-600"></i> Regular Problem Solving vs. Coder's Mindset
+
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+              <span class="font-bold text-red-500 block mb-1">❌ Traditional Approach:</span>
+              <p class="text-slate-600">Trying to solve a huge problem all at once, leading to confusion and getting
+                stuck.</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-sm">
+              <span class="font-bold text-emerald-600 block mb-1">✅ Coder's Algorithmic Approach:</span>
+              <p class="text-slate-600">Decomposing the problem into 3 small steps, testing each step individually.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- REGULAR PROBLEM SOLVING VS CODER'S MINDSET -->
+        <div class="bg-blue-50/80 p-4 rounded-2xl border border-blue-100 mb-4">
+          <h4 class="font-bold text-blue-900 text-xs uppercase tracking-wider mb-3">
+            💡 Regular Problem Solving vs. Coder's Mindset (Click to view)
+          </h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+            <!-- 1. TRADITIONAL APPROACH -->
+            <div class="bg-white rounded-xl border border-red-200 overflow-hidden">
+              <button onclick="toggleBox('trad-app')"
+                class="w-full p-3 font-bold text-red-600 flex justify-between items-center text-xs text-left bg-red-50/50 hover:bg-red-50 cursor-pointer">
+                <span>❌ Traditional Approach</span>
+                <span class="text-xs">▼ Click</span>
+              </button>
+              <div id="trad-app" style="display: none;"
+                class="p-3 text-slate-600 space-y-2 border-t border-slate-100 text-xs">
+                <p><b>“Trying to solve the entire problem at once, which can lead to confusion, mistakes, and getting
+                    stuck.”</b></p>
+
+                <img src="p1.jpeg" alt="Traditional Approach" class="rounded-lg w-full h-32 object-cover">
+                <p class="text-slate-500 text-[11px]">
+                <p><b>1. Solve Everything at Once
+                    Try to solve the complete problem in one go.</b></p>
+                <p><b>2. More Confusion
+                    Thinking about everything together can make the problem confusing.</b></p>
+                <p><b>3. More Mistakes
+                    Without clear steps, mistakes are more likely.</b></p>
+                <p><b>4. Getting Stuck
+                    If one part becomes difficult, it can be hard to know what to do next.</b></p>
+
+                <b>
+                  <p>⭐ Key Message:</p>
+                  “Trying to solve everything at once can lead to confusion, mistakes, and getting stuck.”
+                </b></p>
+                </p>
+              </div>
+            </div>
+
+            <!-- 2. CODER'S ALGORITHMIC APPROACH -->
+            <div class="bg-white rounded-xl border border-emerald-200 overflow-hidden">
+              <button onclick="toggleBox('coder-app')"
+                class="w-full p-3 font-bold text-emerald-600 flex justify-between items-center text-xs text-left bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer">
+                <span>✅ Coder's Algorithmic Approach</span>
+                <span class="text-xs">▼ Click</span>
+              </button>
+              <div id="coder-app" style="display: none;"
+                class="p-3 text-slate-600 space-y-2 border-t border-slate-100 text-xs">
+                <p><b>“Breaking the problem into small, manageable steps, solving and testing each step individually
+                    to reach the correct solution.”</b></p>
+                <img src="p2.jpeg" alt="Coder Approach" class="rounded-lg w-full h-32 object-cover">
+                <p class="text-slate-500 text-[11px]">
+                <p><b>1. Break Down the Problem
+                    Divide a big problem into smaller and easier tasks</b></p>
+                <p><b>2. Identify Patterns
+                    Look for similarities or repeated steps that can help find a solution.</b></p>
+                <p><b>3. Plan the Solution
+                    Create a clear step-by-step algorithm before writing the code.</b></p>
+                <p><b>4. Code & Test
+                    Write the code, test each step, and check whether it works correctly.</b></p>
+                <p><b>5. Debug & Improve
+                    Find errors, fix them, and improve the solution.</b></p>
+                <p><b>
+                    <p>⭐ Key Message:</p>
+                    “Think step-by-step, solve smartly, and learn from every mistake.”
+                  </b></p>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- THE 3-STEP COMPUTATIONAL THINKING MODEL -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-3">
+            ⚡ The 3-Step Computational Thinking Model (Click to view)
+          </h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+            <!-- 3. BREAK DOWN -->
+            <div class="bg-white rounded-xl border border-indigo-200 overflow-hidden">
+              <button onclick="toggleBox('step-breakdown')"
+                class="w-full p-3 font-bold text-indigo-600 flex justify-between items-center text-xs text-left bg-indigo-50/50 hover:bg-indigo-50 cursor-pointer">
+                <span>1. Break Down</span>
+                <span class="text-xs">▼</span>
+              </button>
+              <div id="step-breakdown" style="display: none;"
+                class="p-3 text-slate-600 space-y-2 border-t border-slate-100 text-xs">
+                <p>Decompose large challenges into tiny manageable pieces.
+
+                </p>
+                <img src="p5.jpeg" alt="Break Down" class="rounded-lg w-full h-24 object-cover">
+                <p class="text-slate-500 text-[11px]">
+                <p><b>Understand the Problem</b>Read the problem carefully and understand what needs to be solved.</p>
+                <p><b>Divide into Small Tasks</b>Break the big problem into smaller and easier parts.</p>
+                <p><b>Solve Step by Step</b>Focus on one task at a time instead of everything together.</p>
+                <p><b>Check the Result</b>Test each part and make sure it works correctly.</p>
+                <p>
+                <p><b><b>⭐ Key Message:</b></b></p>
+                “Breaking a big problem into small steps makes it easier to solve.”</p>
+                </p>
+              </div>
+            </div>
+
+            <!-- 4. PATTERN MATCH -->
+            <div class="bg-white rounded-xl border border-indigo-200 overflow-hidden">
+              <button onclick="toggleBox('step-pattern')"
+                class="w-full p-3 font-bold text-indigo-600 flex justify-between items-center text-xs text-left bg-indigo-50/50 hover:bg-indigo-50 cursor-pointer">
+                <span>2. Pattern Match</span>
+                <span class="text-xs">▼</span>
+              </button>
+              <div id="step-pattern" style="display: none;"
+                class="p-3 text-slate-600 space-y-2 border-t border-slate-100 text-xs">
+                <p>Identify repeating steps and patterns.</p>
+                <img src="p4.jpeg" alt="Pattern Match" class="rounded-lg w-full h-24 object-cover">
+                <p class="text-slate-500 text-[11px]">
+                <p><b>Look for Similarities</b>Find things that are similar or repeated in the problem.</p>
+                <p><b>Identify the Pattern</b>Understand how the same pattern works in different situations.</p>
+                <p><b>Use the Pattern</b>Use the pattern to find an easier way to solve the problem.</p>
+                <p><b>Save Time & Effort</b>Recognizing patterns helps you solve similar problems faster.</p>
+                <p>
+                <p><b>⭐ Key Message:</b></p>“Find the pattern, use what you know, and solve problems smarter.”</p>
+                </p>
+              </div>
+            </div>
+
+            <!-- 5. DEBUG -->
+            <div class="bg-white rounded-xl border border-emerald-200 overflow-hidden">
+              <button onclick="toggleBox('step-debug')"
+                class="w-full p-3 font-bold text-emerald-600 flex justify-between items-center text-xs text-left bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer">
+                <span>3. Debug</span>
+                <span class="text-xs">▼</span>
+              </button>
+              <div id="step-debug" style="display: none;"
+                class="p-3 text-slate-600 space-y-2 border-t border-slate-100 text-xs">
+                <p>Test, fix errors & optimize the logic.</p>
+                <img src="p3.jpeg" alt="Debug" class="rounded-lg w-full h-24 object-cover">
+                <p class="text-slate-500 text-[11px]">
+                <p><b>Find the Error</b>Check the code and find where something is not working correctly.</p>
+                <p><b>Understand the Problem</b>Look at the error and understand what caused it.</p>
+                <p><b>Fix the Error</b>Make the necessary changes to correct the problem.</p>
+                <p><b>Test Again</b>Run the code again and check if everything works properly.</p>
+                <p>
+                <p><b>⭐ Key Message</b></p>“Find the error, fix it, and test again.”</p>
+
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">🎯 What Students Learn in this Module:
+          </h4>
+          <ul class="space-y-1.5 text-slate-600">
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+              <span><b>Algorithmic Thinking:</b> Writing precise, step-by-step instructions for computers.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+              <span><b>Conditional Logic:</b> Making smart decisions using IF-THEN-ELSE rules.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+              <span><b>Resilience & Persistence:</b> Viewing errors (bugs) as learning opportunities.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <button onclick="closeModal('modal-logic')"
+        class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold transition shadow-md">
+        Close Window
+      </button>
+    </div>
+  </div>
+
+  <div id="modal-creativity"
+    class="modal fixed inset-0 z-50 items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+      onclick="event.stopPropagation()">
+      <button onclick="closeModal('modal-creativity')"
+        class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div
+          class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+          🎨
+        </div>
+
+
+
+
+
+        <div>
+
+          <h3 class="text-2xl font-extrabold text-purple-600">Creative Thinking & Design</h3>
+          <p class="text-xs text-slate-500">Empowering kids to build their own digital universe</p>
+        </div>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=700" alt="Creativity"
+        class="rounded-2xl w-full h-44 object-cover mb-5 border border-slate-100">
+      <!-- MODAL: CREATIVE THINKING -->
+      <div id="modal-creativity"
+        class="modal fixed inset-0 z-50 items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+          onclick="event.stopPropagation()">
+          <button onclick="closeModal('modal-creativity')"
+            class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center">✕</button>
+
+          <div class="flex items-center gap-3 mb-4">
+            <div
+              class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+              🎨</div>
+            <div>
+              <h3 class="text-2xl font-extrabold text-purple-600">Creative Thinking & Design</h3>
+              <p class="text-xs text-slate-500">Empowering kids to build their own digital universe</p>
+            </div>
+          </div>
+
+          <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=700" alt="Creativity"
+            class="rounded-2xl w-full h-44 object-cover mb-5 border border-slate-100">
+
+          <div class="space-y-4 text-xs text-slate-700">
+            <!-- Description Box -->
+            <div class="bg-purple-50/80 p-4 rounded-2xl border border-purple-100">
+              <h4 class="font-bold text-purple-900 text-xs uppercase tracking-wider mb-2">🎮 Screen Consumer ➔ Screen
+                Creator</h4>
+              <p class="text-slate-600 leading-relaxed">
+                Instead of passively consuming mobile games, students learn how to design characters, program game
+                mechanics, compose digital background music, and craft interactive storylines.
+              </p>
+            </div>
+
+            <!-- Teeno Cards ka Grid -->
+            <div class="grid grid-cols-3 gap-2 text-center mt-4">
+              <div onclick="openModal('modal-animated-stories')"
+                class="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-purple-50 hover:border-purple-300 transition">
+                <div class="text-xl mb-1">🎬</div>
+                <span class="font-bold block text-slate-800">Animated Stories</span>
+                <span class="text-[10px] text-slate-500">Character dialogues</span>
+              </div>
+
+              <div onclick="openModal('modal-arcade-games')"
+                class="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-purple-50 hover:border-purple-300 transition">
+                <div class="text-xl mb-1">🕹️</div>
+                <span class="font-bold block text-slate-800">2D Arcade Games</span>
+                <span class="text-[10px] text-slate-500">Scores & Physics</span>
+              </div>
+
+              <div onclick="openModal('modal-soundtracks')"
+                class="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-purple-50 hover:border-purple-300 transition">
+                <div class="text-xl mb-1">🎵</div>
+                <span class="font-bold block text-slate-800">Digital Soundtracks</span>
+                <span class="text-[10px] text-slate-500">Code music beats</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="closeModal('modal-creativity')"
+            class="w-full mt-6 bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-bold transition shadow-md">
+            Close Window
+          </button>
+        </div>
+      </div>
+      <!-- Yeh rahi teeno cards ki ek sath complete grid -->
+      <div class="grid grid-cols-3 gap-2 text-center mt-4">
+        <div onclick="openModal('modal-animated-stories')"
+          class="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-purple-50 hover:border-purple-300 transition">
+          <div class="text-xl mb-1">🎬</div>
+          <span class="font-bold block text-slate-800">Animated Stories</span>
+          <span class="text-[10px] text-slate-500">Character dialogues</span>
+        </div>
+
+        <div onclick="openModal('modal-arcade-games')"
+          class="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-purple-50 hover:border-purple-300 transition">
+          <div class="text-xl mb-1">🕹️</div>
+          <span class="font-bold block text-slate-800">2D Arcade Games</span>
+          <span class="text-[10px] text-slate-500">Scores & Physics</span>
+        </div>
+
+        <div onclick="openModal('modal-soundtracks')"
+          class="bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-purple-50 hover:border-purple-300 transition">
+          <div class="text-xl mb-1">🎵</div>
+          <span class="font-bold block text-slate-800">Digital Soundtracks</span>
+          <span class="text-[10px] text-slate-500">Code music beats</span>
+        </div>
+      </div>
+      <div class="space-y-4 text-xs text-slate-700">
+
+
+
+
+
+
+
+        <!-- ANIMATED STORIES MODAL -->
+        <div id="modal-animated-stories"
+          class="modal fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 ">
+          <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            onclick="event.stopPropagation()">
+            <!-- Close Button -->
+            <button onclick="closeModal('modal-animated-stories')"
+              class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center">✕</button>
+
+            <h3 class="text-2xl font-extrabold text-purple-600 mb-4">🎬 Animated Stories</h3>
+
+            <div class="space-y-4">
+              <div>
+                <p class="text-xs font-bold text-slate-500 mb-1">Story 1</p>
+                <video controls class="w-full rounded-2xl border border-slate-200">
+                  <source src="video1.mp4" type="video/mp4">
+                </video>
+              </div>
+              <!-- Baaki videos yahan aayengi -->
+              <div>
+                <p class="text-xs font-bold text-slate-500 mb-1">Story 2</p>
+                <video controls class="w-full rounded-2xl border border-slate-200">
+                  <source src="video2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+            <!-- Close Window Button -->
+            <button onclick="closeModal('modal-animated-stories')"
+              class="w-full mt-6 bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-bold transition shadow-md text-xs">
+              Close Window
+            </button>
+          </div>
+        </div>
+
+
+        <!-- 2D ARCADE GAMES MODAL -->
+        <div id="modal-arcade-games"
+          class="modal fixed inset-0 z-50 items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 hidden">
+          <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            onclick="event.stopPropagation()">
+            <button onclick="closeModal('modal-arcade-games')"
+              class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center">✕</button>
+
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+                🕹️</div>
+              <div>
+                <h3 class="text-2xl font-extrabold text-purple-600">2D Arcade Games</h3>
+                <p class="text-xs text-slate-500">Scores, Physics & Interactive Game Mechanics</p>
+              </div>
+            </div>
+
+            <div class="space-y-4 text-xs">
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                <p class="font-bold text-slate-700">Game Demo 1: Space Dodger</p>
+
+                <!-- Yahan YouTube ka 100% working embed link hai -->
+                <iframe class="w-full aspect-video rounded-xl border border-slate-200" src="videogame.mp4"
+                  title="Space Dodger Demo" frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+
+                <a href="game.html" target="_blank"
+                  class="block text-center bg-purple-600 hover:bg-purple-700 text-white py-2.5 rounded-xl font-bold transition shadow-sm">
+                  Play Game 🎮
+                </a>
+              </div>
+            </div>
+
+            <button onclick="closeModal('modal-arcade-games')"
+              class="w-full mt-6 bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-bold transition shadow-md text-xs">
+              Close Window
+            </button>
+          </div>
+        </div>
+
+        <!-- 2D Arcade Games - YouTube Official Link Card -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 group">
+          <p class="font-bold text-slate-700 mb-3">Game Demo 1: Space Dodger</p>
+
+          <!-- YouTube Link Button (White Background) -->
+          <a href="https://www.youtube.com" target="_blank"
+            class="flex items-center justify-center gap-3 w-full h-32 bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-100 hover:border-slate-200 p-5">
+
+            <!-- YouTube Red Icon (SVG) -->
+            <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                fill="#FF0000" />
+            </svg>
+
+            <!-- YouTube Black Text -->
+            <span class="text-2xl font-bold text-zinc-900 tracking-tight"
+              style="font-family: 'YouTube Sans', Roboto, Arial, sans-serif;">YouTube</span>
+          </a>
+        </div>
+
+        <!-- DIGITAL SOUNDTRACKS MODAL -->
+        <div id="modal-soundtracks"
+          class="modal fixed inset-0 z-50 items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 hidden">
+          <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            onclick="event.stopPropagation()">
+            <button onclick="closeModal('modal-soundtracks')"
+              class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center">✕</button>
+
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+                🎵</div>
+              <div>
+                <h3 class="text-2xl font-extrabold text-purple-600">Digital Soundtracks</h3>
+                <p class="text-xs text-slate-500">Code music beats & background audio composition</p>
+              </div>
+            </div>
+
+            <div class="space-y-4 text-xs">
+              <!-- Track 1 -->
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                <p class="font-bold text-slate-700">Track 1: Retro Game Beat</p>
+                <audio controls class="w-full">
+                  <source src="solarflex-retro-arcade-game-music-491487.mp3" type="audio/mp3">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+
+              <!-- Track 2 -->
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                <p class="font-bold text-slate-700">Track 2: Action Adventure Theme</p>
+                <audio controls class="w-full">
+                  <source src="paulyudin-adventure-155787.mp3" type="audio/mp3">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+
+              <!-- Track 3 -->
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                <p class="font-bold text-slate-700">Track 3: Space Synthwave</p>
+                <audio controls class="w-full">
+                  <source src="octosound-space-retro-synthwave-563948.mp3" type="audio/mp3">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            </div>
+
+            <!-- Track 4-->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+              <p class="font-bold text-slate-700">Track 2: Action Adventure Theme</p>
+              <audio controls class="w-full">
+                <source src="alex-morgan-tech-circuit-data-stream-578473.mp3" type="audio/mp3">
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+
+            <!-- Track 5 -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+              <p class="font-bold text-slate-700">Track 2: Action Adventure Theme</p>
+              <audio controls class="w-full">
+                <source src="nastelbom-tech-tech-music-326611.mp3" type="audio/mp3">
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+
+            <!-- Track 6 -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+              <p class="font-bold text-slate-700">Track 2: Action Adventure Theme</p>
+              <audio controls class="w-full">
+                <source src="nastelbom-tech-308273.mp3" type="audio/mp3">
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+
+
+
+
+            <button onclick="closeModal('modal-soundtracks')"
+              class="w-full mt-6 bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-bold transition shadow-md text-xs">
+              Close Window
+            </button>
+          </div>
+        </div>
+
+
+
+
+        <div>
+          <h3 class="text-2xl font-extrabold text-emerald-600">Future-Ready Skills</h3>
+          <p class="text-xs text-slate-500">Preparing students for tomorrow's technology-driven world</p>
+        </div>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700" alt="Future Ready"
+        class="rounded-2xl w-full h-44 object-cover mb-5 border border-slate-100">
+
+      <div class="space-y-4 text-xs text-slate-700">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-100">
+            <h4 class="font-bold text-emerald-900 text-xs uppercase tracking-wider mb-1">🤖 AI Literacy</h4>
+            <p class="text-slate-600">Understanding how smart software and algorithms work without tech anxiety.</p>
+          </div>
+          <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-100">
+            <h4 class="font-bold text-emerald-900 text-xs uppercase tracking-wider mb-1">📐 Math Booster</h4>
+            <p class="text-slate-600">Visually understanding coordinates, variables, geometry, and angles in 2D space.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-2">🌟 Career Pathways Prepared Early:
+          </h4>
+          
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goToLink('https://www.google.com')"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition cursor-pointer">Artificial
+              Intelligence ➔</button>
+            <button onclick="goToLink('https://www.google.com')"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition cursor-pointer">Robotics
+              ➔</button>
+            <button onclick="goToLink('https://www.google.com')"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition cursor-pointer">Game
+              Design ➔</button>
+            <button onclick="goToLink('https://www.google.com')"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition cursor-pointer">App
+              Development ➔</button>
+              
+
+              
+            <button onclick="goToLink('https://www.google.com')"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition cursor-pointer">Data
+              Science ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <br>
+
+      <button type="button" onclick="closeCurrentModal()"
+        class="bg-white border border-slate-200 px-4 py-2 rounded-full font-bold text-slate-700 shadow-md hover:border-emerald-500 hover:text-emerald-600 transition cursor-pointer relative z-50">
+        Close ➔
+      </button>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+  <div id="modal-scratch"
+    class="modal fixed inset-0 z-50 items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+      onclick="event.stopPropagation()">
+      <button onclick="closeModal('modal-scratch')"
+        class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🐱</span>
+        <div>
+          <h3 class="text-2xl font-extrabold text-blue-600">Scratch Adventures (Level 1)</h3>
+          <p class="text-xs text-slate-500">For Age 8-11 • Visual Block Programming Curriculum</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleAccordion('scratch-1')"
+            class="w-full p-4 text-left font-bold text-slate-800 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+            <span>Module 1: Character Animation & Dialogue</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+          </button>
+          <div id="scratch-1" class="accordion-body px-4 bg-white">
+            <div class="py-3 text-slate-600 space-y-2 border-t border-slate-100">
+              <p>• Block motion commands (<code class="bg-slate-100 px-1.5 py-0.5 rounded">move 10 steps</code>, <code
+                  class="bg-slate-100 px-1.5 py-0.5 rounded">turn 15 deg</code>)</p>
+              <p>• Costume changes, speech bubbles & background music</p>
+              <p class="font-bold text-blue-600">🎯 Project: Animated Interactive Storybook</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleAccordion('scratch-2')"
+            class="w-full p-4 text-left font-bold text-slate-800 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+            <span>Module 2: Game Logic, Score & Variables</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+          </button>
+          <div id="scratch-2" class="accordion-body px-4 bg-white">
+            <div class="py-3 text-slate-600 space-y-2 border-t border-slate-100">
+              <p>• Collision detection (<code class="bg-slate-100 px-1.5 py-0.5 rounded">touching sprite?</code>)</p>
+              <p>• Score counter, lives tracker & timer variables</p>
+              <p class="font-bold text-blue-600">🎯 Project: "Catch the Falling Stars" Game</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeModal('modal-scratch')"
+        class="w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl font-bold transition">
+        Close Curriculum
+      </button>
+    </div>
+  </div>
+
+
+
+
+  <!-- Modal for Level 2 (Web Wizards) -->
+  <div id="modal-web"
+    class="modal fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <!-- Added flex flex-col to keep the bottom button neatly inside the box -->
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] flex flex-col"
+      onclick="event.stopPropagation()">
+
+      <!-- Close Button (X) -->
+      <button onclick="closeModal('modal-web')"
+        class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center cursor-pointer z-10">✕</button>
+
+      <!-- Scrollable Content Area -->
+      <div class="overflow-y-auto flex-1 pr-1">
+        <!-- Modal Header -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-3xl">🌐</span>
+          <div>
+            <h3 class="text-2xl font-extrabold text-purple-600">Level 2: Web Wizards</h3>
+            <p class="text-xs text-slate-500">Age 13-15 • HTML, CSS & Websites Curriculum</p>
+          </div>
+        </div>
+
+        <!-- Modules Container -->
+        <div class="space-y-3 text-xs">
+
+          <!-- Module 1 -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleAccordion('web-1')"
+              class="w-full p-4 text-left font-bold text-slate-800 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+              <span>Module 1: HTML & CSS Basics</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+            </button>
+            <div id="web-1" class="accordion-body px-4 bg-white" style="display: none;">
+              <div class="py-3 text-slate-600 space-y-2 border-t border-slate-100">
+                <p>• Structure tags (<code class="bg-slate-100 px-1.5 py-0.5 rounded">&lt;h1&gt;</code>, <code
+                    class="bg-slate-100 px-1.5 py-0.5 rounded">&lt;p&gt;</code>), Text styling & Colors</p>
+                <p>• CSS Box Model, Margins, Paddings & Backgrounds</p>
+                <p class="font-bold text-purple-600">🎯 Project: Personal Portfolio Website</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 2 -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleAccordion('web-2')"
+              class="w-full p-4 text-left font-bold text-slate-800 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+              <span>Module 2: JavaScript & Interactivity</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+            </button>
+            <div id="web-2" class="accordion-body px-4 bg-white" style="display: none;">
+              <div class="py-3 text-slate-600 space-y-2 border-t border-slate-100">
+                <p>• Variables, Functions & DOM Manipulation</p>
+                <p>• Click Events & Dynamic Elements handling</p>
+                <p class="font-bold text-purple-600">🎯 Project: Interactive To-Do List App</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Close Button (Inside the box) -->
+      <button onclick="closeModal('modal-web')"
+        class="w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl font-bold transition shrink-0 cursor-pointer">
+        Close Curriculum
+      </button>
+    </div>
+  </div>
+
+
+
+
+  <div id="modal-python"
+    class="modal fixed inset-0 z-50 items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+      onclick="event.stopPropagation()">
+      <button onclick="closeModal('modal-python')"
+        class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">🐍</span>
+        <div>
+          <h3 class="text-2xl font-extrabold text-emerald-600">Python Explorers (Level 2)</h3>
+          <p class="text-xs text-slate-500">For Age 12-15 • Text-based Programming Curriculum</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleAccordion('py-1')"
+            class="w-full p-4 text-left font-bold text-slate-800 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+            <span>Module 1: Variables, Data Types & Input</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+          </button>
+          <div id="py-1" class="accordion-body px-4 bg-white">
+            <div class="py-3 text-slate-600 space-y-2 border-t border-slate-100">
+              <p>• Strings, Integers, and User Input using <code
+                  class="bg-slate-100 px-1.5 py-0.5 rounded">input()</code></p>
+              <p>• String formatting & Basic Math operations</p>
+              <p class="font-bold text-emerald-600">🎯 Project: Interactive Quiz Bot</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleAccordion('py-2')"
+            class="w-full p-4 text-left font-bold text-slate-800 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+            <span>Module 2: Conditions & Loops</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+          </button>
+          <div id="py-2" class="accordion-body px-4 bg-white">
+            <div class="py-3 text-slate-600 space-y-2 border-t border-slate-100">
+              <p>• <code class="bg-slate-100 px-1.5 py-0.5 rounded">if / elif / else</code> logic statements</p>
+              <p>• <code class="bg-slate-100 px-1.5 py-0.5 rounded">while</code> and <code
+                  class="bg-slate-100 px-1.5 py-0.5 rounded">for</code> iteration loops</p>
+              <p class="font-bold text-emerald-600">🎯 Project: Secret Number Guessing Game</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <button onclick="closeModal('modal-python')"
+        class="w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl font-bold transition">
+        Close Curriculum
+      </button>
+    </div>
+  </div>
+
+
+
+
+
+  <!-- Modal for Level 4 (AI & App Creators) -->
+  <div id="modal-ai"
+    class="modal fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <!-- Main Box with flex-col so items stay stacked properly -->
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] flex flex-col"
+      onclick="event.stopPropagation()">
+
+      <!-- Close Button (X) at Top Right -->
+      <button onclick="closeModal('modal-ai')"
+        class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center cursor-pointer z-10">✕</button>
+
+      <!-- Scrollable Content Area -->
+      <div class="overflow-y-auto flex-1 pr-1">
+        <!-- Modal Header -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-3xl">🤖</span>
+          <div>
+            <h3 class="text-2xl font-extrabold text-red-600">Level 4: AI & App Creators</h3>
+            <p class="text-xs text-slate-500">Age 18-20 • Machine Learning & Apps Curriculum</p>
+          </div>
+        </div>
+
+        <!-- Modules Container -->
+        <div class="space-y-3 text-xs">
+          <!-- Module 1 -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleAccordion('ai-1')"
+              class="w-full p-4 text-left font-bold text-slate-800 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+              <span>Module 1: Machine Learning Fundamentals</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+            </button>
+            <div id="ai-1" class="accordion-body px-4 bg-white" style="display: none;">
+              <div class="py-3 text-slate-600 space-y-2 border-t border-slate-100">
+                <p>• Introduction to AI & Training datasets</p>
+                <p>• Basic Python Libraries (<code class="bg-slate-100 px-1.5 py-0.5 rounded">NumPy</code>, <code
+                    class="bg-slate-100 px-1.5 py-0.5 rounded">Pandas</code>)</p>
+                <p class="font-bold text-red-600">🎯 Project: Image Classification Model</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 2 -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleAccordion('ai-2')"
+              class="w-full p-4 text-left font-bold text-slate-800 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+              <span>Module 2: App Development & Deployment</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+            </button>
+            <div id="ai-2" class="accordion-body px-4 bg-white" style="display: none;">
+              <div class="py-3 text-slate-600 space-y-2 border-t border-slate-100">
+                <p>• UI/UX design principles & Connecting APIs</p>
+                <p>• Building and deploying full-stack mobile/web applications</p>
+                <p class="font-bold text-red-600">🎯 Project: Smart AI Chatbot App</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Close Curriculum Button (Inside the white box) -->
+      <button onclick="closeModal('modal-ai')"
+        class="w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl font-bold transition shrink-0 cursor-pointer">
+        Close Curriculum
+      </button>
+
+    </div>
+  </div>
+
+  </footer>
+
+  <script>
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.classList.add('modal-open');
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    // Close modal when clicking dark backdrop outside the container
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', function (e) {
+        if (e.target === this) {
+          closeModal(this.id);
+        }
+      });
+    });
+
+    // Accordion Toggle function inside modals
+    function toggleAccordion(id) {
+      const body = document.getElementById(id);
+      if (body) {
+        body.classList.toggle('open');
+      }
+    }
+  </script>
+
+
+  <script>
+    function toggleBox(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        if (el.style.display === "none" || el.style.display === "") {
+          el.style.display = "block";
+        } else {
+          el.style.display = "none";
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .modal {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
+  </style>
+
+  <!-- FUTURE-READY SKILLS MODAL -->
+  <div id="modal-future"
+    class="modal fixed inset-0 z-50 items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+      onclick="event.stopPropagation()">
+      <button onclick="closeModal('modal-future')"
+        class="absolute top-5 right-5 bg-slate-100 hover:bg-slate-200 w-9 h-9 rounded-full font-bold text-slate-600 transition flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div>
+          <h3 class="text-2xl font-extrabold text-emerald-600">Future-Ready Skills</h3>
+          <p class="text-xs text-slate-500">Preparing students for tomorrow's technology-driven world</p>
+        </div>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700" alt="Future Ready"
+        class="rounded-2xl w-full h-44 object-cover mb-5 border border-slate-100">
+
+      <div class="space-y-4 text-xs text-slate-700">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-100">
+            <h4 class="font-bold text-emerald-900 text-xs uppercase tracking-wider mb-1">🤖 AI Literacy</h4>
+            <p class="text-slate-600">Understanding how smart software and algorithms work without tech anxiety.</p>
+          </div>
+          <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-100">
+            <h4 class="font-bold text-emerald-900 text-xs uppercase tracking-wider mb-1">📐 Math Booster</h4>
+            <p class="text-slate-600">Visually understanding coordinates, variables, geometry, and angles in 2D space.
+            </p>
+          </div>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-2">🌟 Career Pathways Prepared Early:
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.google.com/search?q=Artificial+Intelligence+for+school+kids" target="_blank"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition inline-block">Artificial
+              Intelligence ➔</a>
+            <a href="https://www.google.com/search?q=Robotics+projects+for+kids" target="_blank"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition inline-block">Robotics
+              ➔</a>
+            <a href="https://www.google.com/search?q=Game+design+for+kids+coding" target="_blank"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition inline-block">Game
+              Design ➔</a>
+            <a href="https://www.google.com/search?q=App+development+for+school+students" target="_blank"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition inline-block">App
+              Development ➔</a>
+            <a href="https://www.google.com/search?q=Data+science+basics+for+kids" target="_blank"
+              class="bg-white border border-slate-200 px-3 py-1.5 rounded-full font-medium text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-600 transition inline-block">Data
+              Science ➔</a>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeModal('modal-future')"
+        class="w-full mt-6 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold transition shadow-md">
+        Close Window
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT TO CONTROL MODALS (Yahi sabse zaroori tha!) -->
+  <script>
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.classList.add('modal-open');
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    // Background click karne par modal band ho jaye
+    window.onclick = function (event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.classList.remove('active');
+        document.body.classList.remove('modal-open');
+      }
+    }
+  </script>
+
+
+
+
+
+  <script>
+    function goToLink(url) {
+      window.location.href = url;
+    }
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Yeh code saare elements par click force kar dega
+      const checkElements = document.querySelectorAll("a, span, button");
+      checkElements.forEach(el => {
+        if (el.innerText.includes("Artificial Intelligence") || el.innerText.includes("Robotics")) {
+          el.style.cursor = "pointer";
+          el.onclick = function (e) {
+            e.stopPropagation();
+            window.open("https://www.google.com", "_blank");
+          };
+        }
+      });
+    });
+  </script>
+
+
+  <!-- ================= CHATBOT WIDGET START ================= -->
+
+  <!-- 1. Chatbot Circle Button (Gol Icon) -->
+  <div id="chat-button"
+    style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background-color: #4F46E5; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.2); cursor: pointer; display: flex; justify-content: center; align-items: center; z-index: 10000; font-size: 28px; color: white; transition: 0.3s;"
+    onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+    💬
+  </div>
+
+  <!-- 2. Chatbot Popup Window (Jo click karne par khulega) -->
+  <div id="chat-window"
+    style="position: fixed; bottom: 90px; right: 20px; width: 380px; height: 550px; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-radius: 16px; overflow: hidden; display: none; background: white; border: 1px solid #e2e8f0; flex-direction: column;">
+
+    <!-- Header with Close & Maximize Buttons -->
+    <div
+      style="background: #4F46E5; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="color: white; font-weight: bold; font-family: sans-serif; font-size: 14px;">🤖 CodeKids
+        Assistant</span>
+      <button id="close-chat"
+        style="color: white; background: rgba(255,255,255,0.2); border: none; font-weight: bold; cursor: pointer; font-size: 12px; padding: 5px 10px; border-radius: 8px; transition: 0.2s;"
+        onmouseover="this.style.background='rgba(255,255,255,0.4)'"
+        onmouseout="this.style.background='rgba(255,255,255,0.2)'">✖ Close</button>
+    </div>
+
+    <!-- YAHAN APNA LANDBOT KA URL DAALNA HAI -->
+    <iframe src="https://landbot.online/v3/H-3495034-8PJ9EXO8O459RS1E/index.html" width="100%" height="100%"
+      style="border: none; flex-grow: 1;"></iframe>
+
+  </div>
+
+  <!-- 3. Click Function (Button kaam karne ke liye) -->
+  <script>
+    const chatBtn = document.getElementById('chat-button');
+    const chatWin = document.getElementById('chat-window');
+    const closeBtn = document.getElementById('close-chat');
+
+    // Jab Gol icon par click ho toh Chat khule
+    chatBtn.addEventListener('click', () => {
+      chatWin.style.display = 'flex';
+      chatBtn.style.display = 'none';
+    });
+
+    // Jab Close par click ho toh Chat band ho jaye
+    closeBtn.addEventListener('click', () => {
+      chatWin.style.display = 'none';
+      chatBtn.style.display = 'flex';
+    });
+  </script>
+
+  <!-- ================= CHATBOT WIDGET END ================= -->
+
+
+
+  <script>
+    // Unique name ke sath open/close
+    function openWebModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeWebModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }
+    }
+
+    // Unique name ke sath accordion toggle
+    function toggleWebAccordion(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        if (element.style.display === "block") {
+          element.style.display = "none";
+        } else {
+          element.style.display = "block";
+        }
+      }
+    }
+  </script>
+
+  <script>
+    function openAiModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeAiModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }
+    }
+
+    function toggleAiAccordion(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        if (element.style.display === "block") {
+          element.style.display = "none";
+        } else {
+          element.style.display = "block";
+        }
+      }
+    }
+  </script>
+
+
+
+
+  <script>
+    function toggleAccordion(contentId) {
+      const element = document.getElementById(contentId);
+      if (element) {
+        // Agar pehle se hidden hai ya style blank hai, toh khol do; warna band kar do
+        if (element.style.display === "none" || element.style.display === "") {
+          element.style.display = "block";
+        } else {
+          element.style.display = "none";
+        }
+      }
+    }
+  </script>
+
+
+
+  <script>
+    function closeCurrentModal() {
+      // Ye saare modals par 'hidden' class laga dega
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        modal.classList.add('hidden');
+        modal.style.display = 'none'; // Extra safety ke liye
+      });
+    }
+  </script>
+
+
+
+  <!-- Walking Character -->
+  <div id="walking-mascot" style="position: fixed; bottom: 20px; left: -100px; z-index: 1000; transition: all 0.3s;">
+    <div
+      style="background: white; padding: 10px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 10px;">
+      <span>🤖</span>
+      <span style="font-size: 12px; font-weight: bold;">Future coder coming throught!</span>
+      <button onclick="document.getElementById('walking-mascot').style.display='none'"
+        style="cursor: pointer; border: none; background: #eee; border-radius: 50%; width: 20px; height: 20px;">×</button>
+    </div>
+  </div>
+
+  <style>
+    @keyframes walk {
+      0% {
+        left: -150px;
+      }
+
+      100% {
+        left: 100%;
+      }
+    }
+
+    #walking-mascot {
+      animation: walk 10s linear infinite;
+    }
+  </style>
+
+
+
+  <!-- GAME MODAL POPUP -->
+  <div id="gameModal"
+    class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-50 p-4 md:p-10">
+    <div
+      class="bg-white w-full h-full max-w-6xl max-h-[90vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden relative border border-slate-700">
+
+      <!-- Modal Header with Close Button -->
+      <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
+        <h3 id="modalTitle" class="font-bold text-lg">Playing Game</h3>
+        <button onclick="closeGameModal()"
+          class="bg-slate-800 hover:bg-red-600 text-white px-4 py-1.5 rounded-xl font-bold text-sm transition">
+          ✕ Close Game
+        </button>
+      </div>
+
+      <!-- Iframe Container where website will load -->
+      <div class="flex-1 w-full bg-slate-100 relative">
+        <iframe id="gameIframe" src="" class="w-full h-full border-0"></iframe>
+      </div>
+      <script>
+        function openGameModal(url, title) {
+          const modal = document.getElementById('gameModal');
+          const iframe = document.getElementById('gameIframe');
+          const modalTitle = document.getElementById('modalTitle');
+
+          modalTitle.innerText = title;
+          iframe.src = url; // Website ka link yahan load hoga
+
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+
+        function closeGameModal() {
+          const modal = document.getElementById('gameModal');
+          const iframe = document.getElementById('gameIframe');
+
+          iframe.src = ""; // Band karte hi video/game rokne ke liye src khali kar do
+          modal.classList.remove('flex');
+          modal.classList.add('hidden');
+        }
+      </script>
+
+    </div>
+  </div>
+
+  </div>
+
+
+  <!-- login page code -->
+  <!-- HERO SECTION EXAMPLE
+  <section id="home" class="py-20 text-center max-w-4xl mx-auto px-4">
+    <span class="bg-blue-100 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">🚀 Next-Gen Learning for School Kids</span>
+    <h1 class="text-4xl md:text-6xl font-black text-slate-900 mt-4 tracking-tight">
+      Empowering Young Minds Through Code
+    </h1>
+    <p class="text-slate-600 mt-4 text-base md:text-lg">
+      Join our fun and interactive coding awareness programs specially for school children to spark problem-solving skills!
+    </p>
+    <div class="mt-8">
+      <a href="#modules" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-8 py-4 rounded-2xl shadow-lg transition inline-block">
+        Explore Modules & Features →
+      </a>
+    </div>
+  </section> -->
+
+
+  <!-- SIGN IN MODAL -->
+  <div id="loginModal"
+    class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-50 p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8 relative border border-slate-100 my-auto">
+      <button onclick="closeModals()"
+        class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+
+      <div class="mb-6">
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Sign in</h2>
+        <p class="text-sm text-slate-600 mt-1.5">
+          Or <button type="button" onclick="switchToRegister()"
+            class="text-blue-600 hover:underline font-medium focus:outline-none">register for an account</button>
+        </p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Email address</label>
+          <input type="email" required
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 transition"
+            placeholder="student@example.com">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Password</label>
+          <div class="relative">
+            <input type="password" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 transition"
+              placeholder="••••••••">
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3.5 rounded-xl text-sm transition shadow-lg shadow-red-200">
+          Sign in
+        </button>
+      </form>
+
+      <div class="mt-5">
+        <button type="button" onclick="openForgotModal()"
+          class="text-sm text-red-600 hover:underline font-medium bg-transparent border-none p-0 cursor-pointer">
+          Forgot your password?
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FORGOT PASSWORD MODAL (Naya Add Kiya Gaya Hai) -->
+  <div id="forgotModal"
+    class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-50 p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8 relative border border-slate-100 my-auto">
+      <button onclick="closeModals()"
+        class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+
+      <div class="mb-6">
+        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Enter your login email</h2>
+        <p class="text-sm text-slate-600 mt-1.5">We'll send you a link to reset your password.</p>
+      </div>
+
+      <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Email address</label>
+          <input type="email" required
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-red-600 transition"
+            placeholder="me@email.com">
+        </div>
+
+        <!-- reCAPTCHA Box -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" required id="recaptchaCheck"
+              class="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+            <label for="recaptchaCheck"
+              class="text-xs font-medium text-slate-700 cursor-pointer flex items-center gap-1.5">
+              <span class="text-emerald-600 font-bold text-sm">✓</span> I'm not a robot
+            </label>
+          </div>
+          <div class="text-center">
+            <div class="text-blue-600 font-black text-xs tracking-tighter">reCAPTCHA</div>
+            <div class="text-[9px] text-slate-400">Privacy - Terms</div>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3.5 rounded-xl text-sm transition shadow-lg shadow-red-200">
+          Send Link
+        </button>
+      </form>
+
+      <div class="mt-5 text-sm text-slate-600 text-center">
+        Remembered your password? <button type="button" onclick="switchToLogin()"
+          class="text-red-600 hover:underline font-medium focus:outline-none">Sign in</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- REGISTER MODAL -->
+  <div id="registerModal"
+    class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-50 p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8 relative border border-slate-100 my-auto">
+      <button onclick="closeModals()"
+        class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+
+      <div class="mb-6">
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Register for CodeKids</h2>
+        <p class="text-sm text-slate-600 mt-1.5">Get your form back-end working in just a few clicks</p>
+      </div>
+
+      <form onsubmit="handleRegister(event)" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">First Name <span
+                class="text-red-500">*</span></label>
+            <input type="text" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 transition"
+              placeholder="Your Name">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Last Name <span
+                class="text-red-500">*</span></label>
+            <input type="text" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 transition"
+              placeholder="Last Name">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Email <span
+              class="text-red-500">*</span></label>
+          <input type="email" required
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 transition"
+            placeholder="student@example.com">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Password <span
+              class="text-red-500">*</span></label>
+          <input type="password" required
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 transition"
+            placeholder="••••••••">
+        </div>
+
+        <div class="flex items-center gap-2 text-sm text-slate-600">
+          <input type="checkbox" required id="terms" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+          <label for="terms" class="text-xs">I understand and agree to the <span
+              class="text-blue-600 underline cursor-pointer">terms of use</span> and <span
+              class="text-blue-600 underline cursor-pointer">privacy policy</span> *</label>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3.5 rounded-xl text-sm transition shadow-lg">
+          Register
+        </button>
+      </form>
+
+      <div class="mt-5 text-sm text-slate-600">
+        Already have an account? <button type="button" onclick="switchToLogin()"
+          class="text-red-600 hover:underline font-medium focus:outline-none">Sign in</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- JAVASCRIPT LOGIC login page -->
+  <script>
+    function openLoginModal() {
+      document.getElementById('registerModal').classList.remove('flex');
+      document.getElementById('registerModal').classList.add('hidden');
+      document.getElementById('forgotModal').classList.remove('flex');
+      document.getElementById('forgotModal').classList.add('hidden');
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.getElementById('loginModal').classList.add('flex');
+    }
+
+    function openRegisterModal() {
+      document.getElementById('loginModal').classList.remove('flex');
+      document.getElementById('loginModal').classList.add('hidden');
+      document.getElementById('forgotModal').classList.remove('flex');
+      document.getElementById('forgotModal').classList.add('hidden');
+      document.getElementById('registerModal').classList.remove('hidden');
+      document.getElementById('registerModal').classList.add('flex');
+    }
+
+    function openForgotModal() {
+      document.getElementById('loginModal').classList.remove('flex');
+      document.getElementById('loginModal').classList.add('hidden');
+      document.getElementById('registerModal').classList.remove('flex');
+      document.getElementById('registerModal').classList.add('hidden');
+      document.getElementById('forgotModal').classList.remove('hidden');
+      document.getElementById('forgotModal').classList.add('flex');
+    }
+
+    function switchToRegister() {
+      openRegisterModal();
+    }
+
+    function switchToLogin() {
+      openLoginModal();
+    }
+
+    function closeModals() {
+      document.getElementById('loginModal').classList.remove('flex');
+      document.getElementById('loginModal').classList.add('hidden');
+      document.getElementById('registerModal').classList.remove('flex');
+      document.getElementById('registerModal').classList.add('hidden');
+      document.getElementById('forgotModal').classList.remove('flex');
+      document.getElementById('forgotModal').classList.add('hidden');
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      localStorage.setItem('isLoggedIn', 'true');
+      alert('Sign in Successful!');
+      closeModals();
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      localStorage.setItem('isLoggedIn', 'true');
+      alert('Account Registered & Logged in Successfully!');
+      closeModals();
+    }
+
+    function handleForgotPasswordSubmit(event) {
+      event.preventDefault();
+      alert('Password reset link has been sent to your email successfully!');
+      closeModals();
+    }
+  </script>
+
+
+
+
+  <!-- EmailJS CDN
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init("APNA_PUBLIC_KEY"); // Yahan apni EmailJS Public Key daalni hai (Account settings mein milti hai)
+   })();
+</script> -->
+
+
+  <!-- update JAVASCRIPT LOGIC login page
+function handleForgotPasswordSubmit(event) {
+    event.preventDefault();
+    
+    // User ne jo email daala hai use nikal lo
+    const userEmail = event.target.querySelector('input[type="email"]').value;
+
+    // EmailJS parameters
+    const templateParams = {
+      to_email: userEmail,
+      reset_link: "https://yourwebsite.com/reset-password?email=" + userEmail
+    };
+
+    // EmailJS send function
+    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+      .then(function(response) {
+         alert('Password reset link has been successfully sent to ' + userEmail);
+         closeModals();
+      }, function(error) {
+         alert('Email bhejne mein kuch error aayi hai. Kripya fir se koshish karein.');
+         console.log('FAILED...', error);
+      });
+  } -->
+
+
+
+
+
+
+  <!-- FOOTER SECTION -->
+  <footer class="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <!-- Brand Info -->
+      <div class="md:col-span-1">
+        <div class="font-bold text-2xl text-blue-500 flex items-center gap-2 mb-4">
+          <i class="fa-solid fa-rocket"></i> CodeKids
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Empowering young minds through fun and interactive coding awareness programs specially designed for school
+          children.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#home" class="hover:text-blue-400 transition">Home</a></li>
+          <li><a href="#about" class="hover:text-blue-400 transition">Why Coding?</a></li>
+          <li><a href="#modules" class="hover:text-blue-400 transition">Curriculum</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;" class="hover:text-blue-400 transition">Login</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Programs / Modules -->
+      <div>
+        <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Programs</h3>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><span class="hover:text-white cursor-pointer">Block Coding Basics</span></li>
+          <li><span class="hover:text-white cursor-pointer">Python for Kids</span></li>
+          <li><span class="hover:text-white cursor-pointer">Logic & Puzzles</span></li>
+          <li><span class="hover:text-white cursor-pointer">Web Development Fun</span></li>
+        </ul>
+      </div>
+
+      <!-- Contact & Social -->
+      <div>
+        <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Connect With Us</h3>
+        <p class="text-sm text-slate-400 mb-4">Have questions? Reach out to us anytime!</p>
+        <div class="flex space-x-4 text-lg">
+          <a href="#"
+            class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition text-slate-300"><i
+              class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"
+            class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center hover:bg-sky-500 hover:text-white transition text-slate-300"><i
+              class="fa-brands fa-twitter"></i></a>
+          <a href="#"
+            class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition text-slate-300"><i
+              class="fa-brands fa-instagram"></i></a>
+          <a href="#"
+            class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center hover:bg-blue-700 hover:text-white transition text-slate-300"><i
+              class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright Bar -->
+    <div
+      class="max-w-6xl mx-auto px-4 pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>© 2026 CodeKids. All rights reserved.</p>
+      <div class="flex space-x-6">
+        <span class="hover:underline cursor-pointer">Privacy Policy</span>
+        <span class="hover:underline cursor-pointer">Terms of Service</span>
+        <span class="hover:underline cursor-pointer">Cookie Policy</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- use for website click to login without login do no show feature
+<script>
+  function checkLoginBeforePlay(featureUrl, featureName) {
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    
+    if (isLoggedIn === 'true') {
+      // Agar login hai, toh seedha feature/page khul jayega
+      window.location.href = featureUrl;
+    } else {
+      // Agar login nahi hai, toh restriction ka pata chalega (Alert + Login Modal)
+      alert('Pehle Sign in karein ' + featureName + ' use karne ke liye!');
+      openLoginModal();
+    }
+  }
+</script>
+ use fot nab bar  -->
+  <!-- <button onclick="checkLoginBeforePlay('feature.html', 'Share Feature')" class="text-slate-700 hover:text-blue-600 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 hover:border-blue-600 transition flex items-center gap-2">
+  <span>Share Now</span> 🚀
+</button>  -->
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Neural Network Masterclass & Simulator</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            pulseSlow: 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen p-4 md:p-8 flex flex-col items-center">
+
+  <!-- Background Glowing Effects -->
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <div class="max-w-5xl w-full mx-auto relative z-10 space-y-8">
+    
+    <!-- Top Navigation -->
+    <div class="flex justify-between items-center">
+      <a href="index.html" class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-indigo-300 px-4 py-2.5 rounded-xl transition border border-indigo-500/20 shadow-lg">
+        <span>←</span> Back to Main Hub
+      </a>
+      <span class="text-xs text-slate-400 font-mono">AI Education Suite v3.0</span>
+    </div>
+
+    <!-- Header Section -->
+    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-3xl shadow-2xl border border-indigo-500/30 relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10 max-w-2xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/20 border border-indigo-400/30 rounded-full text-indigo-300 text-xs font-bold uppercase mb-4 shadow-inner">
+          <span>🧠</span> Deep Learning Masterclass
+        </span>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-200 via-white to-emerald-200 mb-4">
+          Inside the Artificial Neural Network
+        </h1>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          A neural network is modeled after the human brain. It consists of interconnected artificial neurons that take inputs, apply weights, pass through activation functions, and learn from mistakes via backpropagation.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Simulator & Console Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left: Live Trainer Simulator (5 Cols) -->
+      <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between backdrop-blur-md">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-2">
+              <span>⚡</span> Live JS Neural Trainer
+            </h3>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+          </div>
+          <p class="text-xs text-slate-400 mb-6 leading-relaxed">
+            Click the button below to train a real neural network inside your browser using gradient descent over 5,000 epochs.
+          </p>
+
+          <!-- Status Box -->
+          <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl mb-6 font-mono text-xs">
+            <div class="text-slate-500 mb-1">// Training Metrics</div>
+            <div class="flex justify-between text-slate-300 mb-1">
+              <span>Status:</span>
+              <span id="train-status" class="text-amber-400 font-bold">Ready to Train</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Final Loss:</span>
+              <span id="train-loss" class="text-emerald-400 font-bold">---</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="runNeuralTrainer()" class="w-full bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-extrabold py-3.5 rounded-2xl text-xs transition shadow-lg shadow-indigo-500/20 cursor-pointer active:scale-95 flex items-center justify-center gap-2">
+          <span>🚀</span> Train Neural Network Now
+        </button>
+      </div>
+
+      <!-- Right: Live Prediction Output Terminal (7 Cols) -->
+      <div class="lg:col-span-7 bg-slate-950 border border-slate-800 p-6 rounded-3xl shadow-xl font-mono text-xs flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800 text-slate-400">
+            <span class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+              <span class="text-slate-300 font-bold">neural_core_output.log</span>
+            </span>
+            <span class="text-[10px] text-indigo-400">Browser Engine</span>
+          </div>
+
+          <!-- Output Content Area -->
+          <div id="terminal-display" class="text-slate-300 space-y-2 min-h-[160px] max-h-[220px] overflow-y-auto pr-2">
+            <p class="text-slate-500 italic">[System Notice]: Click 'Train Neural Network Now' to initialize weights, run forward pass, and view test predictions here...</p>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-500 flex justify-between">
+          <span>Architecture: 3 Inputs → 1 Output Node</span>
+          <span>Activation: Sigmoid</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Visual Gallery & Explanation Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Card 1 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-lg flex flex-col">
+        <div class="h-40 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Neural Network Nodes" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h4 class="text-sm font-bold text-indigo-300 mb-2">1. The Forward Pass</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Inputs are multiplied by adjustable weights, summed up, and passed through an activation function (like Sigmoid) to generate a prediction.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-emerald-400">
+            Formula: y = sigmoid(X · W)
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-lg flex flex-col">
+        <div class="h-40 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Artificial Brain" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h4 class="text-sm font-bold text-indigo-300 mb-2">2. Calculating Error & Loss</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              The network compares its prediction with the actual target value to find out how wrong it is. This difference is measured using loss metrics.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-amber-400">
+            Error = Target - Prediction
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-lg flex flex-col">
+        <div class="h-40 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Code Matrix" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h4 class="text-sm font-bold text-indigo-300 mb-2">3. Backpropagation</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Error gradients flow backward through the network. Weights are updated iteratively so that the AI makes fewer mistakes on the next try.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-cyan-400">
+            Gradient Descent Optimization
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Deep Detailed Explanation Section -->
+    <div class="bg-slate-900/90 border border-slate-800 p-8 rounded-3xl shadow-xl space-y-6">
+      <h3 class="text-lg font-bold text-white flex items-center gap-2">
+        <span>📖</span> Comprehensive Guide: How this Neural Network Works
+      </h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-300 leading-relaxed">
+        <div class="space-y-4">
+          <p>
+            <strong class="text-indigo-300 block mb-1">What is a Neuron?</strong>
+            An artificial neuron mimics a biological neuron. It accepts multiple numerical inputs, multiplies each input by a specific weight (signifying importance), adds them together, and applies a non-linear activation function.
+          </p>
+          <p>
+            <strong class="text-indigo-300 block mb-1">The Activation Function (Sigmoid):</strong>
+            Raw linear sums can grow infinitely. The sigmoid function squashes any real-valued number into a strict range between 0 and 1. This allows the network to output clear probabilities (e.g., 0.95 means 95% confidence).
+          </p>
+        </div>
+        <div class="space-y-4">
+          <p>
+            <strong class="text-indigo-300 block mb-1">The Training Loop (Epochs):</strong>
+            Training is not magic; it's math repeated thousands of times. An "epoch" is one full cycle of looking at the dataset, making predictions, measuring errors, and tuning weights.
+          </p>
+          <p>
+            <strong class="text-indigo-300 block mb-1">Why JavaScript execution matters here:</strong>
+            By running this directly in your web browser via JavaScript, you don't require external Python servers or complex installations. It proves that neural computation logic is universal across languages!
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= EMBEDDED JAVASCRIPT ENGINE ================= -->
+  <script>
+    function sigmoid(x) {
+      return 1 / (1 + Math.exp(-x));
+    }
+
+    function runNeuralTrainer() {
+      const statusEl = document.getElementById("train-status");
+      const lossEl = document.getElementById("train-loss");
+      const terminalEl = document.getElementById("terminal-display");
+
+      statusEl.innerText = "Training in progress...";
+      statusEl.className = "text-indigo-400 font-bold animate-pulse";
+      terminalEl.innerHTML = `<p class="text-amber-400">[Init]: Allocating input dataset matrix...</p>`;
+
+      setTimeout(() => {
+        // Training Dataset
+        const inputs = [
+          [0, 0, 1],
+          [1, 1, 1],
+          [1, 0, 1],
+          [0, 1, 1]
+        ];
+        const outputs = [0, 1, 1, 0];
+
+        // Initialize weights randomly
+        let weights = [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5];
+        let finalLoss = 0;
+
+        // Training loop over 5000 epochs
+        const epochs = 5000;
+        for (let epoch = 0; epoch < epochs; epoch++) {
+          for (let i = 0; i < inputs.length; i++) {
+            let sum = inputs[i][0] * weights[0] + inputs[i][1] * weights[1] + inputs[i][2] * weights[2];
+            let pred = sigmoid(sum);
+            let error = outputs[i] - pred;
+
+            // Gradient descent weight adjustments
+            weights[0] += inputs[i][0] * error * pred * (1 - pred) * 0.1;
+            weights[1] += inputs[i][1] * error * pred * (1 - pred) * 0.1;
+            weights[2] += inputs[i][2] * error * pred * (1 - pred) * 0.1;
+
+            if (epoch === epochs - 1) {
+              finalLoss += Math.pow(error, 2);
+            }
+          }
+        }
+
+        finalLoss = (finalLoss / inputs.length).toFixed(6);
+        lossEl.innerText = finalLoss;
+        statusEl.innerText = "Training Completed Successfully 🟢";
+        statusEl.className = "text-emerald-400 font-bold";
+
+        // Generate log output
+        let logHTML = `<div class="text-emerald-400 font-bold">✔ Neural Network successfully trained for ${epochs} epochs!</div>`;
+        logHTML += `<div class="text-slate-500">--------------------------------------------------</div>`;
+        logHTML += `<div>Optimized Weights: [${weights.map(w => w.toFixed(4)).join(', ')}]</div>`;
+        logHTML += `<div class="text-slate-500">--------------------------------------------------</div>`;
+        logHTML += `<div class="text-indigo-300 font-bold">Live Model Predictions:</div>`;
+
+        for (let i = 0; i < inputs.length; i++) {
+          let sum = inputs[i][0] * weights[0] + inputs[i][1] * weights[1] + inputs[i][2] * weights[2];
+          let pred = sigmoid(sum).toFixed(4);
+          logHTML += `<div class="text-amber-300">Input: [${inputs[i]}] ➔ Predicted: <span class="text-white font-bold">${pred}</span> (Target: ${outputs[i]})</div>`;
+        }
+
+        terminalEl.innerHTML = logHTML;
+
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>

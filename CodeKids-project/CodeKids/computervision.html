@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CodeKids - Computer Vision</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            scan: "scan 2s linear infinite",
+            float: "float 3s ease-in-out infinite"
+          },
+
+          keyframes: {
+            scan: {
+              "0%": {
+                top: "0%"
+              },
+              "50%": {
+                top: "90%"
+              },
+              "100%": {
+                top: "0%"
+              }
+            },
+
+            float: {
+              "0%,100%": {
+                transform: "translateY(0)"
+              },
+              "50%": {
+                transform: "translateY(-10px)"
+              }
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+
+<body class="bg-slate-50 text-slate-800">
+
+
+<!-- ==================================================
+     NAVIGATION
+================================================== -->
+
+<nav
+  class="sticky top-0 z-50
+         bg-white/95 backdrop-blur-md
+         border-b border-slate-200">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="h-20 flex items-center justify-between gap-4">
+
+
+      <!-- PAGE TITLE -->
+
+      <div class="min-w-0">
+
+        <p
+          class="text-xs sm:text-sm
+                 font-bold text-indigo-600
+                 uppercase tracking-wider">
+
+          AI Learning
+
+        </p>
+
+
+        <h1
+          class="text-xl sm:text-2xl
+                 font-black text-slate-900
+                 truncate">
+
+          Computer Vision 👁️
+
+        </h1>
+
+      </div>
+
+
+      <!-- BACK BUTTON -->
+
+      <a
+        href="index.html"
+        class="shrink-0
+               inline-flex items-center
+               justify-center gap-2
+               bg-slate-100
+               hover:bg-indigo-600
+               text-slate-700
+               hover:text-white
+               px-4 sm:px-5
+               py-3
+               rounded-xl
+               font-bold
+               text-sm sm:text-base
+               shadow-sm
+               hover:shadow-md
+               transition-all duration-200">
+
+        <span class="text-lg">
+          ←
+        </span>
+
+        <span class="hidden sm:inline">
+          Back to Main
+        </span>
+
+        <span class="sm:hidden">
+          Back
+        </span>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+
+<!-- ==================================================
+     HERO
+================================================== -->
+
+<section
+  class="bg-gradient-to-br
+         from-indigo-700
+         via-blue-700
+         to-cyan-600
+         text-white">
+
+  <div
+    class="max-w-7xl mx-auto
+           px-5 py-16 lg:py-24">
+
+    <div
+      class="grid lg:grid-cols-2
+             gap-12 items-center">
+
+
+      <!-- HERO TEXT -->
+
+      <div>
+
+        <span
+          class="inline-flex
+                 bg-white/15
+                 border border-white/20
+                 px-4 py-2
+                 rounded-full
+                 text-sm font-bold">
+
+          🧠 AI LEARNING • LEVEL 3
+
+        </span>
+
+
+        <h2
+          class="text-5xl md:text-6xl
+                 font-black leading-tight mt-6">
+
+          Computer
+
+          <span class="text-cyan-200">
+            Vision
+          </span>
+
+          👁️
+
+        </h2>
+
+
+        <p
+          class="text-xl md:text-2xl
+                 font-semibold
+                 text-blue-100
+                 mt-6">
+
+          Teach machines how to see,
+          recognize faces and track objects.
+
+        </p>
+
+
+        <p
+          class="text-blue-100
+                 mt-5 max-w-xl
+                 leading-relaxed">
+
+          Computer Vision is a field of AI
+          that helps computers understand
+          images and videos.
+
+        </p>
+
+
+        <div
+          class="flex flex-wrap
+                 gap-3 mt-8">
+
+
+          <button
+            onclick="startLearning()"
+            class="bg-white
+                   text-indigo-700
+                   hover:bg-blue-50
+                   px-7 py-4
+                   rounded-2xl
+                   font-black
+                   transition">
+
+            🚀 Start Learning
+
+          </button>
+
+
+          <button
+            onclick="openQuiz()"
+            class="bg-indigo-900/40
+                   hover:bg-indigo-900/60
+                   border border-white/20
+                   px-7 py-4
+                   rounded-2xl
+                   font-bold">
+
+            🧩 Take Quiz
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- VISION DEMO -->
+
+      <div>
+
+        <div
+          class="bg-white/10
+                 border border-white/20
+                 rounded-[2rem]
+                 p-5 backdrop-blur">
+
+          <div
+            class="bg-slate-950
+                   rounded-3xl
+                   p-5">
+
+            <div
+              class="flex justify-between
+                     mb-5">
+
+              <span
+                class="text-green-400
+                       font-mono text-sm">
+
+                ● COMPUTER VISION
+
+              </span>
+
+              <span
+                class="text-slate-500
+                       text-xs">
+
+                AI ACTIVE
+
+              </span>
+
+            </div>
+
+
+            <div
+              class="relative
+                     h-72
+                     bg-slate-800
+                     rounded-2xl
+                     overflow-hidden">
+
+
+              <!-- SCAN LINE -->
+
+              <div
+                class="absolute
+                       left-0 right-0
+                       h-1
+                       bg-cyan-400
+                       shadow-[0_0_20px_#22d3ee]
+                       animate-scan">
+
+              </div>
+
+
+              <!-- FACE -->
+
+              <div
+                class="absolute
+                       left-[18%]
+                       top-[22%]
+                       w-28 h-36
+                       border-2
+                       border-green-400
+                       rounded-xl">
+
+                <span
+                  class="absolute
+                         -top-7 left-0
+                         bg-green-400
+                         text-slate-950
+                         text-xs
+                         px-2 py-1
+                         rounded
+                         font-bold">
+
+                  FACE 98%
+
+                </span>
+
+              </div>
+
+
+              <!-- BALL -->
+
+              <div
+                class="absolute
+                       right-[15%]
+                       bottom-[18%]
+                       w-28 h-24
+                       border-2
+                       border-yellow-400
+                       rounded-xl">
+
+                <span
+                  class="absolute
+                         -top-7 left-0
+                         bg-yellow-400
+                         text-slate-950
+                         text-xs
+                         px-2 py-1
+                         rounded
+                         font-bold">
+
+                  BALL 95%
+
+                </span>
+
+              </div>
+
+
+              <div
+                class="absolute
+                       bottom-3 left-4
+                       text-xs
+                       text-slate-500
+                       font-mono">
+
+                Objects detected: 2
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     MAIN CONTENT
+================================================== -->
+
+<main
+  class="max-w-7xl mx-auto
+         px-5 py-12">
+
+
+  <!-- XP -->
+
+  <section
+    class="bg-white
+           border
+           rounded-3xl
+           p-6
+           shadow-sm
+           mb-10">
+
+    <div
+      class="flex flex-col
+             sm:flex-row
+             justify-between
+             gap-4 mb-4">
+
+      <div>
+
+        <h3
+          class="font-black text-xl">
+
+          ⭐ Vision Explorer
+
+        </h3>
+
+        <p
+          class="text-slate-500 text-sm">
+
+          Complete activities and earn XP.
+
+        </p>
+
+      </div>
+
+
+      <div
+        class="text-2xl
+               font-black
+               text-indigo-600">
+
+        <span id="xp">
+          0
+        </span>
+
+        XP
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="h-4
+             bg-slate-200
+             rounded-full
+             overflow-hidden">
+
+      <div
+        id="xpBar"
+        class="h-full
+               bg-gradient-to-r
+               from-indigo-500
+               to-cyan-500
+               rounded-full
+               transition-all duration-500"
+        style="width:0%">
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ==================================================
+       LESSON
+  ================================================== -->
+
+  <section
+    id="lesson"
+    class="bg-white
+           border
+           rounded-[2rem]
+           p-6 md:p-10
+           shadow-sm
+           mb-10">
+
+    <span
+      class="text-indigo-600
+             font-bold text-sm">
+
+      LESSON 01
+
+    </span>
+
+
+    <h2
+      class="text-3xl md:text-4xl
+             font-black mt-2">
+
+      What is Computer Vision?
+
+    </h2>
+
+
+    <p
+      class="text-slate-500
+             mt-3">
+
+      Let's teach a computer
+      how to understand what it sees.
+
+    </p>
+
+
+    <div
+      class="bg-indigo-50
+             border border-indigo-100
+             rounded-3xl
+             p-6 md:p-8
+             mt-8">
+
+      <p
+        class="text-lg
+               leading-relaxed">
+
+        <strong>Computer Vision</strong>
+        is a part of Artificial Intelligence
+        that helps computers understand
+        <strong>images and videos</strong>.
+
+        It can detect faces, objects,
+        shapes and patterns.
+
+      </p>
+
+    </div>
+
+
+    <!-- PROCESS -->
+
+    <div
+      class="grid sm:grid-cols-2
+             lg:grid-cols-4
+             gap-4 mt-8">
+
+
+      <div
+        class="bg-slate-50
+               border
+               rounded-2xl
+               p-5">
+
+        <div class="text-4xl">
+          📷
+        </div>
+
+        <h3
+          class="font-black mt-4">
+
+          1. Capture
+
+        </h3>
+
+        <p
+          class="text-sm
+                 text-slate-500 mt-2">
+
+          Camera captures an image.
+
+        </p>
+
+      </div>
+
+
+      <div
+        class="bg-slate-50
+               border
+               rounded-2xl
+               p-5">
+
+        <div class="text-4xl">
+          🖼️
+        </div>
+
+        <h3
+          class="font-black mt-4">
+
+          2. Process
+
+        </h3>
+
+        <p
+          class="text-sm
+                 text-slate-500 mt-2">
+
+          Computer processes visual data.
+
+        </p>
+
+      </div>
+
+
+      <div
+        class="bg-slate-50
+               border
+               rounded-2xl
+               p-5">
+
+        <div class="text-4xl">
+          🧠
+        </div>
+
+        <h3
+          class="font-black mt-4">
+
+          3. Understand
+
+        </h3>
+
+        <p
+          class="text-sm
+                 text-slate-500 mt-2">
+
+          AI searches for patterns.
+
+        </p>
+
+      </div>
+
+
+      <div
+        class="bg-slate-50
+               border
+               rounded-2xl
+               p-5">
+
+        <div class="text-4xl">
+          🎯
+        </div>
+
+        <h3
+          class="font-black mt-4">
+
+          4. Result
+
+        </h3>
+
+        <p
+          class="text-sm
+                 text-slate-500 mt-2">
+
+          AI shows the prediction.
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <button
+      onclick="completeLesson()"
+      class="mt-7
+             bg-indigo-600
+             hover:bg-indigo-700
+             text-white
+             px-6 py-3
+             rounded-xl
+             font-bold">
+
+      ✅ I Understand
+
+    </button>
+
+  </section>
+
+
+
+  <!-- ==================================================
+       COMPUTER VISION SKILLS
+  ================================================== -->
+
+  <section class="mb-10">
+
+    <span
+      class="text-indigo-600
+             font-bold">
+
+      🔍 EXPLORE
+
+    </span>
+
+
+    <h2
+      class="text-3xl md:text-4xl
+             font-black mt-1">
+
+      What Can Computer Vision Do?
+
+    </h2>
+
+
+    <div
+      class="grid sm:grid-cols-2
+             lg:grid-cols-4
+             gap-5 mt-7">
+
+
+      <!-- FACE -->
+
+      <article
+        class="bg-white
+               border
+               rounded-3xl
+               p-6
+               hover:-translate-y-1
+               hover:shadow-xl
+               transition">
+
+        <div
+          class="w-14 h-14
+                 bg-indigo-100
+                 rounded-2xl
+                 flex items-center
+                 justify-center
+                 text-3xl">
+
+          😀
+        </div>
+
+
+        <h3
+          class="text-xl
+                 font-black mt-5">
+
+          Face Recognition
+
+        </h3>
+
+
+        <p
+          class="text-slate-500
+                 mt-3">
+
+          AI can detect faces
+          and visual patterns.
+
+        </p>
+
+      </article>
+
+
+
+      <!-- OBJECT -->
+
+      <article
+        class="bg-white
+               border
+               rounded-3xl
+               p-6
+               hover:-translate-y-1
+               hover:shadow-xl
+               transition">
+
+        <div
+          class="w-14 h-14
+                 bg-green-100
+                 rounded-2xl
+                 flex items-center
+                 justify-center
+                 text-3xl">
+
+          🎯
+        </div>
+
+
+        <h3
+          class="text-xl
+                 font-black mt-5">
+
+          Object Detection
+
+        </h3>
+
+
+        <p
+          class="text-slate-500
+                 mt-3">
+
+          AI can find cars,
+          animals, balls and more.
+
+        </p>
+
+      </article>
+
+
+
+      <!-- TRACK -->
+
+      <article
+        class="bg-white
+               border
+               rounded-3xl
+               p-6
+               hover:-translate-y-1
+               hover:shadow-xl
+               transition">
+
+        <div
+          class="w-14 h-14
+                 bg-orange-100
+                 rounded-2xl
+                 flex items-center
+                 justify-center
+                 text-3xl">
+
+          📍
+        </div>
+
+
+        <h3
+          class="text-xl
+                 font-black mt-5">
+
+          Object Tracking
+
+        </h3>
+
+
+        <p
+          class="text-slate-500
+                 mt-3">
+
+          AI can follow objects
+          as they move.
+
+        </p>
+
+      </article>
+
+
+
+      <!-- CLASSIFY -->
+
+      <article
+        class="bg-white
+               border
+               rounded-3xl
+               p-6
+               hover:-translate-y-1
+               hover:shadow-xl
+               transition">
+
+        <div
+          class="w-14 h-14
+                 bg-pink-100
+                 rounded-2xl
+                 flex items-center
+                 justify-center
+                 text-3xl">
+
+          🏷️
+        </div>
+
+
+        <h3
+          class="text-xl
+                 font-black mt-5">
+
+          Image Classification
+
+        </h3>
+
+
+        <p
+          class="text-slate-500
+                 mt-3">
+
+          AI places images
+          into categories.
+
+        </p>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ==================================================
+       VISION LAB
+  ================================================== -->
+
+  <section
+    id="visionLab"
+    class="bg-slate-950
+           rounded-[2rem]
+           p-6 md:p-10
+           text-white
+           mb-10">
+
+
+    <span
+      class="text-cyan-400
+             font-bold text-sm">
+
+      🧪 INTERACTIVE LAB
+
+    </span>
+
+
+    <h2
+      class="text-3xl md:text-4xl
+             font-black mt-2">
+
+      Try Computer Vision
+
+    </h2>
+
+
+    <p
+      class="text-slate-400
+             mt-2">
+
+      Select a task and watch
+      the AI simulation.
+
+    </p>
+
+
+    <!-- LAB BUTTONS -->
+
+    <div
+      class="grid grid-cols-2
+             md:grid-cols-4
+             gap-3 mt-7">
+
+
+      <button
+        onclick="runVision('face')"
+        class="bg-slate-900
+               hover:bg-indigo-600
+               border border-slate-800
+               p-4
+               rounded-2xl
+               font-bold
+               transition">
+
+        😀 Find Faces
+
+      </button>
+
+
+      <button
+        onclick="runVision('object')"
+        class="bg-slate-900
+               hover:bg-green-600
+               border border-slate-800
+               p-4
+               rounded-2xl
+               font-bold
+               transition">
+
+        🎯 Find Objects
+
+      </button>
+
+
+      <button
+        onclick="runVision('track')"
+        class="bg-slate-900
+               hover:bg-orange-600
+               border border-slate-800
+               p-4
+               rounded-2xl
+               font-bold
+               transition">
+
+        📍 Track Object
+
+      </button>
+
+
+      <button
+        onclick="runVision('classify')"
+        class="bg-slate-900
+               hover:bg-pink-600
+               border border-slate-800
+               p-4
+               rounded-2xl
+               font-bold
+               transition">
+
+        🏷️ Classify
+
+      </button>
+
+    </div>
+
+
+    <!-- LAB SCREEN -->
+
+    <div
+      id="visionScreen"
+      class="relative
+             h-80
+             bg-slate-900
+             border border-slate-800
+             rounded-3xl
+             overflow-hidden
+             flex items-center
+             justify-center mt-6">
+
+      <div class="text-center">
+
+        <div
+          class="text-7xl
+                 animate-float">
+
+          👁️
+
+        </div>
+
+        <p
+          class="text-slate-500 mt-5">
+
+          Select a task above
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div
+      id="visionOutput"
+      class="hidden
+             mt-5
+             bg-slate-900
+             border border-slate-800
+             rounded-2xl
+             p-5">
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ==================================================
+       QUIZ
+  ================================================== -->
+
+  <section
+    id="quiz"
+    class="bg-white
+           border
+           rounded-[2rem]
+           p-6 md:p-10
+           mb-10">
+
+
+    <div
+      class="flex flex-col
+             sm:flex-row
+             justify-between
+             gap-4">
+
+      <div>
+
+        <span
+          class="text-indigo-600
+                 font-bold">
+
+          🧩 CHALLENGE
+
+        </span>
+
+
+        <h2
+          class="text-3xl md:text-4xl
+                 font-black mt-1">
+
+          Computer Vision Quiz
+
+        </h2>
+
+      </div>
+
+
+      <span
+        id="questionNumber"
+        class="text-sm
+               font-bold
+               text-slate-500">
+
+        Question 1 / 5
+
+      </span>
+
+    </div>
+
+
+    <div
+      class="bg-slate-50
+             rounded-3xl
+             p-6 md:p-8
+             mt-8">
+
+
+      <h3
+        id="quizQuestion"
+        class="text-xl md:text-2xl
+               font-black">
+
+      </h3>
+
+
+      <div
+        id="quizOptions"
+        class="grid md:grid-cols-2
+               gap-3 mt-7">
+
+      </div>
+
+
+      <div
+        id="quizResult"
+        class="hidden
+               mt-5
+               p-4
+               rounded-xl
+               font-bold">
+
+      </div>
+
+
+      <div
+        class="flex flex-wrap
+               gap-3 mt-6">
+
+
+        <button
+          onclick="checkQuiz()"
+          class="bg-green-600
+                 hover:bg-green-700
+                 text-white
+                 px-6 py-3
+                 rounded-xl
+                 font-bold">
+
+          ✅ Check Answer
+
+        </button>
+
+
+        <button
+          onclick="showHint()"
+          class="bg-orange-500
+                 hover:bg-orange-600
+                 text-white
+                 px-6 py-3
+                 rounded-xl
+                 font-bold">
+
+          💡 Hint
+
+        </button>
+
+
+        <button
+          onclick="nextQuestion()"
+          class="bg-indigo-600
+                 hover:bg-indigo-700
+                 text-white
+                 px-6 py-3
+                 rounded-xl
+                 font-bold">
+
+          ➡️ Next Question
+
+        </button>
+
+      </div>
+
+
+      <div
+        id="quizHint"
+        class="hidden
+               mt-5
+               bg-orange-50
+               border border-orange-200
+               text-orange-800
+               rounded-xl
+               p-4">
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ==================================================
+       REAL WORLD
+  ================================================== -->
+
+  <section class="mb-10">
+
+    <span
+      class="text-green-600
+             font-bold">
+
+      🌎 REAL WORLD
+
+    </span>
+
+
+    <h2
+      class="text-3xl md:text-4xl
+             font-black mt-1">
+
+      Where Is Computer Vision Used?
+
+    </h2>
+
+
+    <div
+      class="grid md:grid-cols-3
+             gap-5 mt-7">
+
+
+      <div
+        class="bg-blue-50
+               rounded-3xl
+               p-7">
+
+        <div class="text-5xl">
+          🚗
+        </div>
+
+        <h3
+          class="text-xl
+                 font-black mt-5">
+
+          Smart Vehicles
+
+        </h3>
+
+        <p
+          class="text-slate-600
+                 mt-2">
+
+          Vision systems help
+          vehicles understand
+          their surroundings.
+
+        </p>
+
+      </div>
+
+
+      <div
+        class="bg-purple-50
+               rounded-3xl
+               p-7">
+
+        <div class="text-5xl">
+          🤖
+        </div>
+
+        <h3
+          class="text-xl
+                 font-black mt-5">
+
+          Robots
+
+        </h3>
+
+        <p
+          class="text-slate-600
+                 mt-2">
+
+          Robots can use cameras
+          to understand objects.
+
+        </p>
+
+      </div>
+
+
+      <div
+        class="bg-green-50
+               rounded-3xl
+               p-7">
+
+        <div class="text-5xl">
+          🏥
+        </div>
+
+        <h3
+          class="text-xl
+                 font-black mt-5">
+
+          Healthcare
+
+        </h3>
+
+        <p
+          class="text-slate-600
+                 mt-2">
+
+          Computer vision can help
+          analyze visual information.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ==================================================
+       END
+  ================================================== -->
+
+  <section
+    class="bg-gradient-to-r
+           from-indigo-600
+           to-cyan-600
+           text-white
+           rounded-[2rem]
+           p-8 md:p-12
+           text-center">
+
+    <div class="text-6xl">
+      🏆
+    </div>
+
+
+    <h2
+      class="text-3xl md:text-4xl
+             font-black mt-5">
+
+      Great Job, AI Explorer!
+
+    </h2>
+
+
+    <p
+      class="text-blue-100 mt-3">
+
+      You are learning how machines see
+      and understand the world.
+
+    </p>
+
+
+    <a
+      href="index.html"
+      class="inline-flex
+             items-center
+             gap-2
+             bg-white
+             text-indigo-700
+             px-7 py-3
+             rounded-xl
+             font-black
+             mt-7
+             hover:bg-blue-50">
+
+      ← Back to Main Topics
+
+    </a>
+
+  </section>
+
+
+</main>
+
+
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+
+<footer
+  class="bg-slate-950
+         text-slate-400
+         mt-12">
+
+  <div
+    class="max-w-7xl mx-auto
+           px-5 py-8
+           text-center">
+
+    <p class="font-bold">
+      🚀 CodeKids • Learn • Build • Explore
+    </p>
+
+    <p class="text-sm mt-2">
+      Computer Vision Learning Module
+    </p>
+
+  </div>
+
+</footer>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script>
+
+/* =========================================
+   XP
+========================================= */
+
+let xp = 0;
+let lessonCompleted = false;
+
+
+function addXP(amount) {
+
+  xp += amount;
+
+  document.getElementById("xp").textContent = xp;
+
+  document.getElementById("xpBar").style.width =
+    Math.min(xp, 100) + "%";
+
+}
+
+
+
+/* =========================================
+   START LEARNING
+========================================= */
+
+function startLearning() {
+
+  document
+    .getElementById("lesson")
+    .scrollIntoView({
+      behavior: "smooth"
+    });
+
+}
+
+
+
+/* =========================================
+   COMPLETE LESSON
+========================================= */
+
+function completeLesson() {
+
+  if (lessonCompleted) {
+
+    alert("✅ Lesson already completed!");
+
+    return;
+
+  }
+
+
+  lessonCompleted = true;
+
+  addXP(10);
+
+  alert("🎉 Great job! You earned 10 XP!");
+
+}
+
+
+
+/* =========================================
+   VISION LAB
+========================================= */
+
+function runVision(type) {
+
+  const screen =
+    document.getElementById("visionScreen");
+
+  const output =
+    document.getElementById("visionOutput");
+
+
+  output.classList.remove("hidden");
+
+
+  if (type === "face") {
+
+    screen.innerHTML = `
+
+      <div class="absolute inset-0 bg-slate-800">
+
+        <div
+          class="absolute left-[20%] top-[25%]
+                 w-28 h-36
+                 border-4 border-green-400
+                 rounded-xl">
+
+          <span
+            class="absolute -top-8 left-0
+                   bg-green-400
+                   text-slate-950
+                   px-2 py-1
+                   rounded
+                   text-xs font-black">
+
+            FACE 98%
+
+          </span>
+
+        </div>
+
+
+        <div
+          class="absolute right-[20%] top-[30%]
+                 w-28 h-36
+                 border-4 border-green-400
+                 rounded-xl">
+
+          <span
+            class="absolute -top-8 left-0
+                   bg-green-400
+                   text-slate-950
+                   px-2 py-1
+                   rounded
+                   text-xs font-black">
+
+            FACE 94%
+
+          </span>
+
+        </div>
+
+
+        <div
+          class="absolute bottom-4 left-4
+                 text-green-400
+                 font-mono text-xs">
+
+          DETECTED: 2 FACES
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    output.innerHTML = `
+      <p class="text-green-400 font-black">
+        😀 Face Detection Complete
+      </p>
+
+      <p class="text-slate-400 mt-2">
+        AI found 2 faces.
+      </p>
+    `;
+
+
+    addXP(5);
+
+  }
+
+
+
+  if (type === "object") {
+
+    screen.innerHTML = `
+
+      <div class="absolute inset-0 bg-slate-800">
+
+        <div
+          class="absolute left-[15%] top-[30%]
+                 w-28 h-24
+                 border-4 border-yellow-400
+                 rounded-xl">
+
+          <span
+            class="absolute -top-8 left-0
+                   bg-yellow-400
+                   text-slate-950
+                   px-2 py-1
+                   rounded
+                   text-xs font-black">
+
+            BALL 96%
+
+          </span>
+
+        </div>
+
+
+        <div
+          class="absolute right-[15%] bottom-[20%]
+                 w-36 h-28
+                 border-4 border-blue-400
+                 rounded-xl">
+
+          <span
+            class="absolute -top-8 left-0
+                   bg-blue-400
+                   text-slate-950
+                   px-2 py-1
+                   rounded
+                   text-xs font-black">
+
+            CAR 91%
+
+          </span>
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    output.innerHTML = `
+      <p class="text-yellow-400 font-black">
+        🎯 Object Detection Complete
+      </p>
+
+      <p class="text-slate-400 mt-2">
+        AI found a ball and a car.
+      </p>
+    `;
+
+
+    addXP(5);
+
+  }
+
+
+
+  if (type === "track") {
+
+    screen.innerHTML = `
+
+      <div class="absolute inset-0 bg-slate-800">
+
+        <div
+          class="absolute top-1/2 left-[10%]
+                 text-6xl animate-pulse">
+
+          🏀
+
+        </div>
+
+
+        <div
+          class="absolute top-1/2 left-[35%]
+                 text-4xl">
+
+          ➡️
+
+        </div>
+
+
+        <div
+          class="absolute top-1/2 left-[55%]
+                 text-6xl animate-pulse">
+
+          🏀
+
+        </div>
+
+
+        <div
+          class="absolute top-1/2 left-[80%]
+                 text-5xl">
+
+          🎯
+
+        </div>
+
+
+        <div
+          class="absolute bottom-4
+                 left-0 right-0
+                 text-center
+                 text-orange-400
+                 font-mono text-xs">
+
+          TRACKING OBJECT...
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    output.innerHTML = `
+      <p class="text-orange-400 font-black">
+        📍 Object Tracking Active
+      </p>
+
+      <p class="text-slate-400 mt-2">
+        AI is following the moving object.
+      </p>
+    `;
+
+
+    addXP(5);
+
+  }
+
+
+
+  if (type === "classify") {
+
+    screen.innerHTML = `
+
+      <div class="text-center">
+
+        <div class="text-8xl">
+          🐶
+        </div>
+
+        <div
+          class="mt-5
+                 bg-slate-950
+                 px-6 py-4
+                 rounded-2xl">
+
+          <p
+            class="text-pink-400
+                   font-black
+                   text-xl">
+
+            DOG
+
+          </p>
+
+          <p
+            class="text-slate-500
+                   text-sm mt-1">
+
+            Confidence: 97%
+
+          </p>
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    output.innerHTML = `
+      <p class="text-pink-400 font-black">
+        🏷️ Classification Complete
+      </p>
+
+      <p class="text-slate-400 mt-2">
+        AI classified the image as a dog.
+      </p>
+    `;
+
+
+    addXP(5);
+
+  }
+
+}
+
+
+
+/* =========================================
+   QUIZ DATA
+========================================= */
+
+const quizData = [
+
+  {
+    question:
+      "What does Computer Vision help computers understand?",
+
+    options: [
+      "Images and videos",
+      "Only keyboard keys",
+      "Only music",
+      "Only numbers"
+    ],
+
+    answer: 0,
+
+    hint:
+      "Think about what your eyes see."
+  },
+
+
+  {
+    question:
+      "Which technique finds objects inside an image?",
+
+    options: [
+      "Object Detection",
+      "Text Editing",
+      "Audio Recording",
+      "File Compression"
+    ],
+
+    answer: 0,
+
+    hint:
+      "It can find cars, balls and animals."
+  },
+
+
+  {
+    question:
+      "What does Object Tracking do?",
+
+    options: [
+      "Follows a moving object",
+      "Deletes an object",
+      "Prints an object",
+      "Turns off a camera"
+    ],
+
+    answer: 0,
+
+    hint:
+      "Tracking means following something."
+  },
+
+
+  {
+    question:
+      "What is Image Classification?",
+
+    options: [
+      "Putting an image into a category",
+      "Deleting an image",
+      "Printing a photo",
+      "Changing a password"
+    ],
+
+    answer: 0,
+
+    hint:
+      "Classification means choosing a category."
+  },
+
+
+  {
+    question:
+      "Which device can capture visual information?",
+
+    options: [
+      "Camera",
+      "Speaker",
+      "Keyboard",
+      "Mouse"
+    ],
+
+    answer: 0,
+
+    hint:
+      "Think about a device that takes pictures."
+  }
+
+];
+
+
+let currentQuestion = 0;
+let selectedAnswer = null;
+let quizAnswered = false;
+
+
+
+/* =========================================
+   LOAD QUIZ
+========================================= */
+
+function loadQuiz() {
+
+  const quiz =
+    quizData[currentQuestion];
+
+
+  document.getElementById("quizQuestion")
+    .textContent = quiz.question;
+
+
+  document.getElementById("questionNumber")
+    .textContent =
+      "Question " +
+      (currentQuestion + 1) +
+      " / " +
+      quizData.length;
+
+
+  const options =
+    document.getElementById("quizOptions");
+
+
+  options.innerHTML = "";
+
+
+  selectedAnswer = null;
+  quizAnswered = false;
+
+
+  quiz.options.forEach(
+    function(option, index) {
+
+      const button =
+        document.createElement("button");
+
+
+      button.textContent = option;
+
+
+      button.className =
+        "text-left bg-white border-2 " +
+        "border-slate-200 " +
+        "hover:border-indigo-500 " +
+        "hover:bg-indigo-50 " +
+        "p-4 rounded-2xl " +
+        "font-bold transition";
+
+
+      button.onclick = function() {
+
+        selectedAnswer = index;
+
+
+        document
+          .querySelectorAll(
+            "#quizOptions button"
+          )
+          .forEach(
+            function(btn) {
+
+              btn.classList.remove(
+                "border-indigo-500",
+                "bg-indigo-50"
+              );
+
+            }
+          );
+
+
+        button.classList.add(
+          "border-indigo-500",
+          "bg-indigo-50"
+        );
+
+      };
+
+
+      options.appendChild(button);
+
+    });
+
+
+  document.getElementById("quizResult")
+    .className =
+      "hidden mt-5 p-4 rounded-xl font-bold";
+
+
+  document.getElementById("quizHint")
+    .className =
+      "hidden mt-5 bg-orange-50 " +
+      "border border-orange-200 " +
+      "text-orange-800 rounded-xl p-4";
+
+}
+
+
+
+/* =========================================
+   CHECK QUIZ
+========================================= */
+
+function checkQuiz() {
+
+  const result =
+    document.getElementById("quizResult");
+
+
+  if (selectedAnswer === null) {
+
+    result.className =
+      "mt-5 p-4 rounded-xl font-bold " +
+      "bg-orange-100 text-orange-700";
+
+    result.textContent =
+      "👆 Please select an answer.";
+
+    return;
+
+  }
+
+
+  if (quizAnswered) {
+
+    return;
+
+  }
+
+
+  const quiz =
+    quizData[currentQuestion];
+
+
+  if (selectedAnswer === quiz.answer) {
+
+    result.className =
+      "mt-5 p-4 rounded-xl font-bold " +
+      "bg-green-100 text-green-700";
+
+
+    result.textContent =
+      "🎉 Correct! You earned 20 XP!";
+
+
+    addXP(20);
+
+
+    quizAnswered = true;
+
+  } else {
+
+    result.className =
+      "mt-5 p-4 rounded-xl font-bold " +
+      "bg-red-100 text-red-700";
+
+
+    result.textContent =
+      "❌ Not quite! Try again or use Hint.";
+
+  }
+
+}
+
+
+
+/* =========================================
+   HINT
+========================================= */
+
+function showHint() {
+
+  const quiz =
+    quizData[currentQuestion];
+
+
+  const hint =
+    document.getElementById("quizHint");
+
+
+  hint.className =
+    "mt-5 bg-orange-50 " +
+    "border border-orange-200 " +
+    "text-orange-800 rounded-xl p-4";
+
+
+  hint.textContent =
+    "💡 Hint: " + quiz.hint;
+
+}
+
+
+
+/* =========================================
+   NEXT QUESTION
+========================================= */
+
+function nextQuestion() {
+
+  currentQuestion++;
+
+
+  if (
+    currentQuestion >=
+    quizData.length
+  ) {
+
+    currentQuestion = 0;
+
+    alert(
+      "🏆 Amazing! Quiz completed!"
+    );
+
+  }
+
+
+  loadQuiz();
+
+
+  document
+    .getElementById("quiz")
+    .scrollIntoView({
+      behavior: "smooth"
+    });
+
+}
+
+
+
+/* =========================================
+   OPEN QUIZ
+========================================= */
+
+function openQuiz() {
+
+  document
+    .getElementById("quiz")
+    .scrollIntoView({
+      behavior: "smooth"
+    });
+
+}
+
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+loadQuiz();
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Catch - Kids Coding Game</title>
+    <style>
+        body {
+            margin: 0;
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+        h2 { margin-bottom: 5px; color: #38bdf8; text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+        canvas {
+            background: #1e293b;
+            border: 4px solid #334155;
+            border-radius: 12px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.6);
+            cursor: pointer;
+        }
+        .instructions {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #94a3b8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>⭐ Super Catch: Kids Arcade Game</h2>
+    <canvas id="gameCanvas" width="500" height="350"></canvas>
+    <div class="instructions">
+        Use <b>Left & Right Arrow Keys</b> to move | Press <b>Spacebar</b> to Pause/Resume
+    </div>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Player Paddle (Slow & Easy to control)
+        let paddle = {
+            x: canvas.width / 2 - 50,
+            y: canvas.height - 25,
+            width: 100,
+            height: 15,
+            speed: 6, // Slow and smooth movement
+            dx: 0
+        };
+
+        // Bouncing Ball (Slowed down for kids)
+        let ball = {
+            x: canvas.width / 2,
+            y: 40,
+            radius: 14,
+            speedX: 2,   // Slow horizontal speed
+            speedY: 2.5, // Slow vertical speed
+            color: "#f43f5e"
+        };
+
+        let score = 0;
+        let lives = 5;   // ❤️ 3 Lives system
+        let level = 1;
+        let isGameOver = false;
+        let isPaused = false;
+
+        // Keyboard Controls
+        document.addEventListener("keydown", keyDown);
+        document.addEventListener("keyup", keyUp);
+
+        // Click to restart when clicking the restart button inside canvas
+        canvas.addEventListener("click", function(e) {
+            if (isGameOver) {
+                const rect = canvas.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left;
+                const mouseY = e.clientY - rect.top;
+
+                if (mouseX >= 175 && mouseX <= 325 && mouseY >= 210 && mouseY <= 255) {
+                    resetGame();
+                }
+            }
+        });
+
+        function keyDown(e) {
+            if (e.key === "ArrowRight") paddle.dx = paddle.speed;
+            else if (e.key === "ArrowLeft") paddle.dx = -paddle.speed;
+            else if (e.key === " " || e.code === "Space") {
+                // Spacebar to Pause / Resume
+                if (!isGameOver) {
+                    isPaused = !isPaused;
+                }
+            }
+        }
+
+        function keyUp(e) {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") paddle.dx = 0;
+        }
+
+        function update() {
+            if (isGameOver || isPaused) return;
+
+            // Move Paddle
+            paddle.x += paddle.dx;
+            if (paddle.x < 0) paddle.x = 0;
+            if (paddle.x + paddle.width > canvas.width) paddle.x = canvas.width - paddle.width;
+
+            // Move Ball
+            ball.x += ball.speedX;
+            ball.y += ball.speedY;
+
+            // Wall Collision
+            if (ball.x - ball.radius < 0 || ball.x + ball.radius > canvas.width) {
+                ball.speedX = -ball.speedX;
+            }
+            if (ball.y - ball.radius < 0) {
+                ball.speedY = -ball.speedY;
+            }
+
+            // Paddle Collision (Catch check)
+            if (
+                ball.y + ball.radius >= paddle.y &&
+                ball.x >= paddle.x &&
+                ball.x <= paddle.x + paddle.width
+            ) {
+                score += 10;
+                ball.speedY = -Math.abs(ball.speedY) - 0.2; // Very slight speed increase
+                ball.speedX += (Math.random() - 0.5) * 1;
+
+                if (score % 50 === 0) {
+                    level++;
+                }
+            }
+
+            // Missed / Floor Collision (Lose Life)
+            if (ball.y > canvas.height) {
+                lives--;
+                if (lives <= 0) {
+                    isGameOver = true;
+                } else {
+                    resetBall();
+                }
+            }
+        }
+
+        function resetBall() {
+            ball.x = Math.random() * (canvas.width - 60) + 30;
+            ball.y = 40;
+            ball.speedY = 2.5 + (level * 0.3); // Gentle progression
+            ball.speedX = (Math.random() > 0.5 ? 1 : -1) * 2;
+        }
+
+        function resetGame() {
+            score = 0;
+            lives = 3;
+            level = 1;
+            isGameOver = false;
+            isPaused = false;
+            resetBall();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Game Over Screen
+            if (isGameOver) {
+                ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = "#f43f5e";
+                ctx.font = "bold 26px Segoe UI";
+                ctx.textAlign = "center";
+                ctx.fillText("GAME OVER", canvas.width / 2, 75);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "16px Segoe UI";
+                ctx.fillText("Final Score: " + score, canvas.width / 2, 120);
+                ctx.fillText("Level Reached: " + level, canvas.width / 2, 150);
+
+                // Restart Button
+                ctx.fillStyle = "#10b981";
+                ctx.fillRect(175, 210, 150, 45);
+                
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 15px Segoe UI";
+                ctx.fillText("Restart Game", canvas.width / 2, 238);
+                ctx.textAlign = "left";
+                return;
+            }
+
+            // Pause Screen Overlay
+            if (isPaused) {
+                ctx.fillStyle = "rgba(15, 23, 42, 0.8)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = "#38bdf8";
+                ctx.font = "bold 28px Segoe UI";
+                ctx.textAlign = "center";
+                ctx.fillText("GAME PAUSED", canvas.width / 2, canvas.height / 2);
+                ctx.font = "14px Segoe UI";
+                ctx.fillStyle = "#94a3b8";
+                ctx.fillText("Press Spacebar to Resume", canvas.width / 2, canvas.height / 2 + 30);
+                ctx.textAlign = "left";
+                return;
+            }
+
+            // Draw Paddle
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+
+            // Draw Ball
+            ctx.fillStyle = ball.color;
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.closePath();
+
+            // Draw HUD (Score, Level, Lives in English)
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 15px Segoe UI";
+            ctx.fillText("Score: " + score, 20, 30);
+            ctx.fillText("Level: " + level, canvas.width / 2 - 25, 30);
+            ctx.fillText("Lives: " + "❤️".repeat(lives), canvas.width - 120, 30);
+        }
+
+        function loop() {
+            update();
+            draw();
+            requestAnimationFrame(loop);
+        }
+
+        loop();
+    </script>
+
+</body>
+</html>

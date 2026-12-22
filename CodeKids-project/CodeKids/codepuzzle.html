@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>CodeQuest - Coding Puzzles</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-slate-100 min-h-screen">
+
+
+  <!-- ============================
+       HEADER
+  ============================= -->
+
+  <header class="bg-slate-900 text-white">
+
+    <div
+      class="max-w-6xl mx-auto
+             px-5 py-5
+             flex items-center
+             justify-between">
+
+      <div>
+
+        <h1 class="text-2xl font-bold">
+          🚀 CodeQuest
+        </h1>
+
+        <p class="text-sm text-slate-400">
+          Coding Puzzle Challenge
+        </p>
+
+      </div>
+
+
+      <!-- BACK TO MAIN PAGE -->
+
+      <a
+        href="index.html"
+        class="bg-blue-600
+               hover:bg-blue-700
+               text-white
+               font-bold
+               px-4 py-2
+               rounded-lg
+               transition">
+
+        ← Back to Main Page
+
+      </a>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- ============================
+       MAIN
+  ============================= -->
+
+  <main
+    class="max-w-5xl mx-auto
+           px-5 py-8">
+
+
+    <!-- TITLE -->
+
+    <div class="text-center mb-8">
+
+      <h2
+        class="text-3xl
+               sm:text-4xl
+               font-bold
+               text-slate-900">
+
+        🧩 Coding Puzzles
+
+      </h2>
+
+      <p class="text-slate-600 mt-2">
+
+        Solve puzzles, learn coding
+        and earn XP!
+
+      </p>
+
+    </div>
+
+
+
+    <!-- ============================
+         XP
+    ============================= -->
+
+    <div
+      class="bg-white
+             rounded-2xl
+             shadow-md
+             p-5
+             mb-6">
+
+
+      <div
+        class="flex
+               justify-between
+               items-center
+               mb-3">
+
+        <span
+          class="font-bold
+                 text-lg">
+
+          ⭐ XP:
+
+          <span id="xp">
+            0
+          </span>
+
+        </span>
+
+
+        <span
+          class="text-sm
+                 text-slate-500">
+
+          Keep solving! 🔥
+
+        </span>
+
+      </div>
+
+
+      <!-- XP BAR -->
+
+      <div
+        class="w-full
+               h-3
+               bg-slate-200
+               rounded-full
+               overflow-hidden">
+
+        <div
+          id="xpBar"
+          class="h-full
+                 bg-blue-600
+                 rounded-full
+                 transition-all
+                 duration-500"
+          style="width: 0%">
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ============================
+         LEVELS
+    ============================= -->
+
+    <div
+      class="bg-white
+             rounded-2xl
+             shadow-md
+             p-5
+             mb-6">
+
+
+      <h3
+        class="font-bold
+               text-lg
+               mb-4">
+
+        🎯 Choose Your Level
+
+      </h3>
+
+
+      <div
+        class="flex
+               flex-wrap
+               gap-2">
+
+
+        <button
+          onclick="selectLevel(1)"
+          class="level-btn
+                 bg-blue-600
+                 text-white
+                 px-4 py-2
+                 rounded-lg
+                 font-bold">
+
+          Level 1
+
+        </button>
+
+
+        <button
+          onclick="selectLevel(2)"
+          class="level-btn
+                 bg-slate-200
+                 hover:bg-blue-100
+                 px-4 py-2
+                 rounded-lg
+                 font-bold">
+
+          Level 2
+
+        </button>
+
+
+        <button
+          onclick="selectLevel(3)"
+          class="level-btn
+                 bg-slate-200
+                 hover:bg-blue-100
+                 px-4 py-2
+                 rounded-lg
+                 font-bold">
+
+          Level 3
+
+        </button>
+
+
+        <button
+          onclick="selectLevel(4)"
+          class="level-btn
+                 bg-slate-200
+                 hover:bg-blue-100
+                 px-4 py-2
+                 rounded-lg
+                 font-bold">
+
+          Level 4
+
+        </button>
+
+
+        <button
+          onclick="selectLevel(5)"
+          class="level-btn
+                 bg-slate-200
+                 hover:bg-blue-100
+                 px-4 py-2
+                 rounded-lg
+                 font-bold">
+
+          Level 5
+
+        </button>
+
+
+        <button
+          onclick="selectLevel(6)"
+          class="level-btn
+                 bg-slate-200
+                 hover:bg-blue-100
+                 px-4 py-2
+                 rounded-lg
+                 font-bold">
+
+          Level 6
+
+        </button>
+
+
+        <button
+          onclick="selectLevel(7)"
+          class="level-btn
+                 bg-purple-600
+                 text-white
+                 px-4 py-2
+                 rounded-lg
+                 font-bold">
+
+          🏆 Boss
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ============================
+         PUZZLE CARD
+    ============================= -->
+
+    <div
+      class="bg-white
+             rounded-2xl
+             shadow-lg
+             p-6
+             sm:p-8">
+
+
+      <!-- LEVEL -->
+
+      <span
+        id="levelTitle"
+        class="inline-block
+               bg-blue-100
+               text-blue-700
+               px-3 py-1
+               rounded-full
+               text-sm
+               font-bold
+               mb-4">
+
+        Level 1 • Beginner
+
+      </span>
+
+
+
+      <!-- QUESTION TITLE -->
+
+      <h2
+        id="questionTitle"
+        class="text-2xl
+               font-bold
+               text-slate-900
+               mb-3">
+
+        Predict the Output
+
+      </h2>
+
+
+
+      <!-- QUESTION -->
+
+      <p
+        id="question"
+        class="text-lg
+               text-slate-600
+               mb-5">
+
+        What will this program print?
+
+      </p>
+
+
+
+      <!-- CODE -->
+
+      <div
+        class="bg-slate-950
+               rounded-xl
+               overflow-hidden
+               mb-5">
+
+
+        <div
+          class="flex
+                 items-center
+                 justify-between
+                 bg-slate-800
+                 px-4 py-2">
+
+          <span
+            class="text-xs
+                   text-slate-400">
+
+            Python
+
+          </span>
+
+          <span>
+            🐍
+          </span>
+
+        </div>
+
+
+        <pre
+          id="code"
+          class="p-5
+                 text-green-400
+                 overflow-x-auto
+                 font-mono
+                 text-sm
+                 leading-7"></pre>
+
+      </div>
+
+
+
+      <!-- ANSWER -->
+
+      <textarea
+        id="answer"
+        rows="4"
+        placeholder="💻 Type your answer here..."
+        class="w-full
+               border-2
+               border-slate-200
+               focus:border-blue-500
+               focus:ring-2
+               focus:ring-blue-200
+               rounded-xl
+               p-4
+               outline-none
+               font-mono
+               resize-y"></textarea>
+
+
+
+      <!-- BUTTONS -->
+
+      <div
+        class="flex
+               flex-wrap
+               gap-3
+               mt-5">
+
+
+        <button
+          onclick="checkAnswer()"
+          class="bg-green-600
+                 hover:bg-green-700
+                 text-white
+                 font-bold
+                 px-5 py-3
+                 rounded-xl
+                 transition">
+
+          ✅ Check Answer
+
+        </button>
+
+
+        <button
+          onclick="showHint()"
+          class="bg-amber-500
+                 hover:bg-amber-600
+                 text-white
+                 font-bold
+                 px-5 py-3
+                 rounded-xl
+                 transition">
+
+          💡 Hint
+
+        </button>
+
+
+        <button
+          onclick="nextPuzzle()"
+          class="bg-blue-600
+                 hover:bg-blue-700
+                 text-white
+                 font-bold
+                 px-5 py-3
+                 rounded-xl
+                 transition">
+
+          ➡️ Next Puzzle
+
+        </button>
+
+      </div>
+
+
+
+      <!-- RESULT -->
+
+      <div
+        id="result"
+        class="hidden
+               mt-5
+               p-4
+               rounded-xl
+               font-bold">
+      </div>
+
+
+
+      <!-- HINT -->
+
+      <div
+        id="hintBox"
+        class="hidden
+               mt-4
+               p-4
+               bg-amber-50
+               border
+               border-amber-200
+               text-amber-800
+               rounded-xl">
+      </div>
+
+    </div>
+
+  </main>
+
+
+
+  <!-- ============================
+       JAVASCRIPT
+  ============================= -->
+
+  <script>
+
+    const puzzles = {
+
+      1: [
+
+        {
+          title: "Predict the Output",
+
+          question:
+            "What will this program print?",
+
+          code:
+`x = 10
+x = x + 5
+print(x)`,
+
+          answer: "15",
+
+          hint:
+            "First add 5 to 10."
+        },
+
+
+        {
+          title: "Find the Missing Code",
+
+          question:
+            "Complete the code to print the name.",
+
+          code:
+`name = "Alex"
+print(____)`,
+
+          answer: "name",
+
+          hint:
+            "The variable containing the name is called name."
+        }
+
+      ],
+
+
+      2: [
+
+        {
+          title: "Even or Odd",
+
+          question:
+            "What will this program print?",
+
+          code:
+`number = 8
+
+if number % 2 == 0:
+    print("Even")
+else:
+    print("Odd")`,
+
+          answer: "Even",
+
+          hint:
+            "8 can be divided by 2 without a remainder."
+        },
+
+
+        {
+          title: "Which Number Is Bigger?",
+
+          question:
+            "What will be printed?",
+
+          code:
+`a = 15
+b = 20
+
+if a > b:
+    print("A")
+else:
+    print("B")`,
+
+          answer: "B",
+
+          hint:
+            "Compare 15 and 20."
+        }
+
+      ],
+
+
+      3: [
+
+        {
+          title: "Loop Challenge",
+
+          question:
+            "What numbers will be printed?",
+
+          code:
+`for i in range(1, 5):
+    print(i)`,
+
+          answer: "1 2 3 4",
+
+          hint:
+            "range stops before the final number."
+        },
+
+
+        {
+          title: "Even Numbers",
+
+          question:
+            "What numbers will be printed?",
+
+          code:
+`for i in range(1, 7):
+    if i % 2 == 0:
+        print(i)`,
+
+          answer: "2 4 6",
+
+          hint:
+            "Only numbers divisible by 2 are printed."
+        }
+
+      ],
+
+
+      4: [
+
+        {
+          title: "Function Output",
+
+          question:
+            "What will be printed?",
+
+          code:
+`def add(a, b):
+    return a + b
+
+print(add(4, 6))`,
+
+          answer: "10",
+
+          hint:
+            "The function adds the two numbers."
+        },
+
+
+        {
+          title: "Square Function",
+
+          question:
+            "Complete the missing code.",
+
+          code:
+`def square(n):
+    return ______`,
+
+          answer: "n * n",
+
+          hint:
+            "A square means multiplying a number by itself."
+        }
+
+      ],
+
+
+      5: [
+
+        {
+          title: "List Challenge",
+
+          question:
+            "What will be printed?",
+
+          code:
+`fruits = ["Apple", "Mango", "Banana"]
+
+print(fruits[0])`,
+
+          answer: "Apple",
+
+          hint:
+            "List indexing starts at 0."
+        },
+
+
+        {
+          title: "Add to List",
+
+          question:
+            "Complete the code.",
+
+          code:
+`fruits = ["Apple", "Mango"]
+
+fruits.____("Banana")`,
+
+          answer: "append",
+
+          hint:
+            "Python uses a method called append()."
+        }
+
+      ],
+
+
+      6: [
+
+        {
+          title: "FizzBuzz",
+
+          question:
+            "What should replace the blank?",
+
+          code:
+`number = 15
+
+if number % 3 == 0 and number % 5 == 0:
+    print(____)`,
+
+          answer: "FizzBuzz",
+
+          hint:
+            "15 is divisible by both 3 and 5."
+        },
+
+
+        {
+          title: "Palindrome",
+
+          question:
+            "Is this word a palindrome?",
+
+          code:
+`word = "LEVEL"`,
+
+          answer: "yes",
+
+          hint:
+            "Read the word from both directions."
+        }
+
+      ],
+
+
+      7: [
+
+        {
+          title: "🏆 Boss Challenge",
+
+          question:
+            "What will the program print?",
+
+          code:
+`x = 5
+y = 10
+
+x = x + y
+y = x - y
+x = x - y
+
+print(x, y)`,
+
+          answer: "10 5",
+
+          hint:
+            "Track the values of x and y after every line."
+        },
+
+
+        {
+          title: "🔐 Secret Code",
+
+          question:
+            "What happens when the correct code is entered?",
+
+          code:
+`code = 2468
+guess = 2468
+
+if guess == code:
+    print("Unlocked")
+else:
+    print("Wrong code")`,
+
+          answer: "Unlocked",
+
+          hint:
+            "The guess and code are exactly the same."
+        }
+
+      ]
+
+    };
+
+
+    let currentLevel = 1;
+    let currentPuzzle = 0;
+    let xp = 0;
+    let completed = false;
+
+
+
+    function getLevelName(level) {
+
+      const names = {
+
+        1: "Level 1 • Beginner",
+        2: "Level 2 • Easy Logic",
+        3: "Level 3 • Loops",
+        4: "Level 4 • Functions",
+        5: "Level 5 • Lists",
+        6: "Level 6 • Advanced",
+        7: "🏆 Level 7 • Boss"
+
+      };
+
+      return names[level];
+
+    }
+
+
+
+    function loadPuzzle() {
+
+      const puzzle =
+        puzzles[currentLevel][currentPuzzle];
+
+
+      document.getElementById("levelTitle")
+        .innerText =
+        getLevelName(currentLevel);
+
+
+      document.getElementById("questionTitle")
+        .innerText =
+        puzzle.title;
+
+
+      document.getElementById("question")
+        .innerText =
+        puzzle.question;
+
+
+      document.getElementById("code")
+        .innerText =
+        puzzle.code;
+
+
+      document.getElementById("answer")
+        .value = "";
+
+
+      document.getElementById("result")
+        .className =
+        "hidden mt-5 p-4 rounded-xl font-bold";
+
+
+      document.getElementById("hintBox")
+        .className =
+        "hidden mt-4 p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl";
+
+
+      completed = false;
+
+    }
+
+
+
+    function selectLevel(level) {
+
+      currentLevel = level;
+      currentPuzzle = 0;
+
+
+      const buttons =
+        document.querySelectorAll(".level-btn");
+
+
+      buttons.forEach((button, index) => {
+
+        button.classList.remove(
+          "bg-blue-600",
+          "text-white"
+        );
+
+        button.classList.add(
+          "bg-slate-200"
+        );
+
+      });
+
+
+      buttons[level - 1]
+        .classList.remove(
+          "bg-slate-200"
+        );
+
+
+      buttons[level - 1]
+        .classList.add(
+          "bg-blue-600",
+          "text-white"
+        );
+
+
+      loadPuzzle();
+
+    }
+
+
+
+    function checkAnswer() {
+
+      const puzzle =
+        puzzles[currentLevel][currentPuzzle];
+
+
+      const userAnswer =
+        document
+          .getElementById("answer")
+          .value
+          .trim()
+          .toLowerCase();
+
+
+      const correctAnswer =
+        puzzle.answer
+          .trim()
+          .toLowerCase();
+
+
+      const result =
+        document.getElementById("result");
+
+
+      if (
+        userAnswer === correctAnswer
+      ) {
+
+        result.className =
+          "mt-5 p-4 rounded-xl font-bold bg-green-100 text-green-700";
+
+
+        result.innerText =
+          "🎉 Correct! You earned 10 XP!";
+
+
+        if (!completed) {
+
+          xp += 10;
+
+          document.getElementById("xp")
+            .innerText = xp;
+
+
+          const percentage =
+            Math.min(xp, 100);
+
+
+          document.getElementById("xpBar")
+            .style.width =
+            percentage + "%";
+
+
+          completed = true;
+
+        }
+
+      }
+
+      else {
+
+        result.className =
+          "mt-5 p-4 rounded-xl font-bold bg-red-100 text-red-700";
+
+
+        result.innerText =
+          "❌ Not quite! Try again.";
+
+      }
+
+    }
+
+
+
+    function showHint() {
+
+      const puzzle =
+        puzzles[currentLevel][currentPuzzle];
+
+
+      const hintBox =
+        document.getElementById("hintBox");
+
+
+      hintBox.className =
+        "mt-4 p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl";
+
+
+      hintBox.innerText =
+        "💡 Hint: " + puzzle.hint;
+
+    }
+
+
+
+    function nextPuzzle() {
+
+      currentPuzzle++;
+
+
+      if (
+        currentPuzzle >=
+        puzzles[currentLevel].length
+      ) {
+
+        currentPuzzle = 0;
+
+
+        alert(
+          "🎉 Level Complete! Choose another level."
+        );
+
+      }
+
+
+      loadPuzzle();
+
+    }
+
+
+
+    loadPuzzle();
+
+  </script>
+
+</body>
+
+</html>

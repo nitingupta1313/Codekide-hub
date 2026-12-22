@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - CodeKids</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 font-sans">
+
+  <div class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-xl border border-slate-200 p-8">
+      
+      <div class="text-center mb-8">
+        <div class="inline-block bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+          Join CodeKids 🚀
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-800">Create an Account</h2>
+        <p class="text-xs text-slate-500 mt-1">Start your child's coding journey today</p>
+      </div>
+
+      <form onsubmit="handleRegister(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Full Name</label>
+          <input type="text" id="regName" required placeholder="
+          your name" 
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Email Address</label>
+          <input type="email" id="regEmail" required placeholder="abc@example.com" 
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Password</label>
+          <input type="password" id="regPassword" required placeholder="••••••••" 
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 transition">
+        </div>
+
+        <button type="submit" 
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-emerald-600/20 cursor-pointer">
+          Register Now ➔
+        </button>
+      </form>
+
+      <div class="text-center mt-6 text-xs text-slate-500">
+        Already have an account? 
+        <a href="index.html" class="text-emerald-600 font-bold hover:underline">Login here</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function handleRegister(event) {
+      event.preventDefault();
+      alert("Registration Successful! Please login.");
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

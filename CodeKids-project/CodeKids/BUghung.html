@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bug Hunter Mission - CodeKids</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex items-center justify-center p-4">
+
+  <!-- ================= THE BUG HUNTER INTERACTIVE GAME SECTION ================= -->
+  <section class="max-w-4xl w-full mx-auto">
+    
+    <!-- Back Button to Home -->
+    <div class="mb-6">
+      <a href="index.html" class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-purple-300 px-4 py-2 rounded-xl transition border border-slate-700">
+        <span>←</span> Back to Main Page
+      </a>
+    </div>
+
+    <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 p-8 md:p-12 rounded-3xl shadow-2xl border border-purple-500/30 text-white relative overflow-hidden">
+      
+      <!-- Glow Effect -->
+      <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center relative z-10">
+        
+        <!-- Left Info -->
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-purple-500/20 border border-purple-400/30 rounded-full text-purple-300 text-xs font-bold uppercase mb-4">
+            <span>🐱‍💻</span> Ultimate Bug Hunt (20 Levels)
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">The Bug Hunter Mission</h2>
+          <p class="text-purple-200 text-sm mb-6 leading-relaxed">
+            "Fix one bug, get three new ones for free!" Spot the hidden code errors across Python, JavaScript, HTML & CSS, squash them, and become a Master Hacker!
+          </p>
+          
+          <!-- Score & Stats Bar -->
+          <div class="flex items-center gap-4 bg-white/5 border border-white/10 p-4 rounded-2xl backdrop-blur-md">
+            <div class="text-center px-4 border-r border-white/10">
+              <span class="block text-xs text-purple-300 uppercase font-semibold">Score</span>
+              <span id="bug-score" class="text-2xl font-extrabold text-emerald-400">0</span>
+            </div>
+            <div class="text-center px-4">
+              <span class="block text-xs text-purple-300 uppercase font-semibold">Level</span>
+              <span id="bug-level" class="text-2xl font-extrabold text-amber-400">1 / 20</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Game Console -->
+        <div class="bg-slate-900/90 border border-slate-700 p-6 rounded-2xl shadow-inner relative">
+          <div class="flex justify-between items-center mb-3">
+            <span id="file-name" class="text-xs font-mono text-red-400 bg-red-500/10 px-2 py-1 rounded border border-red-500/20">level_1.py</span>
+            <span id="game-status" class="text-xs text-slate-400">Find the Syntax Error 🐛</span>
+          </div>
+
+          <!-- Code Snippet Box -->
+          <div id="code-box" class="bg-slate-950 p-4 rounded-xl font-mono text-xs text-emerald-400 mb-4 overflow-x-auto border border-slate-800 leading-relaxed transition-all">
+            <!-- Dynamically Loaded -->
+          </div>
+
+          <p id="question-text" class="text-xs text-slate-300 mb-3 font-medium">What should line 2 actually be?</p>
+
+          <!-- Options Container -->
+          <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <!-- Dynamically Loaded -->
+          </div>
+
+          <!-- Feedback Message -->
+          <div id="game-feedback" class="mt-3 text-center text-xs font-semibold h-5"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 20 LEVELS GAME SCRIPT ================= -->
+  <script>
+    let currentLevel = 0;
+    let score = 0;
+
+    const levels = [
+      {
+        file: "level_1.py",
+        code: `<span class="text-slate-500">1</span> print(<span class="text-amber-300">"Hello Coder!"</span>)<br>` +
+              `<span class="text-slate-500">2</span> <span class="text-red-400 bg-red-950 px-1">prnt</span>(<span class="text-amber-300">"Welcome"</span>) <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">3</span> print(<span class="text-amber-300">"Keep going!"</span>)`,
+        question: "Spot the print function typo on line 2:",
+        options: [
+          { text: 'A) print("Welcome")', correct: true },
+          { text: 'B) echo("Welcome")', correct: false }
+        ]
+      },
+      {
+        file: "level_2.js",
+        code: `<span class="text-slate-500">1</span> let score = 10;<br>` +
+              `<span class="text-slate-500">2</span> <span class="text-red-400 bg-red-950 px-1">console.logg</span>(score); <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">3</span> alert("Victory!");`,
+        question: "Spot the typo in JavaScript console method:",
+        options: [
+          { text: 'A) console.print(score)', correct: false },
+          { text: 'B) console.log(score)', correct: true }
+        ]
+      },
+      {
+        file: "level_3.html",
+        code: `<span class="text-slate-500">1</span> &lt;h1&gt;Welcome&lt;/h1&gt;<br>` +
+              `<span class="text-slate-500">2</span> &lt;<span class="text-red-400 bg-red-950 px-1">p</span>&gt;This is text&lt;/<span class="text-red-400 bg-red-950 px-1">div</span>&gt; <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">3</span> &lt;button&gt;Click&lt;/button&gt;`,
+        question: "Find the mismatched HTML closing tag on line 2:",
+        options: [
+          { text: 'A) Closing tag should be &lt;/p&gt;', correct: true },
+          { text: 'B) Tag is completely fine', correct: false }
+        ]
+      },
+      {
+        file: "level_4.py",
+        code: `<span class="text-slate-500">1</span> age = 15<br>` +
+              `<span class="text-slate-500">2</span> <span class="text-red-400 bg-red-950 px-1">if age &gt; 10</span> <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">3</span>     print("You are a teen")`,
+        question: "What is missing at the end of line 2 in Python?",
+        options: [
+          { text: 'A) A colon (:)', correct: true },
+          { text: 'B) A semicolon (;)', correct: false }
+        ]
+      },
+      {
+        file: "level_5.js",
+        code: `<span class="text-slate-500">1</span> let points = 50;<br>` +
+              `<span class="text-slate-500">2</span> <span class="text-red-400 bg-red-950 px-1">if (points = 100)</span> <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">3</span>     console.log("Win");`,
+        question: "Line 2 assigns instead of comparing. What should it be?",
+        options: [
+          { text: 'A) if (points == 100)', correct: false },
+          { text: 'B) if (points === 100)', correct: true }
+        ]
+      },
+      {
+        file: "level_6.py",
+        code: `<span class="text-slate-500">1</span> name = "Alex"<br>` +
+              `<span class="text-slate-500">2</span> print(<span class="text-red-400 bg-red-950 px-1">"Hello name</span>") <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">3</span> print("Done")`,
+        question: "How to properly print variable inside string on line 2?",
+        options: [
+          { text: 'A) print(f"Hello {name}")', correct: true },
+          { text: 'B) print("Hello" + name)', correct: false } // Both work, but f-string is standard pythonic fix here or let's make options distinct:
+        ]
+      },
+      {
+        file: "level_7.css",
+        code: `<span class="text-slate-500">1</span> .box {<br>` +
+              `<span class="text-slate-500">2</span>     <span class="text-red-400 bg-red-950 px-1">background-color: red</span> <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">3</span>     width: 100px;<br>` +
+              `<span class="text-slate-500">4</span> }`,
+        question: "What is missing at the end of line 2 in CSS?",
+        options: [
+          { text: 'A) A semicolon (;)', correct: true },
+          { text: 'B) A comma (,)', correct: false }
+        ]
+      },
+      {
+        file: "level_8.py",
+        code: `<span class="text-slate-500">1</span> fruits = ["apple", "banana"<br>` +
+              `<span class="text-slate-500">2</span> print(fruits) <span class="text-red-400 font-bold">❌ Bug on Line 1!</span>`,
+        question: "What is missing in the list definition on line 1?",
+        options: [
+          { text: 'A) A closing square bracket ]', correct: true },
+          { text: 'B) A colon :', correct: false }
+        ]
+      },
+      {
+        file: "level_9.js",
+        code: `<span class="text-slate-500">1</span> function sayHi() {<br>` +
+              `<span class="text-slate-500">2</span>     <span class="text-red-400 bg-red-950 px-1">alrt</span>("Hi kids!"); <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">3</span> }`,
+        question: "Fix the popup function name on line 2:",
+        options: [
+          { text: 'A) alert("Hi kids!");', correct: true },
+          { text: 'B) message("Hi kids!");', correct: false }
+        ]
+      },
+      {
+        file: "level_10.html",
+        code: `<span class="text-slate-500">1</span> &lt;a <span class="text-red-400 bg-red-950 px-1">hred</span>="index.html"&gt;Home&lt;/a&gt; <span class="text-red-400 font-bold">❌ Bug!</span>`,
+        question: "Fix the link attribute typo:",
+        options: [
+          { text: 'A) href="index.html"', correct: true },
+          { text: 'B) link="index.html"', correct: false }
+        ]
+      },
+      {
+        file: "level_11.py",
+        code: `<span class="text-slate-500">1</span> <span class="text-red-400 bg-red-950 px-1">FOR</span> i in range(5): <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">2</span>     print(i)`,
+        question: "Python is case-sensitive. What is wrong on line 1?",
+        options: [
+          { text: 'A) "FOR" should be lowercase "for"', correct: true },
+          { text: 'B) "range" should be "loop"', correct: false }
+        ]
+      },
+      {
+        file: "level_12.js",
+        code: `<span class="text-slate-500">1</span> let colors = ["red", "blue"];<br>` +
+              `<span class="text-slate-500">2</span> <span class="text-red-400 bg-red-950 px-1">colors.pushh("green");</span> <span class="text-red-400 font-bold">❌ Bug!</span>`,
+        question: "Fix the array method typo on line 2:",
+        options: [
+          { text: 'A) colors.add("green");', correct: false },
+          { text: 'B) colors.push("green");', correct: true }
+        ]
+      },
+      {
+        file: "level_13.py",
+        code: `<span class="text-slate-500">1</span> result = 10 / <span class="text-red-400 bg-red-950 px-1">0</span> <span class="text-red-400 font-bold">❌ Math Bug!</span>`,
+        question: "Dividing by zero causes what error in Python?",
+        options: [
+          { text: 'A) ZeroDivisionError', correct: true },
+          { text: 'B) SyntaxError', correct: false }
+        ]
+      },
+      {
+        file: "level_14.html",
+        code: `<span class="text-slate-500">1</span> &lt;img <span class="text-red-400 bg-red-950 px-1">source</span>="robo.png" alt="Robot"&gt; <span class="text-red-400 font-bold">❌ Bug!</span>`,
+        question: "What is the correct HTML attribute for image source?",
+        options: [
+          { text: 'A) src="robo.png"', correct: true },
+          { text: 'B) file="robo.png"', correct: false }
+        ]
+      },
+      {
+        file: "level_15.py",
+        code: `<span class="text-slate-500">1</span> is_coder = <span class="text-red-400 bg-red-950 px-1">true</span> <span class="text-red-400 font-bold">❌ Bug!</span>`,
+        question: "Python booleans start with a capital letter. What should 'true' be?",
+        options: [
+          { text: 'A) True', correct: true },
+          { text: 'B) TRUE', correct: false }
+        ]
+      },
+      {
+        file: "level_16.js",
+        code: `<span class="text-slate-500">1</span> document.<span class="text-red-400 bg-red-950 px-1">getElementByIdd</span>("app"); <span class="text-red-400 font-bold">❌ Bug!</span>`,
+        question: "Find the typo in DOM method name:",
+        options: [
+          { text: 'A) getElementById', correct: true },
+          { text: 'B) getElementByClass', correct: false }
+        ]
+      },
+      {
+        file: "level_17.py",
+        code: `<span class="text-slate-500">1</span> <span class="text-red-400 bg-red-950 px-1">// This is a comment</span> <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">2</span> print("Hello")`,
+        question: "Line 1 uses JavaScript comment style. What does Python use?",
+        options: [
+          { text: 'A) Use # symbol for comments', correct: true },
+          { text: 'B) Use /* */ for comments', correct: false }
+        ]
+      },
+      {
+        file: "level_18.css",
+        code: `<span class="text-slate-500">1</span> body {<br>` +
+              `<span class="text-slate-500">2</span>     <span class="text-red-400 bg-red-950 px-1">text-color</span>: blue; <span class="text-red-400 font-bold">❌ Bug!</span><br>` +
+              `<span class="text-slate-500">3</span> }`,
+        question: "In CSS, what is the correct property name to change text color?",
+        options: [
+          { text: 'A) color', correct: true },
+          { text: 'B) font-color', correct: false }
+        ]
+      },
+      {
+        file: "level_19.py",
+        code: `<span class="text-slate-500">1</span> text = "Code"<br>` +
+              `<span class="text-slate-500">2</span> print(<span class="text-red-400 bg-red-950 px-1">text.LENGTH</span>) <span class="text-red-400 font-bold">❌ Bug!</span>`,
+        question: "How do you find string length properly in Python?",
+        options: [
+          { text: 'A) len(text)', correct: true },
+          { text: 'B) text.size()', correct: false }
+        ]
+      },
+      {
+        file: "level_20.js",
+        code: `<span class="text-slate-500">1</span> let x = [1, 2, 3];<br>` +
+              `<span class="text-slate-500">2</span> console.log(<span class="text-red-400 bg-red-950 px-1">x[3]</span>); <span class="text-red-400 font-bold">❌ Logic Bug!</span>`,
+        question: "Arrays are 0-indexed. What happens when accessing index 3 of a 3-item array?",
+        options: [
+          { text: 'A) Returns undefined (Index out of bounds)', correct: true },
+          { text: 'B) Returns 1', correct: false }
+        ]
+      }
+    ];
+
+    function checkAnswer(selectedIndex) {
+      const feedbackEl = document.getElementById("game-feedback");
+      const correctIndex = levels[currentLevel].options.findIndex(opt => opt.correct);
+
+      if (selectedIndex === correctIndex) {
+        score += 10;
+        document.getElementById("bug-score").innerText = score;
+        feedbackEl.innerHTML = "<span class='text-emerald-400'>🎉 Awesome! Bug squashed! Loading next level...</span>";
+        
+        setTimeout(() => {
+          currentLevel++;
+          if (currentLevel < levels.length) {
+            loadLevel();
+          } else {
+            document.getElementById("options-container").innerHTML = `
+              <div class="col-span-2 text-center p-4 bg-emerald-950 border border-emerald-500 rounded-xl text-emerald-300">
+                🏆 <strong>Ultimate Victory!</strong> You squashed all 20 bugs like a Pro Tech Ninja!
+              </div>
+            `;
+            document.getElementById("game-feedback").innerText = "";
+            document.getElementById("bug-level").innerText = "Completed!";
+          }
+        }, 1200);
+
+      } else {
+        feedbackEl.innerHTML = "<span class='text-red-400'>❌ Oops! Wrong guess. Try squashing it again!</span>";
+      }
+    }
+
+    function loadLevel() {
+      const lvl = levels[currentLevel];
+      document.getElementById("file-name").innerText = lvl.file;
+      document.getElementById("bug-level").innerText = `${currentLevel + 1} / ${levels.length}`;
+      document.getElementById("code-box").innerHTML = lvl.code;
+      document.getElementById("question-text").innerText = lvl.question;
+      
+      let optHTML = "";
+      lvl.options.forEach((opt, idx) => {
+        optHTML += `<button onclick="checkAnswer(${idx})" class="p-2.5 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl transition text-center shadow-md cursor-pointer">${opt.text}</button>`;
+      });
+      document.getElementById("options-container").innerHTML = optHTML;
+      document.getElementById("game-feedback").innerText = "";
+    }
+
+    // Initialize first level on load
+    loadLevel();
+  </script>
+
+</body>
+</html>

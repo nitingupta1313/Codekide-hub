@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Camp Board Game - CodeKids</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen p-4 md:p-8 flex flex-col items-center justify-center relative overflow-x-hidden">
+
+  <!-- Background Glow -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+  <!-- ================= BOARD GAME CONTAINER ================= -->
+  <section class="max-w-4xl w-full mx-auto relative z-10">
+    
+    <!-- Back Button -->
+    <div class="mb-6">
+      <a href="index.html" class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-emerald-300 px-4 py-2.5 rounded-xl transition border border-emerald-500/20 shadow-lg">
+        <span>←</span> Back to Main Camp
+      </a>
+    </div>
+
+    <!-- Main Game Card -->
+    <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-950 p-6 md:p-10 rounded-3xl shadow-2xl border border-emerald-500/30 text-white relative">
+      
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <span class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 border border-emerald-400/30 rounded-full text-emerald-300 text-xs font-bold uppercase mb-3 shadow-inner">
+          <span>⛺</span> Digital Adventure Camp
+        </span>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Coding Camp Board Game</h1>
+        <p class="text-slate-400 text-sm mt-2 max-w-lg mx-auto">
+          Roll the dice, travel across coding checkpoints, conquer bugs, and reach the Grand Master tent!
+        </p>
+      </div>
+
+      <!-- Game Board Grid Path (10 Checkpoints) -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8">
+        <!-- Tile 1 -->
+        <div id="tile-1" class="board-tile bg-slate-900/90 border-2 border-emerald-500 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">⛺</span>
+          <span class="text-[11px] font-bold text-emerald-300 block">Start Camp</span>
+          <span class="text-[9px] text-slate-400">Position 1</span>
+        </div>
+        <!-- Tile 2 -->
+        <div id="tile-2" class="board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">🌲</span>
+          <span class="text-[11px] font-bold text-slate-300 block">Syntax Woods</span>
+          <span class="text-[9px] text-slate-400">Position 2</span>
+        </div>
+        <!-- Tile 3 -->
+        <div id="tile-3" class="board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">🐛</span>
+          <span class="text-[11px] font-bold text-slate-300 block">Bug Cave</span>
+          <span class="text-[9px] text-slate-400">Position 3</span>
+        </div>
+        <!-- Tile 4 -->
+        <div id="tile-4" class="board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">🌊</span>
+          <span class="text-[11px] font-bold text-slate-300 block">Loop River</span>
+          <span class="text-[9px] text-slate-400">Position 4</span>
+        </div>
+        <!-- Tile 5 -->
+        <div id="tile-5" class="board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">⚡</span>
+          <span class="text-[11px] font-bold text-slate-300 block">Function Peak</span>
+          <span class="text-[9px] text-slate-400">Position 5</span>
+        </div>
+        <!-- Tile 6 -->
+        <div id="tile-6" class="board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">🔍</span>
+          <span class="text-[11px] font-bold text-slate-300 block">Debugger Bridge</span>
+          <span class="text-[9px] text-slate-400">Position 6</span>
+        </div>
+        <!-- Tile 7 -->
+        <div id="tile-7" class="board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">🎨</span>
+          <span class="text-[11px] font-bold text-slate-300 block">UI Oasis</span>
+          <span class="text-[9px] text-slate-400">Position 7</span>
+        </div>
+        <!-- Tile 8 -->
+        <div id="tile-8" class="board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">🛡️</span>
+          <span class="text-[11px] font-bold text-slate-300 block">Security Fort</span>
+          <span class="text-[9px] text-slate-400">Position 8</span>
+        </div>
+        <!-- Tile 9 -->
+        <div id="tile-9" class="board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">🤖</span>
+          <span class="text-[11px] font-bold text-slate-300 block">AI Realm</span>
+          <span class="text-[9px] text-slate-400">Position 9</span>
+        </div>
+        <!-- Tile 10 -->
+        <div id="tile-10" class="board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition">
+          <span class="text-xl block mb-1">🏆</span>
+          <span class="text-[11px] font-bold text-slate-300 block">Master Tent</span>
+          <span class="text-[9px] text-slate-400">Position 10</span>
+        </div>
+      </div>
+
+      <!-- Action Panel & Dice Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-slate-950/80 p-6 rounded-2xl border border-slate-800">
+        
+        <!-- Left: Dice Roll Box -->
+        <div class="text-center md:text-left space-y-3">
+          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Camp Dice Simulator</div>
+          <div class="flex items-center justify-center md:justify-start gap-4">
+            <div id="dice-box" class="w-16 h-16 bg-slate-900 border-2 border-emerald-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-emerald-500/10 font-bold text-emerald-400">
+              🎲
+            </div>
+            <div>
+              <button onclick="rollDice()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold px-6 py-3 rounded-xl text-xs transition shadow-lg shadow-emerald-500/20 cursor-pointer active:scale-95">
+                Roll the Dice! 🚀
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Checkpoint Mission Log -->
+        <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-xl">
+          <span class="text-[10px] uppercase font-bold text-emerald-400 block mb-1">🗺️ Current Checkpoint Mission</span>
+          <p id="mission-text" class="text-xs text-slate-300 leading-relaxed">
+            Welcome camper! Click "Roll the Dice" to start your journey from the Start Camp.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= GAME SCRIPT ================= -->
+  <script>
+    let currentPosition = 1;
+
+    const missions = {
+      1: "⛺ Start Camp: You are all set with your laptop and coffee. Ready to code?",
+      2: "🌲 Syntax Woods: Watch out for missing semicolons hiding behind the trees!",
+      3: "🐛 Bug Cave: Squashed 3 bugs! Code is running smoothly now.",
+      4: "🌊 Loop River: Crossed the infinite loop bridge safely without crashing.",
+      5: "⚡ Function Peak: Learned how to reuse code efficiently like a pro.",
+      6: "🔍 Debugger Bridge: Found an error in 2 seconds using the console tool.",
+      7: "🎨 UI Oasis: Designed a beautiful dark-mode button with Tailwind CSS.",
+      8: "🛡️ Security Fort: Added strong password validation to protect user data.",
+      9: "🤖 AI Realm: Deployed an automated robot assistant to help with coding.",
+      10: "🏆 Master Tent: Congratulations! You completed the Coding Camp and earned the Grand Master Coder Badge! 🎉"
+    };
+
+    function rollDice() {
+      const diceEl = document.getElementById("dice-box");
+      const missionEl = document.getElementById("mission-text");
+
+      // Animation roll effect
+      diceEl.innerText = "...";
+      
+      setTimeout(() => {
+        // Random roll 1 to 3 steps forward for fun progression
+        let roll = Math.floor(Math.random() * 3) + 1;
+        currentPosition += roll;
+
+        if (currentPosition > 10) {
+          currentPosition = 10; // Cap at final tile
+        }
+
+        diceEl.innerText = roll;
+
+        // Update board tiles UI
+        for (let i = 1; i <= 10; i++) {
+          let tile = document.getElementById(`tile-${i}`);
+          if (i === currentPosition) {
+            tile.className = "board-tile bg-emerald-950/80 border-2 border-emerald-400 p-3 rounded-2xl text-center shadow-lg shadow-emerald-500/20 scale-105 transition duration-300";
+          } else {
+            tile.className = "board-tile bg-slate-900/50 border border-slate-800 p-3 rounded-2xl text-center transition opacity-60";
+          }
+        }
+
+        // Update Mission text
+        missionEl.innerText = `Rolled a ${roll}! Moved to Position ${currentPosition}. ` + missions[currentPosition];
+
+        if (currentPosition === 10) {
+          missionEl.innerHTML += `<br><strong class="text-amber-400 mt-1 block">🏆 YOU WIN! Camp Completed Successfully!</strong>`;
+        }
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
